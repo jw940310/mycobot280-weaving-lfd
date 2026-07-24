@@ -26,6 +26,8 @@ setup(
             'check_dmp_env = mycobot_280_lfd_dmp.env_check:main',
             'dmp_reproduce = mycobot_280_lfd_dmp.reproduce_cli:main',
             'train_dmp = mycobot_280_lfd_dmp.train:main',
+            'extract_weave_params = mycobot_280_lfd_dmp.weave_params:main',
+            'weave_param_monitor = mycobot_280_lfd_dmp.weave_monitor:main',
         ],
     },
 )

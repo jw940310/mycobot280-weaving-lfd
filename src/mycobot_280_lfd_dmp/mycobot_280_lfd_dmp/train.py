@@ -15,7 +15,8 @@ shape당 프로토타입 DMP 스킬 하나를 만든다. 여러 시연의 forcin
 점별 RMSE를 재면 값이 크게 나오는데(수 mm), 이는 모델 결함이 아니라 시연
 간 위빙 '주파수' 차이로 생기는 위상 드리프트다 — 점별 RMSE는 주파수가 다른
 진동을 비교하는 데 부적합하다. 모델 충실도는 medoid 자기적합 RMSE와 진폭
-보존으로 판단한다. 주파수까지 정렬한 비교는 07.24 파라미터 추출의 몫이다.
+보존으로 판단한다. 주파수까지 정렬한 비교는 07.27 변조로 넘긴다 —
+그 재료인 진폭·주파수는 07.24(weave_params)가 뽑아 모델 메타에 기록한다.
 
   ros2 run mycobot_280_lfd_dmp train_dmp --shape all
   ros2 run mycobot_280_lfd_dmp train_dmp --shape line --out-dir ~/ros2_ws/data/models
@@ -31,6 +32,7 @@ from mycobot_280_lfd_data.schema import load_csv
 
 from .bridge import DEFAULT_N_WEIGHTS, fit, reproduce, reproduction_error, to_arrays
 from .model import DMPSkill
+from .weave_params import extract
 
 SHAPES = ('line', 'zigzag', 'crescent')
 
@@ -77,6 +79,10 @@ def train_shape(shape, trials, n_weights):
               'source_trials': [t.meta.get('trial_id') for t in trials],
               'lead_in_s': medoid.meta.get('lead_in_s'),
               'weaving': medoid.meta.get('weaving'),
+              # 프로토타입이 담고 있는 정본 위빙 파라미터를 실측(추출)해 기록.
+              # 07.27 일반화는 이 값을 기준으로 진폭·주파수를 변조한다 —
+              # 합성 메타(공칭값)와 달리 실측 데이터에서도 같은 방식으로 얻는다.
+              'weave_params': extract(medoid).as_dict(),
               'trained': datetime.now().isoformat(timespec='seconds')})
     return skill, mi, reproduction_error(Y, Yr)
 
@@ -146,8 +152,11 @@ def main(argv=None):
               f'(최대 {medoid_err["max_mm"]:.3f})')
         print(f'    위빙 진폭  프로토타입 {amp_proto:.3f} vs 시연평균 '
               f'{amp_demos.mean():.3f} mm (충실도 {amp_proto / amp_demos.mean() * 100:.0f}%)')
+        wp = skill.meta['weave_params']
         print(f'    재타겟 pose RMSE {rt.mean():.3f} ± {rt.std():.3f} mm '
-              f'— 시연 간 주파수 차이(위상 드리프트)에 지배, 07.24에서 해소')
+              f'— 시연 간 주파수 차이(위상 드리프트)에 지배, 07.27 변조로 정렬')
+        print(f"    추출 파라미터  A={wp['amplitude_m'] * 1000:.3f}mm  "
+              f"f={wp['frequency_hz']:.3f}Hz  v={wp['travel_speed_mps'] * 1000:.2f}mm/s")
 
     print(f'\n학습 {len(shapes) - failed}/{len(shapes)} shape 완료 → {args.out_dir}')
     return 1 if failed else 0
