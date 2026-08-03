@@ -1,8 +1,8 @@
-# DMP 연동·학습·추출·일반화 (W4 07.22~07.27)
+# DMP 연동·학습·추출·일반화·라이브러리 (W4 07.22~07.28)
 
 합성 위빙 궤적(W3)을 DMP로 다루는 전 과정 기록: `movement_primitives` 연동
 (07.22), shape별 스킬 학습(07.23), 위빙 파라미터 추출(07.24), 시작/끝점·
-진폭 일반화(07.27). M2(DMP 스킬 라이브러리 v1.0)의 토대다.
+진폭 일반화(07.27), 스킬 라이브러리 v1.0 구축(07.28, M2).
 
 ## 1. 의존성 설치
 
@@ -236,3 +236,41 @@ forcing weights를 곱하는 방식은 **틀렸다**. 리드인 dwell은 forcing
 
 RViz 확인: `dmp_compare.launch.py`에 데모=원본, 재현=일반화 CSV를 물리면
 같은 심 위에서 진폭만 다른 두 위빙이 겹쳐 보인다.
+
+## 7. 스킬 라이브러리 v1.0 (07.28, M2)
+
+지금까지의 조각(학습·추출·일반화)을 하나의 버전 찍힌 컬렉션으로 묶는다.
+소비자(W5 재생 변환기 등)는 파일 배치를 몰라도 `SkillLibrary`만 쓰면 된다.
+
+```bash
+ros2 run mycobot_280_lfd_dmp build_library    # 학습+검증+매니페스트 → green이면 M2 달성
+```
+
+### 빌드·검증 (`build_library.py`)
+
+전 shape를 학습하고 각 스킬을 **품질 게이트**로 검증한 뒤, 통과 기록을 담은
+매니페스트 `data/models/library.json`을 쓴다. 게이트를 하나라도 못 넘으면
+`all_passed=false`로 기록하고 exit 1 — 이 명령이 green인 것이 M2의 증거다.
+
+| 게이트 | 상한/범위 | 실측(line/zigzag/crescent) |
+|---|---|---|
+| 자기적합 RMSE | ≤ 0.5 mm | 0.24 / 0.25 / 0.30 |
+| 진폭 충실도 | 85~115 % | 99 / 91 / 104 |
+| 일반화 끝점오차 | ≤ 1.0 mm | 0.19 / 0.14 / 0.13 |
+| 일반화 진폭오차 | ≤ 5 % | −0.2 / −0.1 / −0.1 |
+
+일반화 게이트는 대표 시나리오(시작점 횡 +5mm + 진폭 목표 6mm)를 실제로 걸어
+끝점 도달과 진폭을 재측정한 값이다 — 라이브러리가 '쓸 수 있는' 상태인지 확인.
+
+### 소비 API (`library.py`)
+
+```python
+from mycobot_280_lfd_dmp.library import SkillLibrary
+lib = SkillLibrary.load()                       # data/models/library.json
+lib.shapes                                       # ('line', 'zigzag', 'crescent')
+T, Y = lib.generalize('line', start_xyz=..., amplitude_m=0.007)
+traj = lib.trajectory('line', amplitude_m=0.007)  # 스키마 v1 Trajectory (좌표계 승계)
+```
+
+매니페스트·스킬 `.npz`는 `data/`(gitignore)에 두고 `build_library`로 재생성
+한다. 코드(라이브러리 API·빌더)만 커밋 대상이다.
