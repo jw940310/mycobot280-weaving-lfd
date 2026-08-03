@@ -28,6 +28,7 @@ setup(
             'train_dmp = mycobot_280_lfd_dmp.train:main',
             'extract_weave_params = mycobot_280_lfd_dmp.weave_params:main',
             'weave_param_monitor = mycobot_280_lfd_dmp.weave_monitor:main',
+            'dmp_generalize = mycobot_280_lfd_dmp.generalize:main',
         ],
     },
 )

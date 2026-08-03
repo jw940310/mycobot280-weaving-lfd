@@ -79,6 +79,10 @@ def train_shape(shape, trials, n_weights):
               'source_trials': [t.meta.get('trial_id') for t in trials],
               'lead_in_s': medoid.meta.get('lead_in_s'),
               'weaving': medoid.meta.get('weaving'),
+              # 좌표계를 승계해 모델을 자립화 — 일반화/변환기(W5)가 스킬만으로
+              # 스키마 CSV를 만들 수 있게 한다.
+              'frames': medoid.meta.get('frames'),
+              'workpiece': medoid.meta.get('workpiece'),
               # 프로토타입이 담고 있는 정본 위빙 파라미터를 실측(추출)해 기록.
               # 07.27 일반화는 이 값을 기준으로 진폭·주파수를 변조한다 —
               # 합성 메타(공칭값)와 달리 실측 데이터에서도 같은 방식으로 얻는다.
