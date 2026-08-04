@@ -137,12 +137,14 @@ class CartesianReplay(Node):
 
 
 def time_parameterize(solution, duration, min_dt=1e-3):
-    """관절점에 시간을 매긴다. compute_cartesian_path는 기하 경로만 주므로
+    """관절점에 시간·속도를 매긴다. compute_cartesian_path는 기하 경로만 주므로
     (전 점 t=0) 여기서 시간을 넣어야 컨트롤러가 받는다.
 
     관절공간 누적 호길이에 비례해 [0, duration]으로 시간을 분배한다 — 등속에
     가까워 위빙 속도를 대략 보존한다. 정지 구간(리드인 등 이동량 0)은 시간이
     안 늘어 min_dt로 강제 증가시킨다(엄격 증가 요구 충족, dwell은 압축됨).
+    duration을 줄이면 전체가 빨라진다(속도 스케일). 관절 속도는 중앙차분으로
+    넣고 양 끝은 0으로 둔다(부드러운 시작/정지).
     """
     import numpy as np
     from builtin_interfaces.msg import Duration
@@ -156,9 +158,57 @@ def time_parameterize(solution, duration, min_dt=1e-3):
     for i in range(1, len(times)):
         if times[i] <= times[i - 1]:
             times[i] = times[i - 1] + min_dt
-    for p, t in zip(pts, times):
+
+    vel = np.zeros_like(q)
+    if len(pts) > 2:
+        dt2 = (times[2:] - times[:-2])[:, None]
+        vel[1:-1] = (q[2:] - q[:-2]) / dt2   # 내부는 중앙차분, 양 끝은 0
+    for p, t, v in zip(pts, times, vel):
         p.time_from_start = Duration(sec=int(t), nanosec=int((t % 1) * 1e9))
+        p.velocities = list(v)
     return solution
+
+
+def trajectory_dynamics(solution, dt=0.02):
+    """궤적의 최대 관절속도[rad/s]·가속도[rad/s²]와 각각의 관절 인덱스.
+
+    원 궤적은 아크길이로 시간을 매겨 dt가 불균일하다(리드인 구간은 아주 작음).
+    그 위에서 바로 유한차분하면 작은 dt에서 가속도가 폭발하므로, 균일 시간
+    격자로 리샘플링한 뒤 np.gradient로 잰다.
+    """
+    import numpy as np
+    pts = solution.joint_trajectory.points
+    q = np.array([p.positions for p in pts])
+    ts = np.array([p.time_from_start.sec + p.time_from_start.nanosec * 1e-9
+                   for p in pts])
+    if ts[-1] <= ts[0] or len(pts) < 3:
+        return 0.0, 0, 0.0, 0
+    grid = np.arange(ts[0], ts[-1], dt)
+    qi = np.column_stack([np.interp(grid, ts, q[:, j])
+                          for j in range(q.shape[1])])
+    v = np.gradient(qi, dt, axis=0)
+    a = np.gradient(v, dt, axis=0)
+    return (float(np.abs(v).max()), int(np.abs(v).max(axis=0).argmax()),
+            float(np.abs(a).max()), int(np.abs(a).max(axis=0).argmax()))
+
+
+def read_joint_limits():
+    """joint_limits.yaml에서 (max_velocity, max_acceleration) 반환.
+
+    전 관절 동일 값이라 스칼라로 돌린다. 파일이 없으면 URDF 관례 기본값.
+    """
+    import os
+    import yaml
+    from ament_index_python.packages import get_package_share_directory
+    try:
+        path = os.path.join(
+            get_package_share_directory('mycobot_280_lfd_moveit_config'),
+            'config', 'joint_limits.yaml')
+        limits = yaml.safe_load(open(path, encoding='utf-8'))['joint_limits']
+        j = next(iter(limits.values()))
+        return float(j['max_velocity']), float(j['max_acceleration'])
+    except (OSError, KeyError, StopIteration):
+        return 2.0944, 2.5
 
 
 def prepend_current_state(solution, current_js, ramp_s=2.0):
@@ -221,7 +271,10 @@ def plan_one(node, traj, params):
         frame, poses, start, params['eef_step'], params['jump_threshold'],
         params['avoid_collisions'])
     if solution is not None and fraction > 0.0:
-        time_parameterize(solution, float(traj.t[-1]))
+        # 속도 스케일: base 재생시간(위빙 원본 timing)을 speed_scale로 나눈다.
+        # 1.0=원본, 2.0=2배 빠름, 0.5=절반 속도(검증용).
+        speed_scale = params.get('speed_scale', 1.0) or 1.0
+        time_parameterize(solution, float(traj.t[-1]) / speed_scale)
     return fraction, solution, len(poses)
 
 
@@ -276,6 +329,45 @@ def safety_demo(node, params):
     return 0
 
 
+def tuning_demo(node, params):
+    """속도 스케일 튜닝 — 스케일별 재생시간·최대 관절속도를 관절 한계 대비 표시.
+
+    위빙 timing(DMP 원본)을 speed_scale로 나눠 빠르게/느리게 만든다. 관절
+    속도는 스케일에 비례하므로, 속도 한계를 지키는 최대 안전 스케일을 권고한다.
+    (가속도는 성긴 기하 경로의 유한차분이라 스파이크가 커 신뢰 지표가 못 됨 —
+    실효 가속도는 컨트롤러 보간과 eef_step 밀도에 달렸으므로 여기선 안 건다.)
+    """
+    from mycobot_280_lfd_dmp.library import SkillLibrary
+
+    vlim, _ = read_joint_limits()
+    lib = SkillLibrary.load()
+    traj = lib.trajectory('line', amplitude_m=0.008)
+    frac, sol, _ = plan_one(node, traj, {**params, 'speed_scale': 1.0})
+    if frac < 0 or sol is None:
+        node.get_logger().error('튜닝 기준 궤적 계획 실패')
+        return 1
+    base_dur = float(traj.t[-1])
+
+    print(f'\n[속도 스케일 튜닝] 관절 속도 한계 {vlim:.3f} rad/s '
+          f'(base 재생 {base_dur:.2f}s)')
+    print(f'{"scale":>6s} {"재생[s]":>8s} {"최대관절속도":>16s}  판정')
+    v1 = 0.0
+    for scale in (0.5, 1.0, 2.0, 4.0, 6.0, 8.0):
+        time_parameterize(sol, base_dur / scale)
+        vmax, vj, _, _ = trajectory_dynamics(sol)
+        if scale == 1.0:
+            v1 = vmax
+        vpc = vmax / vlim * 100
+        print(f'{scale:>6.2f} {base_dur / scale:>8.2f} '
+              f'{vmax:>8.3f} rad/s ({vpc:>4.0f}%)  '
+              f'{"OK" if vpc <= 100 else "속도 한계 초과"}')
+
+    s_vel = vlim / v1 if v1 > 0 else float('inf')  # v ∝ scale
+    print(f'\n권고: 최대 안전 스케일 ≈ {s_vel:.1f}× (속도 한계). 검증엔 '
+          f'0.5×(느림), 시연엔 1~2×. 원본(1×)은 한계의 {v1 / vlim * 100:.0f}%로 여유.')
+    return 0
+
+
 def run_analysis(node, params):
     """여러 shape·진폭으로 계획해 성공률(fraction) 표를 출력."""
     from mycobot_280_lfd_dmp.library import SkillLibrary
@@ -305,6 +397,7 @@ def main(args=None):
                           ('eef_step', 0.002), ('jump_threshold', 0.0),
                           ('avoid_collisions', True), ('execute', False),
                           ('analyze', False), ('safety_demo', False),
+                          ('tuning_demo', False), ('speed_scale', 1.0),
                           ('add_workpiece', True), ('min_fraction', 0.99),
                           ('group', 'arm'), ('ik_link', 'joint6_flange'),
                           ('controller_topic',
@@ -312,12 +405,13 @@ def main(args=None):
         node.declare_parameter(name, default)
     params = {n: node.get_parameter(n).value for n in
               ('csv', 'library_shape', 'amplitude_mm', 'stride', 'eef_step',
-               'jump_threshold', 'avoid_collisions')}
+               'jump_threshold', 'avoid_collisions', 'speed_scale')}
     group = node.get_parameter('group').value
     ik_link = node.get_parameter('ik_link').value
     do_exec = node.get_parameter('execute').value
     do_analyze = node.get_parameter('analyze').value
     do_safety = node.get_parameter('safety_demo').value
+    do_tuning = node.get_parameter('tuning_demo').value
     add_workpiece = node.get_parameter('add_workpiece').value
     min_fraction = node.get_parameter('min_fraction').value
     controller_topic = node.get_parameter('controller_topic').value
@@ -325,6 +419,8 @@ def main(args=None):
 
     replay = CartesianReplay(group, ik_link)
     try:
+        if do_tuning:
+            return tuning_demo(replay, params)
         if do_safety:
             return safety_demo(replay, params)
         if do_analyze:
@@ -349,6 +445,17 @@ def main(args=None):
             replay.get_logger().error(
                 f'계획 미완({frac * 100:.1f}% < {min_fraction * 100:.0f}%) — '
                 f'충돌/작업공간 경계/특이점 가능성, 실행 거부')
+            return 1
+        # 속도 스케일 튜닝: 최대 관절속도가 한계를 넘으면 실행 거부
+        vmax, _, _, _ = trajectory_dynamics(solution)
+        vlim, _ = read_joint_limits()
+        replay.get_logger().info(
+            f'speed_scale={params["speed_scale"]}: 최대 관절속도 {vmax:.3f} '
+            f'rad/s ({vmax / vlim * 100:.0f}% 한계)')
+        if vmax > vlim:
+            replay.get_logger().error(
+                'speed_scale이 관절 속도 한계 초과 — 낮추고 재시도 '
+                '(tuning_demo로 안전 스케일 확인)')
             return 1
         if do_exec and solution is not None:
             ok = replay.execute(solution, controller_topic)
