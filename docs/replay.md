@@ -50,3 +50,49 @@ line 궤적(428행)을 stride=4로 변환하면 109 웨이포인트.
 띄운다. 웨이포인트가 g_base 기준 좌표축 다발(PoseArray)로 로봇 앞 작업물 위에
 위빙 패턴을 그리고, 각 축 방향이 TCP 자세(수직 토치)를 보인다. move_group
 없이 변환만 확인한다(실제 재생은 07.30).
+
+## 2. Cartesian 재생 + Planning 성공률 분석 (07.30)
+
+웨이포인트를 `/compute_cartesian_path`에 넣어 관절 궤적으로 풀고, 도달 비율
+(fraction)을 보고한다. 원하면 로봇에 재생한다.
+
+```bash
+# move_group 먼저 (fake 컨트롤러 또는 Gazebo)
+ros2 launch mycobot_280_lfd_moveit_config demo.launch.py
+
+# 성공률 분석 (shape·진폭별 fraction, 실행 없이 계획만)
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args -p analyze:=true
+# 단일 재생 (라이브러리 line, 진폭 8mm)
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
+    -p library_shape:=line -p amplitude_mm:=8.0 -p execute:=true
+```
+
+### Planning 성공률 (fraction)
+
+시작 상태를 첫 웨이포인트에 맞춰야(=`/compute_ik`로 풀어 start_state로 넣음)
+fraction이 의미 있다. eef_step=2mm, avoid_collisions=true 기준 전 조건 100%:
+
+| shape | A=정본 | A=3mm | A=5mm | A=8mm |
+|---|---|---|---|---|
+| line / zigzag / crescent | 100% | 100% | 100% | 100% |
+
+위빙 궤적이 작업공간 안에 온전히 들어간다(진폭 8mm까지 도달 가능).
+
+### 재생에서 걸렸던 세 가지
+
+1. **시작점 불일치**: 궤적은 첫 웨이포인트 q0에서 시작하는데 로봇은 home에
+   있어 "start point deviates ... 0.01"로 거부된다. 현재 관절상태를 궤적 앞에
+   램프(기본 2s)로 이어붙여 해결(`prepend_current_state`). 리드인 덕에 q0
+   속도가 ≈0이라 이음매가 매끄럽다.
+2. **시간 미부여**: `compute_cartesian_path`는 기하 경로만 주고 시간
+   파라미터화를 안 한다(전 점 t=0). 관절공간 누적 호길이에 비례해 원본 위빙
+   시간에 시간을 매긴다(`time_parameterize`). 정지 구간은 자연히 압축된다.
+3. **execute_trajectory가 안 움직임**: move_group의 `/execute_trajectory`
+   액션은 이 `mock_components/GenericSystem` 구성에서 SUCCESS를 반환하면서도
+   관절을 움직이지 않는다(컨트롤러가 goal 도달을 보고하나 /joint_states 불변).
+   그래서 `JointTrajectoryController`의 토픽(`/arm_controller/joint_trajectory`)
+   에 직접 발행한다 — 관절 기록으로 베이스 관절이 ±0.13rad로 위빙 진동함을
+   확인. RViz에서 로봇 팔이 작업물 위 위빙 궤적을 따라 움직인다.
+
+Gazebo(물리) 재생도 같은 노드로 되며, `controller_topic` 파라미터로 컨트롤러
+토픽을 바꿀 수 있다.
