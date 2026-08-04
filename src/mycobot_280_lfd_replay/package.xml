@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mycobot_280_lfd_replay</name>
+  <version>0.1.0</version>
+  <description>
+    LfD 위빙 재생 계층(W5~): DMP 스킬 궤적을 로봇 계획 좌표계의 MoveIt2
+    웨이포인트로 변환하고, 시뮬레이션에서 재생한다. 배경은 docs/replay.md.
+  </description>
+  <maintainer email="jw940310@gmail.com">jwkim</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>mycobot_280_lfd_data</exec_depend>
+  <exec_depend>mycobot_280_lfd_dmp</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <!-- 변환기: 궤적 → MoveIt 웨이포인트(PoseArray) -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
