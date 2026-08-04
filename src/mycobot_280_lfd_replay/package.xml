@@ -18,8 +18,10 @@
   <exec_depend>rclpy</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
 
-  <!-- Cartesian 재생: compute_cartesian_path / compute_ik / execute_trajectory -->
+  <!-- Cartesian 재생 + 충돌 씬: compute_cartesian_path / compute_ik /
+       apply_planning_scene (CollisionObject) -->
   <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>shape_msgs</exec_depend>
 
   <!-- 재생 뷰: TCP 트레이스 노드 -->
   <exec_depend>tf2_ros</exec_depend>

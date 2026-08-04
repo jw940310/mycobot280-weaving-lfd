@@ -225,6 +225,57 @@ def plan_one(node, traj, params):
     return fraction, solution, len(poses)
 
 
+def offset_traj(traj, dx=0.0, dz=0.0):
+    """궤적 전체를 x/z로 평행이동한 사본 (충돌·도달성 실험용)."""
+    from mycobot_280_lfd_data.schema import Trajectory
+    d = traj.data.copy()
+    d[:, 1] += dx   # x 컬럼
+    d[:, 3] += dz   # z 컬럼
+    return Trajectory(meta=dict(traj.meta), data=d)
+
+
+def safety_demo(node, params):
+    """충돌 회피 + IK/특이점 회피 전략을 실증한다.
+
+    (A) 작업물 충돌객체를 씬에 넣고 위빙을 시편 속으로 낮추면 fraction이 0으로
+        떨어진다(관통 궤적 거부). 작업물이 없으면 같은 궤적이 100%.
+    (B) 심을 로봇에서 멀리 밀면 fraction<1(작업공간 경계·특이점) → 첫점 IK
+        실패(도달 불가)로 이어진다 — 파이프라인이 감지해 실행을 거부한다.
+    """
+    from .scene import apply_workpiece
+    from mycobot_280_lfd_dmp.library import SkillLibrary
+
+    lib = SkillLibrary.load()
+    base = lib.trajectory('line', amplitude_m=0.005)
+
+    print('\n[A] 충돌 회피 — 위빙을 시편 속으로 낮출 때 (avoid_collisions=True)')
+    print(f'{"TCP 시편위[mm]":>14s} {"작업물없음":>10s} {"작업물있음":>10s}')
+    for dz_mm in (8, 4, 0, -4):
+        traj = offset_traj(base, dz=(dz_mm - 8) / 1000.0)  # 0mm dz=8mm standoff
+        apply_workpiece(node, add=False)
+        f_no, _, _ = plan_one(node, traj, params)
+        apply_workpiece(node, add=True)
+        f_yes, _, _ = plan_one(node, traj, params)
+        print(f'{dz_mm:>14d} {f_no * 100:>9.0f}% {f_yes * 100:>9.0f}%'
+              + ('   <- 관통 거부' if f_no > 0.9 and f_yes < 0.1 else ''))
+
+    print('\n[B] IK/특이점 회피 — 심을 +x로 밀 때 (도달성)')
+    apply_workpiece(node, add=False)
+    print(f'{"심 +x[mm]":>10s} {"fraction":>10s}   판정')
+    for dx_mm in (0, 60, 120, 150, 180):
+        traj = offset_traj(base, dx=dx_mm / 1000.0)
+        frac, _, _ = plan_one(node, traj, params)
+        if frac < 0:
+            verdict = '첫점 IK 실패 → 실행 거부'
+        elif frac < 0.99:
+            verdict = '부분 도달(경계/특이점) → 실행 거부'
+        else:
+            verdict = '전구간 도달'
+        cell = 'IK실패' if frac < 0 else f'{frac * 100:.1f}%'
+        print(f'{dx_mm:>10d} {cell:>10s}   {verdict}')
+    return 0
+
+
 def run_analysis(node, params):
     """여러 shape·진폭으로 계획해 성공률(fraction) 표를 출력."""
     from mycobot_280_lfd_dmp.library import SkillLibrary
@@ -253,8 +304,9 @@ def main(args=None):
                           ('amplitude_mm', 0.0), ('stride', 4),
                           ('eef_step', 0.002), ('jump_threshold', 0.0),
                           ('avoid_collisions', True), ('execute', False),
-                          ('analyze', False), ('group', 'arm'),
-                          ('ik_link', 'joint6_flange'),
+                          ('analyze', False), ('safety_demo', False),
+                          ('add_workpiece', True), ('min_fraction', 0.99),
+                          ('group', 'arm'), ('ik_link', 'joint6_flange'),
                           ('controller_topic',
                            '/arm_controller/joint_trajectory')):
         node.declare_parameter(name, default)
@@ -265,25 +317,39 @@ def main(args=None):
     ik_link = node.get_parameter('ik_link').value
     do_exec = node.get_parameter('execute').value
     do_analyze = node.get_parameter('analyze').value
+    do_safety = node.get_parameter('safety_demo').value
+    add_workpiece = node.get_parameter('add_workpiece').value
+    min_fraction = node.get_parameter('min_fraction').value
     controller_topic = node.get_parameter('controller_topic').value
     node.destroy_node()
 
     replay = CartesianReplay(group, ik_link)
     try:
+        if do_safety:
+            return safety_demo(replay, params)
         if do_analyze:
             return run_analysis(replay, params)
 
+        # 충돌 회피: 작업물을 계획 씬에 넣어야 시편/작업대 충돌을 실제로 피한다
+        if add_workpiece:
+            from .scene import apply_workpiece
+            apply_workpiece(replay)
+
         traj = load_trajectory(replay, params)
         frac, solution, n_wp = plan_one(replay, traj, params)
+        # IK/특이점 회피: 첫점 도달 불가 또는 계획 미완이면 실행하지 않는다
         if frac < 0:
-            replay.get_logger().error('첫 웨이포인트 IK 실패 — 도달 불가 배치')
+            replay.get_logger().error('첫 웨이포인트 IK 실패 — 도달 불가 배치, 실행 거부')
             return 1
         replay.get_logger().info(
             f"'{traj.meta.get('trial_id')}' {n_wp} 웨이포인트 → "
             f"fraction {frac * 100:.1f}%, solution "
             f"{len(solution.joint_trajectory.points)} 관절점")
-        if frac < 0.99:
-            replay.get_logger().warn(f'일부만 계획됨 ({frac * 100:.1f}%)')
+        if frac < min_fraction:
+            replay.get_logger().error(
+                f'계획 미완({frac * 100:.1f}% < {min_fraction * 100:.0f}%) — '
+                f'충돌/작업공간 경계/특이점 가능성, 실행 거부')
+            return 1
         if do_exec and solution is not None:
             ok = replay.execute(solution, controller_topic)
             replay.get_logger().info('재생 ' + ('완료' if ok else '실패'))

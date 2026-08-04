@@ -26,6 +26,7 @@ setup(
             'waypoint_converter = mycobot_280_lfd_replay.moveit_convert:main',
             'cartesian_replay = mycobot_280_lfd_replay.cartesian_replay:main',
             'tcp_trace = mycobot_280_lfd_replay.tcp_trace:main',
+            'add_workpiece_scene = mycobot_280_lfd_replay.scene:main',
         ],
     },
 )

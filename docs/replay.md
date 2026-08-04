@@ -121,3 +121,43 @@ ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
 `nav_msgs/Path`(주황)로 그린다 — 로봇이 위빙을 '그리는' 펜 트레이스로, W8
 실물 종이 Pen Trace의 예고편이다. 큰 호는 home→시작자세 이동(램프), 작업물
 위 작은 지그재그가 위빙이다. 트레이스를 지우려면 `tcp_trace`를 재시작한다.
+
+## 3. 충돌 회피 + IK/특이점 회피 (07.31)
+
+```bash
+# 두 전략 실증 (작업물 충돌·도달성 경계)
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args -p safety_demo:=true
+```
+
+### 충돌 회피 — 작업물을 계획 씬에 넣어야 실제로 피한다
+
+lfd_workpiece는 Gazebo 물리용이라 MoveIt 계획 씬에는 없다. 그래서
+`avoid_collisions=True`로 계획해도 **자기충돌만** 피하고 시편은 무시된다.
+`scene.py`가 작업물(작업대+시편)을 `CollisionObject`로 `/apply_planning_scene`에
+넣어 진짜 충돌 회피를 만든다(형상은 model.sdf를 옮김). 재생 노드는 계획 전
+자동으로 이걸 추가한다(`add_workpiece` 기본 true).
+
+위빙을 시편 속으로 낮추며 계획한 fraction(avoid_collisions=True):
+
+| TCP 시편 위 | 작업물 없음 | 작업물 있음 |
+|---|---|---|
+| +8mm(정본) / +4mm | 100% | 100% |
+| 0mm(표면) / −4mm | 100% | **0%** (관통 거부) |
+
+같은 궤적이 작업물 유무로 100%↔0%가 갈린다 — 충돌 객체가 관통을 막는 증거.
+플랜지 반경 탓에 실효 안전 스탠드오프는 ~+4mm.
+
+### IK/특이점 회피 — 도달 불가 구간을 감지해 실행 거부
+
+Cartesian 경로는 시작 상태를 첫 웨이포인트 IK 해로 맞추므로, 도달 불가 배치는
+곧장 드러난다. 심을 로봇에서 +x로 밀며:
+
+| 심 +x | fraction | 판정 |
+|---|---|---|
+| 0 / +60mm | 100% | 전구간 도달 |
+| +120mm | 71.6% | 부분 도달(작업공간 경계/특이점) → 실행 거부 |
+| +150mm 이상 | IK 실패 | 첫점 도달 불가 → 실행 거부 |
+
+전략(재생 경로에 적용): 첫점 IK 실패면 실행 거부, `fraction < min_fraction`
+(기본 0.99)이면 충돌·경계·특이점 가능성으로 보고 실행 거부한다 — 나쁜 경로를
+로봇에 내리지 않는다. `jump_threshold`로 특이점 근처 관절 점프도 가드할 수 있다.
