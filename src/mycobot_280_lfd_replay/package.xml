@@ -21,6 +21,10 @@
   <!-- Cartesian 재생: compute_cartesian_path / compute_ik / execute_trajectory -->
   <exec_depend>moveit_msgs</exec_depend>
 
+  <!-- 재생 뷰: TCP 트레이스 노드 -->
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+
   <export>
     <build_type>ament_python</build_type>
   </export>

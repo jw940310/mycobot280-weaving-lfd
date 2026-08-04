@@ -94,5 +94,30 @@ fraction이 의미 있다. eef_step=2mm, avoid_collisions=true 기준 전 조건
    에 직접 발행한다 — 관절 기록으로 베이스 관절이 ±0.13rad로 위빙 진동함을
    확인. RViz에서 로봇 팔이 작업물 위 위빙 궤적을 따라 움직인다.
 
-Gazebo(물리) 재생도 같은 노드로 되며, `controller_topic` 파라미터로 컨트롤러
-토픽을 바꿀 수 있다.
+### 두 가지 재생 뷰
+
+**작업물까지 보려면 Gazebo** (권장) — lfd_workpiece(작업대+시편)가 이미
+스폰돼 있어 로봇이 시편 위에서 위빙하는 것을 그대로 본다. 컨트롤러가 같은
+`arm_controller`라 재생 노드가 그대로 붙는다.
+
+```bash
+ros2 launch mycobot_280_lfd_moveit_config gazebo_demo.launch.py
+# (다른 터미널) 재생
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
+    -p library_shape:=line -p amplitude_mm:=15.0 -p execute:=true
+```
+
+**빠른 확인은 RViz 전용 뷰** — Gazebo 없이 가볍게 본다. MoveIt 데모 RViz의
+MotionPlanning '유령 로봇'을 빼고 단일 로봇 + TCP 펜 트레이스 + 웨이포인트만
+띄운다. 작업물은 표시하지 않는다(그건 Gazebo의 몫).
+
+```bash
+ros2 launch mycobot_280_lfd_replay replay_view.launch.py
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
+    -p library_shape:=line -p amplitude_mm:=15.0 -p execute:=true
+```
+
+`tcp_trace` 노드가 tf의 `g_base→joint6_flange`를 모아 도구가 지나간 자리를
+`nav_msgs/Path`(주황)로 그린다 — 로봇이 위빙을 '그리는' 펜 트레이스로, W8
+실물 종이 Pen Trace의 예고편이다. 큰 호는 home→시작자세 이동(램프), 작업물
+위 작은 지그재그가 위빙이다. 트레이스를 지우려면 `tcp_trace`를 재시작한다.
