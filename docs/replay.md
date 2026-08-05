@@ -194,3 +194,25 @@ ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
 (가속도는 성긴 기하 경로의 유한차분이라 스파이크가 커 하드 지표로 쓰지 않는다
 — 실효 가속도는 컨트롤러 보간과 eef_step 밀도에 달렸다. 속도가 실질 튜닝
 파라미터다.)
+
+## 5. End-to-End 통합 확인 (08.04)
+
+W3~W5 전 과정을 **새 seed 데이터로 처음부터** 한 바퀴 돌려 단계 간 연결을
+검증한다 — 어느 한 곳이 깨지면 여기서 잡힌다.
+
+```bash
+ros2 launch mycobot_280_lfd_moveit_config demo.launch.py rviz:=false  # 또는 gazebo_demo
+ros2 run mycobot_280_lfd_replay e2e_check
+```
+
+격리 워크스페이스(`data/e2e`, gitignore)에서 정본 데이터셋을 건드리지 않고
+실행한다. seed 123으로 5 trial/shape:
+
+| 단계 | 내용 | 결과 |
+|---|---|---|
+| 1. 데이터 생성 | synth (3 shape × 5 trial, 리드인 0.5s) | OK 15 trial |
+| 2. 라이브러리 학습 | build_library (품질 게이트) | OK 전 게이트 통과 |
+| 3. 변환+계획 | 일반화(진폭 6mm+시작 이동)→웨이포인트→Cartesian | OK line/zigzag/crescent 전부 fraction 100% |
+
+데이터→학습→일반화→변환→계획이 처음부터 하나로 꿰어짐을 확인 — W5(시뮬레이션
+내 궤적 재생) 완성. 다음은 W6 완성도 게이트(08.06).

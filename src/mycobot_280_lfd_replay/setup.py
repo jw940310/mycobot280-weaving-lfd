@@ -27,6 +27,7 @@ setup(
             'cartesian_replay = mycobot_280_lfd_replay.cartesian_replay:main',
             'tcp_trace = mycobot_280_lfd_replay.tcp_trace:main',
             'add_workpiece_scene = mycobot_280_lfd_replay.scene:main',
+            'e2e_check = mycobot_280_lfd_replay.e2e:main',
         ],
     },
 )
