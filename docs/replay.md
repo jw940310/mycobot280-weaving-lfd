@@ -215,4 +215,34 @@ ros2 run mycobot_280_lfd_replay e2e_check
 | 3. 변환+계획 | 일반화(진폭 6mm+시작 이동)→웨이포인트→Cartesian | OK line/zigzag/crescent 전부 fraction 100% |
 
 데이터→학습→일반화→변환→계획이 처음부터 하나로 꿰어짐을 확인 — W5(시뮬레이션
-내 궤적 재생) 완성. 다음은 W6 완성도 게이트(08.06).
+내 궤적 재생) 완성.
+
+## 6. 위빙 형태 재현율 정량 평가 (W6 08.05)
+
+파이프라인 끝단이 의도한 위빙을 얼마나 충실히 재현하는지 잰다. 의도 위빙(DMP
+궤적)을 Cartesian으로 계획한 해(관절 궤적)를 `/compute_fk`로 되풀어 '실제 TCP
+경로'를 얻고, workpiece 프레임에서 정규화 누적 호길이로 정렬해 비교한다.
+
+```bash
+ros2 launch mycobot_280_lfd_moveit_config demo.launch.py rviz:=false
+ros2 run mycobot_280_lfd_replay evaluate_reproduction
+```
+
+| shape | 진폭 재현 | 횡 RMSE | 위치 RMSE |
+|---|---|---|---|
+| line | 103.0% | 0.39mm | 0.46mm |
+| zigzag | 94.8% | 0.18mm | 0.21mm |
+| crescent | 92.5% | 0.19mm | 0.22mm |
+
+**전 shape 서브밀리미터 재현**(위치 RMSE 0.2~0.46mm), 진폭 충실도 92~103%.
+변환·IK·Cartesian 보간을 거쳐도 위빙 형태가 유지된다(mock 하드웨어는 명령=
+상태라 실행오차 0 — 물리 추종오차는 W7~8 실물 몫).
+
+설계 노트:
+- **정렬은 정규화 호길이로** 한다. travel 위치(s)로 정렬하면 crescent는 전진
+  bulge 탓에 s가 비단조라 보간이 깨진다(초기 1.96mm → 호길이 정렬 0.19mm).
+- **시간 기반 주파수는 안 쓴다.** FK 실제 경로엔 독립적 timing이 없어 시간
+  주파수는 아티팩트(±9%)가 크다. 같은 심·웨이포인트를 따라가므로 주기 수는
+  정의상 보존 — 형태 충실도는 진폭·위치 RMSE로 판단한다.
+
+이 수치가 W6 Gate Review(08.06)의 정량 근거다: 위빙 재현 서브밀리미터.

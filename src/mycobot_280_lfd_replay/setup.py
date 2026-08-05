@@ -28,6 +28,7 @@ setup(
             'tcp_trace = mycobot_280_lfd_replay.tcp_trace:main',
             'add_workpiece_scene = mycobot_280_lfd_replay.scene:main',
             'e2e_check = mycobot_280_lfd_replay.e2e:main',
+            'evaluate_reproduction = mycobot_280_lfd_replay.evaluate:main',
         ],
     },
 )

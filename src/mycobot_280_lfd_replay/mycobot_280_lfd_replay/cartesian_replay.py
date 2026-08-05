@@ -21,7 +21,7 @@ move_group이 떠 있어야 한다:
 import sys
 
 import rclpy
-from moveit_msgs.srv import GetCartesianPath, GetPositionIK
+from moveit_msgs.srv import GetCartesianPath, GetPositionFK, GetPositionIK
 from rclpy.node import Node
 
 from mycobot_280_lfd_data.schema import load_csv, quat_wxyz_to_msg
@@ -40,10 +40,28 @@ class CartesianReplay(Node):
         self.ik = self.create_client(GetPositionIK, '/compute_ik')
         self.cart = self.create_client(GetCartesianPath,
                                        '/compute_cartesian_path')
+        self.fk = self.create_client(GetPositionFK, '/compute_fk')
         for cli, name in ((self.ik, '/compute_ik'),
                           (self.cart, '/compute_cartesian_path')):
             if not cli.wait_for_service(timeout_sec=30.0):
                 raise RuntimeError(f'{name} 서비스 없음 — move_group이 떠 있나요?')
+
+    def solve_fk(self, joint_names, positions, timeout=5.0):
+        """관절값 → TCP(ik_link) 위치 xyz (계획 프레임). 실패면 None.
+
+        재현율 평가에서 계획 해(관절 궤적)를 실제 TCP 경로로 되푼다.
+        """
+        if not self.fk.wait_for_service(timeout_sec=timeout):
+            return None
+        req = GetPositionFK.Request()
+        req.fk_link_names = [self.ik_link]
+        req.robot_state.joint_state.name = list(joint_names)
+        req.robot_state.joint_state.position = list(positions)
+        res = self._spin_until(self.fk.call_async(req), timeout)
+        if res is None or res.error_code.val != SUCCESS or not res.pose_stamped:
+            return None
+        p = res.pose_stamped[0].pose.position
+        return (p.x, p.y, p.z)
 
     def _spin_until(self, fut, timeout):
         rclpy.spin_until_future_complete(self, fut, timeout_sec=timeout)
