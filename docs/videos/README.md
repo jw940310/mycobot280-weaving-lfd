@@ -1,7 +1,8 @@
 # 진행 현황 영상 (W1~W6)
 
 myCobot 280 위빙 LfD 파이프라인의 1~6주차 결과 중 "보여줄 만한 것"만 골라
-영상으로 뽑았다. 전부 **1280x720 / 30fps / mp4**, 나레이션 없이 자막으로 설명한다.
+영상으로 뽑았다. 전부 **1280x720 / 30fps / mp4**. 1~4번은 나레이션 없이 자막으로
+설명하고, 5번은 자막 없이 시연 화면만 담았다.
 
 | # | 파일 | 길이 | 무엇을 보여주나 | 근거 문서 |
 |---|---|---|---|---|
@@ -9,6 +10,7 @@ myCobot 280 위빙 LfD 파이프라인의 1~6주차 결과 중 "보여줄 만한
 | 2 | `02_digital_twin_gazebo.mp4` | 27s | 디지털 트윈 — Gazebo 물리 시뮬레이션에서 같은 궤적 실행 (RTF 1.00) | [replay.md](../replay.md) §2 |
 | 3 | `03_dmp_skill_learning_generalization.mp4` | 51s | 시연 10건 → medoid → DMP 학습 → 시작점·경로 길이·진폭 일반화 | [dmp_integration.md](../dmp_integration.md) §4~7 |
 | 4 | `04_quantitative_validation.mp4` | 37s | 재현율·충돌 회피·도달성·속도 한계의 정량 결과 | [replay.md](../replay.md) §3~6 |
+| 5 | `05_demo_only.mp4` | 53s | **자막 없는 시연 화면만** — RViz 3종 + Gazebo. 발표 중 배경 재생이나 다른 자막을 얹을 소스로 쓴다 | — |
 
 ## 영상별 핵심 수치
 
@@ -28,6 +30,99 @@ fake 컨트롤러와 동일한 ros2_control 스택이라 재생 노드가 그대
 92.5~103.0%. 작업물 충돌 객체 유무로 같은 궤적이 100%↔0%로 갈린다. 심을
 +120mm 밀면 fraction 71.6%로 실행 거부, +150mm는 IK 실패. 권고 최대 안전
 배속 ≈ 6x.
+
+**5 · 시연 화면만** — 1·2번과 같은 재생을 다시 촬영하되 화면에 덧그린 것이 전혀
+없다. 웨이포인트 좌표축·TF 같은 개발용 오버레이도 껐다(로봇·작업물·펜 트레이스만).
+계획 대기(정지 화면) 구간은 잘라내고 클립 사이는 0.4초 디졸브로 이었다.
+구성: line → zigzag → crescent (RViz, 각 진폭 15mm 1.0x) → line (Gazebo, 0.5x).
+
+## 직접 돌려보기 (터미널 명령)
+
+모든 터미널에서 공통 준비:
+
+```bash
+cd ~/ros2_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash          # 빌드 전이면 colcon build --symlink-install 먼저
+```
+
+`ros2 run` 인자의 상대경로는 `~/ros2_ws` 기준이다.
+
+### 1 · 위빙 재생 + 펜 트레이스 (RViz)
+
+```bash
+# [터미널 A] move_group(fake 컨트롤러) + 재생 전용 RViz + tcp_trace
+ros2 launch mycobot_280_lfd_replay replay_view.launch.py
+
+# [터미널 B] 3종 스킬 순차 재생 (영상과 동일: 진폭 15mm)
+for s in line zigzag crescent; do
+  ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
+      -p library_shape:=$s -p amplitude_mm:=15.0 -p execute:=true
+done
+```
+
+- 의도한 웨이포인트(파랑 좌표축)까지 겹쳐 보려면 터미널 C에서 같은 파라미터로
+  `ros2 run mycobot_280_lfd_replay waypoint_converter --ros-args -p library_shape:=line -p amplitude_mm:=15.0`
+- 주황 트레이스는 누적된다. 지우려면 터미널 A의 런치를 재시작한다.
+- 각 실행이 fraction·웨이포인트 수·최대 관절속도(한계 대비 %)를 로그로 찍는다.
+
+### 2 · 디지털 트윈 (Gazebo)
+
+```bash
+# [터미널 A] Gazebo 물리 + arm_controller + move_group (작업물 이미 스폰됨)
+ros2 launch mycobot_280_lfd_moveit_config gazebo_demo.launch.py
+
+# [터미널 B] 같은 재생 노드를 그대로 붙인다 (영상은 0.5배속 촬영)
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args \
+    -p library_shape:=line -p amplitude_mm:=15.0 -p speed_scale:=0.5 -p execute:=true
+```
+
+RTF는 Gazebo 창 하단 Real Time Factor에서 본다. GUI 없이 돌리려면
+`gui:=false rviz:=false`.
+
+### 3 · DMP 학습·일반화
+
+move_group 불필요, CLI만으로 영상의 수치가 그대로 재현된다.
+
+```bash
+ros2 run mycobot_280_lfd_dmp check_dmp_env            # movement_primitives 연동 확인
+ros2 run mycobot_280_lfd_dmp train_dmp --shape all    # 시연 10건 → medoid → 학습 → data/models/*.npz
+ros2 run mycobot_280_lfd_dmp build_library            # 품질 게이트(자기적합 RMSE·진폭 충실도) → library.json
+
+# 일반화 3종 (영상의 시작점 / 경로 길이 / 진폭)
+ros2 run mycobot_280_lfd_dmp dmp_generalize data/models/line.npz -o /tmp/line_start.csv \
+    --start 0.0 0.008 0.008                           # 시작점 횡 +8mm
+ros2 run mycobot_280_lfd_dmp dmp_generalize data/models/line.npz -o /tmp/line_long.csv \
+    --goal 0.065 0.0 0.008                            # 경로 40→65mm (피치 11.6→18.6mm)
+ros2 run mycobot_280_lfd_dmp dmp_generalize data/models/line.npz -o /tmp/line_amp8.csv \
+    --amplitude-mm 8.0                                # 진폭 목표 8mm
+
+ros2 run mycobot_280_lfd_dmp extract_weave_params data/trajectories/gen/line_*.csv  # 진폭·주파수·이송속도 재측정
+```
+
+RViz에서 원본↔일반화를 겹쳐 보려면 (인자 없으면 기본 데모/재현 CSV):
+
+```bash
+ros2 launch mycobot_280_lfd_dmp dmp_compare.launch.py \
+    demo_csv:=$PWD/data/trajectories/gen/line_base.csv \
+    dmp_csv:=$PWD/data/trajectories/gen/line_amp8.csv
+```
+
+### 4 · 정량 검증
+
+```bash
+# [터미널 A] move_group만 (RViz 불필요 — 전부 콘솔 리포트)
+ros2 launch mycobot_280_lfd_moveit_config demo.launch.py rviz:=false
+
+# [터미널 B] 항목별로 하나씩
+ros2 run mycobot_280_lfd_replay evaluate_reproduction                            # 진폭 재현율·횡/위치 RMSE
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args -p analyze:=true     # shape×진폭 계획 성공률
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args -p safety_demo:=true # 작업물 충돌(100%↔0%) + 도달성 경계
+ros2 run mycobot_280_lfd_replay cartesian_replay --ros-args -p tuning_demo:=true # speed_scale별 관절속도 → 안전 배속 ≈6x
+ros2 run mycobot_280_lfd_replay e2e_check                                        # 새 seed로 데이터→학습→계획 한 바퀴
+```
+
+`e2e_check`는 `data/e2e`(gitignore)에서 돌아 정본 데이터셋을 건드리지 않는다.
 
 ## 어떻게 만들었나
 
