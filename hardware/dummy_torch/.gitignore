@@ -1,0 +1,5 @@
+# 렌더/검사 부산물
+scad/*.log
+stl/*.log
+stl/chk_*.stl
+scripts/__pycache__/
