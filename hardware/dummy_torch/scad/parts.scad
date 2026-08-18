@@ -52,8 +52,10 @@ else if (part == "cube_exploded") {
   }
   color("#b0b4bc") for (p = stalk_screw_pts())
     translate([stalk_cx + p[0], p[1], deck_top + stalk_h - 16]) cylinder(h = 66, d = 3, $fn = 24);
+  // 다월은 큐브 보스에 압입되어 있으므로 큐브와 함께 올라간다
   color("#d08a30") for (p = stalk_dowel_pts())
-    translate([stalk_cx + p[0], p[1], deck_top + stalk_h - dowel_in_flange])
+    translate([stalk_cx + p[0], p[1],
+               cube_ctr()[2] + 46 - cube_size/2 - (dowel_len - dowel_in_cube)])
       cylinder(h = dowel_len, d = 3, $fn = 24);
 }
 // 문서용 뷰 — 마운트 분해도. 리세스·데이텀 패드 3-2-1 과 장공↔나사 정렬이 보인다.
@@ -95,14 +97,15 @@ else if (part == "chk_driver")
     union() { translate(cube_ctr()) marker_cube(); sensor_deck(); }
   }
 // 데크↔배럴 나사 4개 둘레에 살이 온전한지 (다른 구멍과 겹치면 부피가 준다).
-// 온전하면 나사당 pi/4*(10^2-6.6^2)*3 = 133 mm^3, 4개 합 약 532.
+// 링 외경 9 는 +Y 벽 릴리프(y=17.9~)에 닿지 않는 한계값.
+// 온전하면 나사당 pi/4*(9^2-6.6^2)*3 = 88 mm^3, 4개 합 약 353.
 else if (part == "chk_deck_screw_ring")
   intersection() {
     sensor_deck();
     for (x = deck_screw_x, sy = [-1, 1])
       translate([x, sy*deck_screw_y, barrel_top])
         difference() {
-          cylinder(h = deck_t, d = 10);
+          cylinder(h = deck_t, d = 9);
           translate([0, 0, -1]) cylinder(h = deck_t + 2, d = 6.6);
         }
   }
@@ -116,6 +119,14 @@ else if (part == "chk_cube_hole")
         cylinder(h = 6, d = 6.4);
         translate([0, 0, -1]) cylinder(h = 8, d = 3.6);
       }
+  }
+// 스토크 플랜지의 정합 구멍 4개가 전부 관통인지 (Ø2.4 봉이 지나가면 0)
+else if (part == "chk_flange_thru")
+  intersection() {
+    sensor_deck();
+    for (p = cube_fix_pts())
+      translate([stalk_cx + p[0], p[1], deck_top + stalk_h - stalk_flange_t - 2])
+        cylinder(h = stalk_flange_t + 4, d = 2.4);
   }
 // 스토크 안에서 큐브 나사를 조일 수 있는지 — 드라이버 통로(Ø7)가 막히면 부피가 잡힌다
 else if (part == "chk_stalk_access")

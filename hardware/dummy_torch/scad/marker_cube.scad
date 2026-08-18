@@ -88,10 +88,11 @@ module cube_cuts() {
   // 패드 아래 절반 잘라내기 (바닥면 평탄화)
   translate([0, 0, -h - 20]) cube([200, 200, 40], center = true);
 
-  // 다월 2 (대각) — 스토크 핀이 6.5 mm 들어온다
+  // 다월 2 — 여기에 압입한다 (플랜지는 통과 구멍이라 얇아서 압입면이 될 수 없다).
+  // 5.5 압입 + 4.5 돌출 → 플랜지 4 mm 를 지나 0.5 가 스토크 캐비티로 들어간다.
   for (p = stalk_dowel_pts())
     translate([p[0], p[1], -h - eps])
-      cylinder(h = dowel_len - dowel_in_flange + 0.5, d = dowel_d + 2*fit_dowel);
+      cylinder(h = dowel_in_cube + eps, d = dowel_d + 2*fit_press);
 
   // M3 2 (반대 대각) — 아래에서 보스에 직접 태핑한다. 너트도 인서트도 없다.
   for (p = stalk_screw_pts())

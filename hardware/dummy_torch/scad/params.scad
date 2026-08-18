@@ -159,8 +159,19 @@ imu_mass_g    = 13;             // 데이터시트 §3.2 (±1). STL 은 속이 �
 
 imu_clr       = 0.5;            // 플랜지 포켓 여유 (총합)
 imu_recess    = 1.6;            // 플랜지 안착 리세스 깊이 (플랜지 3 중 1.6 만 묻는다)
-imu_pad_h     = 0.4;            // 데이텀 패드 돌출
-imu_pad_d     = 5.0;
+// 바닥 Z 데이텀은 "돌기 3점"을 유지한다. 돌기 윗면과 바닥면 모두 수평 인쇄면이고
+// 높이차가 정확히 2 레이어(0.4)라 FDM 에서 재현성이 좋다. 넓은 평면끼리 맞대면
+// 어느 돌출부에 얹힐지가 운에 맡겨져 롤·피치가 매번 달라진다.
+imu_pad_h     = 0.4;            // = 레이어 0.2 × 2. 반드시 레이어 높이의 정수배로 둘 것
+imu_pad_d     = 6.0;
+
+// 반면 "수직 벽면"의 X/Y 데이텀은 돌기로 만들면 안 된다. 0.4 mm 돌기는 퍼리미터가
+// 그만큼 바깥으로 돌아나가야 하는데 코너 라운딩·플로우 지연으로 실제 돌출량이
+// 0.25~0.5 로 흔들린다(벽 자체 위치 정밀도보다 나쁘다).
+// 그래서 돌기를 붙이는 대신 랜드 이외의 벽면을 파낸다 —
+// 접촉면은 공칭 위치의 평범한 벽면이고, 접촉 위치만 국소화된다.
+imu_land_w    = 8.0;            // 데이텀 랜드 길이
+imu_relief    = 0.6;            // 랜드 이외 벽면을 파내는 깊이
 imu_wall      = 2.2;            // 리세스 벽 두께
 // 리세스가 1.6 mm 밖에 안 되어 탄성 플렉셔를 넣을 공간이 없다.
 // 3-2-1 을 데이텀 패드만으로 구성하고, 조립 때 -X / +Y 쪽으로 밀어붙인 채 조인다.
@@ -202,7 +213,11 @@ stalk_h      = 18;              // 데크 윗면 → 큐브 바닥면 높이
 stalk_fix_r  = 7.0;
 function stalk_screw_pts() = [ [ 0,  stalk_fix_r ], [ 0, -stalk_fix_r ] ];
 function stalk_dowel_pts() = [ [  stalk_fix_r, 0 ], [ -stalk_fix_r, 0 ] ];
-dowel_in_flange = 3.5;          // 다월이 스토크 플랜지에 압입되는 깊이 (나머지가 큐브로)
+// 다월은 "큐브 보스"에 압입하고 플랜지 구멍은 통과만 시킨다.
+//   플랜지(4 mm)에 막힌 구멍을 파면 바닥이 0.5 mm 밖에 안 남아 압입할 때 뚫린다.
+//   큐브 보스는 패드 4 + 보스 6 = 10 mm 라 5.5 압입해도 4.5 가 남는다.
+//   결과적으로 플랜지 구멍 네 개가 전부 관통이라 육안으로도 헷갈리지 않는다.
+dowel_in_cube = 5.5;            // 다월이 큐브 보스에 압입되는 깊이 (나머지가 플랜지로)
 function cube_fix_pts() = concat(stalk_screw_pts(), stalk_dowel_pts());
 
 // -----------------------------------------------------------------------------
@@ -226,7 +241,7 @@ cube_pad_t   = 4.0;             // 마운트 패드 두께
 cube_stud_d  = 8.0;             // 나사 보스 Ø
 cube_stud_h  = 9.0;             // 나사 보스 높이 (패드 4 + 9 → 체결 길이 8 확보)
 cube_dpin_d  = 7.0;             // 다월 보스 Ø
-cube_dpin_h  = 6.0;             // 다월 보스 높이 (패드 4 + 6 → 압입 길이 6.5 확보)
+cube_dpin_h  = 6.0;             // 다월 보스 높이 (패드 4 + 6 = 10 → 5.5 압입 후 4.5 남음)
 
 // 마커 평면의 큐브 중심 기준 오프셋 (YAML 로 그대로 나간다)
 face_offset  = cube_size/2 - tile_recess + paper_t;   // = 26.92
@@ -245,8 +260,8 @@ function imu_rec_l()  = imu_case_l + imu_clr;
 function imu_rec_w()  = imu_case_w + imu_clr + imu_ydatum_gap;
 function imu_rec_cy() = -imu_ydatum_gap/2;
 function imu_cx()     = imu_pocket_x + imu_case_l/2;
-function imu_mod_xc() = imu_cx() - imu_rec_l()/2 + imu_pad_h + imu_case_l/2;
-function imu_mod_yc() = imu_rec_cy() + imu_rec_w()/2 - imu_pad_h - imu_case_w/2;
+function imu_mod_xc() = imu_cx() - imu_rec_l()/2 + imu_case_l/2;
+function imu_mod_yc() = imu_rec_cy() + imu_rec_w()/2 - imu_case_w/2;
 function imu_screw_x() = [ imu_mod_xc() - imu_slot_pitch/2,
                            imu_mod_xc() + imu_slot_pitch/2 ];
 
