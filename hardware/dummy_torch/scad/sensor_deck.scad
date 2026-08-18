@@ -79,21 +79,8 @@ module stalk_solid() { stalk_loft(0); }
 
 module stalk_cavity() {
   intersection() {
-    stalk_loft(wall_deck, barrel_top - 1, deck_top + stalk_h - 3);
+    stalk_loft(wall_deck, barrel_top - 1, deck_top + stalk_h - stalk_flange_t);
     translate([-200, -100, barrel_top - 1]) cube([400, 200, 400]);
-  }
-}
-
-// 상부 3 mm 플랜지가 브리징으로 처지지 않게 십자 리브를 남긴다
-module stalk_ribs() {
-  intersection() {
-    stalk_loft(0);
-    union() {
-      translate([stalk_cx, 0, deck_top + stalk_h/2 - 1])
-        cube([40, 1.4, stalk_h + 4], center = true);
-      translate([stalk_cx, 0, deck_top + stalk_h/2 - 1])
-        cube([1.4, 40, stalk_h + 4], center = true);
-    }
   }
 }
 
@@ -160,21 +147,15 @@ module deck_cuts() {
   translate([imu_cx - imu_conn_w/2, rec_cy - cradle_y - 1, rec_z + 0.8])
     cube([imu_conn_w, imu_wall + 3, imu_recess + 2]);
 
-  // 케이블 타이 슬롯 (스트레인 릴리프) — 데크 후단
-  for (s = [-1, 1])
-    translate([cradle_x0 - 4.5, s*10, barrel_top - 1])
-      cube([3.0, 4.0, deck_t + 2]);
-
-  // 큐브 정합
-  //   다월 2 : 스토크에 압입 (각도 재현성 담당)
-  //   M3 2   : 스토크는 통과 구멍. 나사는 빈 스토크 안쪽에서 위로 넣어
-  //            큐브 패드의 육각 너트에 물린다 (큐브가 5면 막혀 있어 위에서 못 조인다)
-  for (s = [-1, 1]) {
-    translate([stalk_cx + s*stalk_dowel_s/2, 0, deck_top + stalk_h - 6])
-      cylinder(h = 6 + 1, d = dowel_d + 2*fit_press);
-    translate([stalk_cx, s*stalk_screw_s/2, deck_top + stalk_h - 5])
-      cylinder(h = 6, d = m3_free_d);
-  }
+  // 큐브 정합 — 대각선 4점 (십자 리브를 없앴으므로 스토크 안이 완전히 트여 있다)
+  //   다월 2 : 플랜지에 3.5 압입, 나머지 6.5 가 큐브 보스로 들어간다 (각도 재현성)
+  //   M3 2   : 플랜지는 통과 구멍. 나사를 빈 스토크 안쪽에서 위로 넣어 큐브 보스에 태핑한다
+  for (p = stalk_dowel_pts())
+    translate([stalk_cx + p[0], p[1], deck_top + stalk_h - dowel_in_flange])
+      cylinder(h = dowel_in_flange + eps, d = dowel_d + 2*fit_press);
+  for (p = stalk_screw_pts())
+    translate([stalk_cx + p[0], p[1], deck_top + stalk_h - stalk_flange_t - 1])
+      cylinder(h = stalk_flange_t + 2, d = m3_free_d);
 
   axis_marks();
 }
@@ -197,7 +178,6 @@ module sensor_deck() {
           union() { deck_plate(); stalk_solid(); cradle_walls(); imu_bosses(); }
           stalk_cavity();
         }
-        stalk_ribs();
       }
       deck_cuts();
     }

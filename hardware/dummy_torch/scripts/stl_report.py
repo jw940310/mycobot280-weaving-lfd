@@ -29,6 +29,8 @@ def load_stl(path: Path) -> np.ndarray:
         ]
         return np.asarray(verts, dtype=np.float64).reshape(-1, 3, 3)
 
+    if len(raw) < 84:                     # OpenSCAD 는 빈 결과를 짧은 파일로 쓴다
+        return np.empty((0, 3, 3), dtype=np.float64)
     (count,) = struct.unpack("<I", raw[80:84])
     data = np.frombuffer(raw, dtype=np.uint8, count=count * 50, offset=84)
     data = data.reshape(count, 50)[:, 12:48].copy()
@@ -37,6 +39,8 @@ def load_stl(path: Path) -> np.ndarray:
 
 def volume_mm3(tris: np.ndarray) -> float:
     """부호 있는 사면체 부피 합 (닫힌 메시면 실제 부피)."""
+    if len(tris) == 0:
+        return 0.0
     a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
     return float(np.abs(np.einsum("ij,ij->i", a, np.cross(b, c)).sum() / 6.0))
 

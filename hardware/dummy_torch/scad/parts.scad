@@ -12,6 +12,7 @@ use <marker_cube.scad>
 use <pivot_plate.scad>
 
 part = "assembly";
+hi   = 0;                       // chk_cube_hole 에서 볼 구멍 번호 (0..3)
 
 // -----------------------------------------------------------------------------
 // 넥은 바디와 일체이므로 별도 조립품이 없다. 강구만 따로 놓는다.
@@ -40,6 +41,21 @@ else if (part == "marker_cube") marker_cube_printable();
 else if (part == "pivot_plate") pivot_plate();
 // 문서용 뷰 — 센서 데크에 제조사 WT901C 원본이 앉은 모습
 else if (part == "deck_imu") { color("#4a90d9") sensor_deck(); imu_mock(); }
+// 문서용 뷰 — 큐브↔스토크 정합 분해도. 네 구멍 전부 보스가 있고,
+// 나사·다월이 스토크 캐비티 직선부 안(축 방향 ±7)에 들어오는 게 보인다.
+else if (part == "cube_exploded") {
+  color("#4a90d9") sensor_deck();
+  // 큐브는 y=0 에서 반 잘라 안쪽 보스 4개가 보이게 한다
+  color("#f5f5f5") intersection() {
+    translate(cube_ctr() + [0, 0, 46]) marker_cube();
+    translate([0, 0, -200]) cube([400, 200, 400]);
+  }
+  color("#b0b4bc") for (p = stalk_screw_pts())
+    translate([stalk_cx + p[0], p[1], deck_top + stalk_h - 16]) cylinder(h = 66, d = 3, $fn = 24);
+  color("#d08a30") for (p = stalk_dowel_pts())
+    translate([stalk_cx + p[0], p[1], deck_top + stalk_h - dowel_in_flange])
+      cylinder(h = dowel_len, d = 3, $fn = 24);
+}
 // 문서용 뷰 — 마운트 분해도. 리세스·데이텀 패드 3-2-1 과 장공↔나사 정렬이 보인다.
 else if (part == "deck_exploded") {
   color("#4a90d9") sensor_deck();
@@ -77,6 +93,37 @@ else if (part == "chk_driver")
       translate([imu_pocket_x + imu_case_l/2 + sx*imu_slot_pitch/2, 0, deck_top])
         cylinder(h = 40, d = 7);
     union() { translate(cube_ctr()) marker_cube(); sensor_deck(); }
+  }
+// 데크↔배럴 나사 4개 둘레에 살이 온전한지 (다른 구멍과 겹치면 부피가 준다).
+// 온전하면 나사당 pi/4*(10^2-6.6^2)*3 = 133 mm^3, 4개 합 약 532.
+else if (part == "chk_deck_screw_ring")
+  intersection() {
+    sensor_deck();
+    for (x = deck_screw_x, sy = [-1, 1])
+      translate([x, sy*deck_screw_y, barrel_top])
+        difference() {
+          cylinder(h = deck_t, d = 10);
+          translate([0, 0, -1]) cylinder(h = deck_t + 2, d = 6.6);
+        }
+  }
+// 큐브 정합 구멍 4개 각각에 살이 있는지. hi = 0..3 으로 하나씩 본다.
+// 보스가 있으면 pi/4*(6.4^2-3.6^2)*6 = 132 mm^3, 패드(4)뿐이면 88 로 떨어진다.
+else if (part == "chk_cube_hole")
+  intersection() {
+    translate(cube_ctr()) marker_cube();
+    translate(cube_ctr() + [cube_fix_pts()[hi][0], cube_fix_pts()[hi][1], -cube_size/2])
+      difference() {
+        cylinder(h = 6, d = 6.4);
+        translate([0, 0, -1]) cylinder(h = 8, d = 3.6);
+      }
+  }
+// 스토크 안에서 큐브 나사를 조일 수 있는지 — 드라이버 통로(Ø7)가 막히면 부피가 잡힌다
+else if (part == "chk_stalk_access")
+  intersection() {
+    sensor_deck();
+    for (p = stalk_screw_pts())
+      translate([stalk_cx + p[0], p[1], barrel_top - 1])
+        cylinder(h = stalk_h + deck_t - stalk_flange_t + 1, d = 7);
   }
 else if (part == "chk_pads")
   intersection() {

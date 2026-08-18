@@ -53,10 +53,16 @@ module cube_ribs() {
 module cube_mount() {
   translate([0, 0, -h])
     cube([cube_pad, cube_pad_y, cube_pad_t*2], center = true);   // 아래 절반은 나중에 잘린다
-  // 셀프태핑 보스 2개 — 큐브 속이 비어 있으므로 위로 세우는 게 패드를 두껍게 하는 것보다 가볍다
-  for (s = [-1, 1])
-    translate([0, s*stalk_screw_s/2, -h + cube_pad_t - 0.01])
+  // 보스 4개 — 네 구멍 전부 살을 준다.
+  //   나사 2개(대각) : Ø8 x 9 → 패드 4 와 합쳐 셀프태핑 8 mm 확보
+  //   다월 2개(대각) : Ø7 x 6 → 다월이 6.5 mm 물린다
+  //   큐브 속이 비어 있으므로 위로 세우는 편이 패드를 통째로 두껍게 하는 것보다 훨씬 가볍다.
+  for (p = stalk_screw_pts())
+    translate([p[0], p[1], -h + cube_pad_t - 0.01])
       cylinder(h = cube_stud_h, d = cube_stud_d);
+  for (p = stalk_dowel_pts())
+    translate([p[0], p[1], -h + cube_pad_t - 0.01])
+      cylinder(h = cube_dpin_h, d = cube_dpin_d);
   // 패드 → 측벽 거싯 4개 (벽 안쪽면까지만, 바깥으로 삐져나가지 않게)
   gl = (h - wall_cube) - (cube_pad/2 - 1);
   for (a = [0, 90, 180, 270])
@@ -82,21 +88,21 @@ module cube_cuts() {
   // 패드 아래 절반 잘라내기 (바닥면 평탄화)
   translate([0, 0, -h - 20]) cube([200, 200, 40], center = true);
 
-  // 다월 2 (X 축) — 스토크 핀이 들어온다
-  for (s = [-1, 1])
-    translate([s*stalk_dowel_s/2, 0, -h - eps])
-      cylinder(h = cube_pad_t + 1, d = dowel_d + 2*fit_dowel);
+  // 다월 2 (대각) — 스토크 핀이 6.5 mm 들어온다
+  for (p = stalk_dowel_pts())
+    translate([p[0], p[1], -h - eps])
+      cylinder(h = dowel_len - dowel_in_flange + 0.5, d = dowel_d + 2*fit_dowel);
 
-  // M3 2 (Y 축) — 큐브 안쪽으로 세운 보스에 아래에서 직접 태핑한다.
-  // 패드(4)만으로는 체결 길이가 모자라 보스(9)를 더 세웠다. 너트도 인서트도 없다.
-  for (s = [-1, 1])
-    translate([0, s*stalk_screw_s/2, -h - eps])
+  // M3 2 (반대 대각) — 아래에서 보스에 직접 태핑한다. 너트도 인서트도 없다.
+  for (p = stalk_screw_pts())
+    translate([p[0], p[1], -h - eps])
       cylinder(h = m3_thread_len + eps, d = m3_selftap_d);
 
-  // 조립 방향 표식 — 마운트면에 +X 화살표 각인
-  translate([cube_pad/2 - 6, 0, -h - eps])
+  // 조립 방향 표식 — 마운트면에 +X 각인.
+  // 보스(0,±7)·(±7,0) 를 스치지 않도록 빈 모서리에 둔다.
+  translate([9.5, 9.5, -h - eps])
     linear_extrude(height = 0.6)
-      text("X+", size = 4.5, halign = "center", valign = "center",
+      text("X+", size = 3.5, halign = "center", valign = "center",
            font = "Liberation Sans:style=Bold");
 }
 

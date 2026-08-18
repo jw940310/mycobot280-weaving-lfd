@@ -30,9 +30,15 @@ neck_dowels_t = [ 34, 82 ];     // 넥 축 위 위치 (t)
 bulkheads_def = [ [ 45, 22, 0 ], [ 110, 22, 0 ], [ 130, 16, 0 ], [ 141, 0, 0 ] ];
 bulkhead_t    = 1.4;
 
-cable_slot_x = 32;              // 배럴 상면 케이블 진입 슬롯 후단
-cable_slot_l = 12;
+// 케이블 진입 슬롯 + 스트레인 릴리프. 데크 후단(x=38)보다 뒤에 둬서 데크에 안 가린다.
+// 타이 슬롯은 원래 센서 데크에 있었는데 데크↔배럴 체결 나사와 겹쳐서 배럴로 옮겼다.
+cable_slot_x = 20;              // 케이블 진입 슬롯 후단
+cable_slot_l = 10;
 cable_slot_w = 11;
+tie_slot_x   = 22;              // 케이블 타이 슬롯 (X 시작)
+tie_slot_l   = 6;
+tie_slot_w   = 3;
+tie_slot_y   = 9;               // 중심 |y| — 케이블 구멍(±5.5)과 2 mm 이상 떨어뜨린다
 
 // -----------------------------------------------------------------------------
 // 일체형 넥 + 노즐 + 볼 컵
@@ -179,9 +185,14 @@ module body_cuts(side) {
       cylinder(h = imu_boss_h + 2, d = imu_boss_d + 2*fit_slide + 0.4);
 
   // 케이블: 배럴 상면 진입 슬롯
-  hull() for (dx = [0, cable_slot_l])
-    translate([cable_slot_x + dx, 0, barrel_top - 4])
-      cylinder(h = 10, d = cable_slot_w);
+  hull() for (dx = [0, cable_slot_l], sy = [-1, 1])
+    translate([cable_slot_x + dx, sy*(cable_slot_w/2 - 2), barrel_top - 4])
+      cylinder(h = 10, d = 4);
+
+  // 케이블 타이 슬롯 2개 — 타이가 진입 슬롯 구간의 셸을 감아 케이블을 눌러 고정한다
+  for (sy = [-1, 1])
+    translate([tie_slot_x, sy*tie_slot_y - tie_slot_w/2, barrel_top - 7])
+      cube([tie_slot_l, tie_slot_w, 12]);
 
   // 케이블: 버트 인출
   p_last = grip_prof[len(grip_prof) - 1];

@@ -36,7 +36,7 @@ WT901C.stl  제조사 센서 원본 — sensor_deck.scad 가 import 한다 (지�
 config/   marker_cube.yaml — 면별 마커 포즈 (검출 노드가 읽는다)
 print/    marker_sheet.png — A4 600 dpi 마커 시트
 scripts/  자산 생성 / 검증 스크립트
-img/      미리보기 렌더 (iso / side / deck / imu_mount)
+img/      미리보기 렌더 (iso / side / deck / imu_mount / cube_mount)
           — 전부 WT901C.stl 원본이 들어간 상태로 렌더된 것
 ```
 
@@ -77,11 +77,19 @@ python3 scripts/stl_report.py stl/*.stl
 
 ```bash
 for c in chk_shells chk_deck_body chk_cube_deck chk_imu_deck chk_imu_cube \
-         chk_ball chk_driver chk_pads; do
+         chk_ball chk_driver chk_stalk_access; do
   openscad -D "part=\"$c\"" -o /tmp/$c.stl scad/parts.scad 2>/dev/null
 done
 python3 scripts/stl_report.py /tmp/chk_*.stl
 ```
+
+살이 남아 있어야 하는 검사 (부피가 커야 정상):
+
+| 파트 | 기대값 | 뜻 |
+|---|---|---|
+| `chk_pads` | > 100 mm³ | IMU Z 데이텀 패드 3점 아래 바닥살 |
+| `chk_deck_screw_ring` | ≈ 532 mm³ | 데크↔배럴 나사 4개 둘레가 다른 구멍과 안 겹침 |
+| `chk_cube_hole` (`-D hi=0..3`) | 각 ≈ 132 mm³ | 큐브 정합 구멍 4개 각각에 보스가 있음 (88이면 패드뿐) |
 
 ## 출력 전 확인
 
@@ -90,6 +98,7 @@ python3 scripts/stl_report.py /tmp/chk_*.stl
 - 서포트는 어느 파트도 필요 없다. 방향은 `render.sh` 가 이미 잡아 놓았다.
 - 조립 순서에 함정이 하나 있다 — **마커 큐브를 센서 데크에 먼저 결합**해야 한다.
   큐브는 5면이 막혀 있어 나중에는 나사를 조일 수 없다. 설계 문서 8절 참고.
+  다월은 스토크 플랜지의 X축 구멍(±7), 나사는 Y축 구멍(±7)이다.
 - WT901C 는 **−X·+Y 데이텀 패드 쪽으로 밀어붙인 채** 장공 나사를 조인다.
   장공이 4.0 × 15 로 헐거워 나사는 위치를 안 잡아준다 — 이 밀어붙임이 X·Y 재현성을 만든다.
 - `imu_slot_pitch = 42.8` 은 데이터시트와 제조사 STL 이 일치하는 값이다. 그래도 모듈 입고 후
