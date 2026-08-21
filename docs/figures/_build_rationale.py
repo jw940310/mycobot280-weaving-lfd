@@ -4,7 +4,7 @@
 capture_rig_design.html 의 자매 문서. 디자인 토큰(_css.txt)과 도면 시트 형식을
 그대로 쓰고, 도면 본문만 _bodies2.json 에서 가져온다.
 """
-import os, json
+import os, re, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.dirname(HERE)
@@ -25,6 +25,8 @@ EXTRA = """
   padding:2px 7px; border:1px solid currentColor; white-space:nowrap; line-height:1.5}
 .chip.no{color:var(--hot)} .chip.ok{color:var(--accent)} .chip.mid{color:var(--muted)}
 .stack{display:flex; flex-direction:column; gap:20px}
+.secno{font-family:var(--mono); font-size:.62em; font-weight:600; color:var(--accent);
+  letter-spacing:.04em; margin-right:.55em; vertical-align:.12em}
 section.blk{display:flex; flex-direction:column; gap:20px}
 .rule{border:0; border-top:1px solid var(--rule); margin:0}
 .corr{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;
@@ -88,10 +90,10 @@ A(f'''<title>두 번째 기둥과 진행축</title>
 A('''<header>
   <p class="eyebrow">위빙 LfD 캡처 리그 · 설계 결정 근거</p>
   <h1>두 번째 기둥과 진행축</h1>
-  <p class="lede">캡처 리그에서 구조를 더 줄일 수 있는지 다섯 번 검토하고 다섯 번 기각한 기록이다. 기둥을 하나로 줄이려는 시도와, Z 마스트를 고정해 진행축 리니어를 없애려는 시도가 각각 어디서 무너지는지 계산으로 남긴다. 마지막 §7에서는 목표에 제품화가 들어왔을 때 <strong>자체 강구조 자체를 상용 관절형 암으로 대체하는 안</strong>을 검토하고, 그 과정에서 앞의 판정 하나를 정정한다.</p>
+  <p class="lede">캡처 리그에서 구조를 더 줄일 수 있는지 다섯 번 검토하고 다섯 번 기각한 기록이다. 기둥을 하나로 줄이려는 시도와, Z 마스트를 고정해 진행축 리니어를 없애려는 시도가 각각 어디서 무너지는지 계산으로 남긴다. 마지막 §6에서는 목표에 제품화가 들어왔을 때 <strong>자체 강구조 자체를 상용 관절형 암으로 대체하는 안</strong>을 검토하고, 그 과정에서 앞의 판정들을 정정한다. 수용 기준을 <code>weave_params.extract()</code>에서 다시 도출한 결과 기각 근거가 하나의 기준에서 여러 기준으로 흩어진다는 점도 §4에 명시했다.</p>
   <dl class="specs">
     <div><dt>검토한 매크로 위상</dt><dd>6 <small>개</small></dd></div>
-    <div><dt>수용 기준</dt><dd>30 <small>Hz · 역산값</small></dd></div>
+    <div><dt>수용 기준</dt><dd>21~28 <small>Hz · 위빙 3~5 Hz</small></dd></div>
     <div><dt>자체 문형</dt><dd>146 <small>µm · 300 kg</small></dd></div>
     <div><dt>상용 관절암</dt><dd>34 <small>µm · 8.6 kg</small></dd></div>
   </dl>
@@ -167,24 +169,36 @@ A(table(["하중", "크기", "k = 141", "k = 722", "k = 1069", "<strong>k = 2319
         minw=680))
 A('''  <p class="note">케이블 드래그 하나만으로 외팔안은 71 µm — 절대 정확도 예산 146 µm의 절반이다. 이 항은 수용 시험 5번(TCP 마찰, 푸시풀 게이지)이 실측한다.</p>
 
-  <h3>그래서 기준은 30 Hz다</h3>
-  <pre class="calc"><span class="c">k 와 f_n 은 등가질량으로 묶인다:  k[N/mm] = m_eff·(2πf_n)²/1000,  m_eff ≈ 50 kg</span>
-<span class="c">요구:  Q · F_h · roll(f_n) / k  ≤  5 µm   (위빙 대역 오차 예산)</span>
+  <h3>그래서 기준은 몇 Hz인가 — extract() 로부터 역산한다</h3>
+  <p class="prose">기준값은 가정할 것이 아니라 <strong>수용 시험 4번이 실제로 쓰는 알고리즘</strong>에서 나와야 한다. <code>weave_params.extract()</code>에는 <strong>저역 필터가 없고</strong>, 피크 검출 문턱(prominence)이 신호 범위의 25&nbsp;%다. 구조 링이 이 알고리즘에 영향을 주는 경로는 셋이다.</p>
+  <pre class="calc"><span class="c">(a) 가짜 극값</span>
+  find_peaks prominence = 0.25 × (p97.5 − p2.5)
+  진폭 ±3 mm → 문턱 <span class="ok">1,500 µm</span>.  구조 링 수십 µm 로는 절대 못 넘는다.   <span class="ok">→ 무해</span>
 
-  이동질량 0.15 kg <span class="c">(더미 토치를 가정한 옛 스펙)</span>   →   f_n ≥  8.0 Hz
-  이동질량 1.8 kg  <span class="c">(케이블 분리)</span>              →   f_n ≥ <span class="ok">24.3 Hz</span>
-  이동질량 2.6 kg  <span class="c">(케이블 미분리)</span>             →   f_n ≥ <span class="ok">27.1 Hz</span>
-                                            <span class="c">여유를 둬 공표 기준 30 Hz</span>
+<span class="c">(b) 진폭 편향</span>  <span class="c">amplitude = mean(|diff(극값)|) / 2</span>
+  링은 위빙 <span class="no">고조파에 구동되므로 위상이 고정</span>돼 있다 — 평균으로 안 없어진다.
+  홀수 고조파면 인접 극값에서 부호가 뒤집혀 편향이 그대로 남는다.        <span class="no">→ 지배</span>
 
-<span class="c">채택안의 가정 민감도 — k 2319, f_n 34.4, 이동질량 1.8 kg [µm]</span>
-                Q=10    Q=15    Q=20    Q=25
-  컷오프 20 Hz    0.57    0.85    1.13    1.42
-  컷오프 25 Hz    0.88    <span class="ok">1.33</span>    1.77    2.21
-  컷오프 30 Hz    1.27    1.91    2.55    3.19
-  컷오프 40 Hz    1.68    2.51    3.35    <span class="ok">4.19</span>   <span class="c">← 최악 조합에서도 예산 안</span>
+<span class="c">(c) 주파수 편향</span>  <span class="c">frequency = 1 / (2 · median(diff(극값 시각)))</span>
+  링이 극값 시각을 Δt = a_ring·n / (A·ω) 만큼 민다.  n = f_n/f_w 이므로
+  <span class="no">f_n 이 높을수록 이 항은 커진다</span> — (b)와 반대 방향이다.              <span class="no">→ 지배</span></pre>
 
-  <span class="c">케이블을 이동측에 실으면 같은 최악 조합에서</span> <span class="no">6.05 µm — 예산 초과</span></pre>
-  <p class="note"><strong>기준 30 Hz는 임의값이 아니라 위빙 대역 예산 ±5 µm에서 역산한 값이다.</strong> 그리고 <strong>이 기준은 이동질량에 정비례해 움직인다</strong> — 더미 토치(0.15 kg)라면 8 Hz면 충분했고, 실물 CO2 토치라서 30 Hz가 됐다. 진자 모드 0.39 Hz는 인코더가 정확히 읽는 <em>강체 운동</em>이라 이 판정과 무관하다. 그래서 자유 힌지 안은 구조가 아니라 계측에서 기각됐다.</p>
+  <p class="prose">여기서 계산을 크게 단순화하는 사실이 하나 나온다.</p>
+  <pre class="calc"><span class="c">구동력도 허용치도 위빙 진폭에 비례한다</span>
+  응답  = Q · m·ω²·(0.81 A) · roll / k     ∝ A
+  허용  = 2 % × A                          ∝ A
+                                          <span class="ok">→ 진폭이 소거된다</span>
+
+  <span class="c">±2 mm 든 ±5 mm 든 같은 기준이다. 기준은 위빙 '주파수' 만의 함수다.</span></pre>''')
+A(table(["위빙 f<sub>w</sub>", "진폭 경로 (b)", "주파수 경로 (c)", "<strong>지배 기준</strong>"],
+        [[l("1 Hz"), n("f_n ≥ 4.7 Hz"),  n("f_n ≥ 7.0 Hz"),  n("<strong>7.0 Hz</strong>")],
+         [l("2 Hz"), n("f_n ≥ 9.4 Hz"),  n("f_n ≥ 13.9 Hz"), n("<strong>13.9 Hz</strong>")],
+         [l("<strong>3 Hz</strong> — 수용 시험 4번의 시험 범위"), n("f_n ≥ 14.0 Hz"), n("f_n ≥ 20.9 Hz"), n("<strong>20.9 Hz</strong>")],
+         [l("4 Hz"), n("f_n ≥ 18.7 Hz"), n("f_n ≥ 25.9 Hz"), n("<strong>25.9 Hz</strong>")],
+         [l("<strong>5 Hz</strong> — 이 문서가 주장해 온 상한"), n("f_n ≥ 23.4 Hz"), n("f_n ≥ 27.9 Hz"), n("<strong>27.9 Hz</strong>")]],
+        minw=640))
+A('''  <p class="note"><strong>기준은 단일 숫자가 아니라 “위빙을 몇 Hz까지 지원할 것인가”의 함수다.</strong> 수용 시험 4번이 실제로 시험하는 범위는 1·2·3&nbsp;Hz이므로 <strong>f<sub>n</sub> ≥ 21&nbsp;Hz</strong>가 그 사양에 대응하는 기준이고, 0.5~5&nbsp;Hz 전 범위를 덮으려면 <strong>28&nbsp;Hz</strong>다. 진자 모드 0.39&nbsp;Hz는 인코더가 정확히 읽는 <em>강체 운동</em>이라 이 판정과 무관하다 — 그래서 자유 힌지 안은 구조가 아니라 계측에서 기각됐다.</p>
+  <p class="note"><strong>앞서 이 문서가 쓴 30&nbsp;Hz는 두 오류가 서로를 상쇄한 값이었다.</strong> 허용치를 ±5&nbsp;µm으로 지나치게 좁게 잡았고(실제 요구는 2&nbsp;% = ±3&nbsp;mm에서 60&nbsp;µm), 반대로 구동 주파수를 1.5&nbsp;Hz로 낮게 잡았다(F<sub>h</sub>는 ω²에 비례하므로 5&nbsp;Hz에서 11배가 된다). 결과값 30은 21~28의 바깥이지만 크게 빗나가지는 않았고, <strong>도출 근거는 전부 교체됐다.</strong> §7의 정정 이력을 함께 볼 것.</p>
 </section>''')
 
 # ══ §2 외팔보 ══
@@ -372,23 +386,37 @@ A(table(["자세 자유도 제공자", "레버", "±30″ 시 오차", "성격"]
 A('''  <p class="note">그리고 상세설계에서 인덱싱 마운트를 없앨 때 <strong>클램프 재현성 20 µm 항</strong>도 함께 지웠는데, 힌지를 넣으면 그것이 부활한다. <strong>4G에도 도움이 안 된다</strong> — 모재가 머리 위에 있어 마스트가 판 가장자리를 지나 내려가야 하는데, 안쪽으로 눕히면 판과 간섭하고 바깥으로 눕히면 암의 도달이 더 나빠진다. 기존 해법(모재 프레임 하강)이 여전히 낫다.</p>
 </section>''')
 
-# ══ §4 20 Hz 벽 ══
+# ══ §4 판정 종합 ══
 A('<hr class="rule">')
 A('''<section class="blk">
-  <h2>20 Hz 벽 — 세 위상의 공통 뿌리</h2>
-  <p class="prose">붐 외팔, 자유 힌지, 인덱싱 힌지는 서로 다른 형태처럼 보이지만 <strong>“기둥을 하나로 줄인다”는 같은 뿌리</strong>에서 갈라져 나왔고, 각각 다른 항에서 같은 벽에 걸렸다.</p>''')
-A(fig("R_20Hz벽", "R", "30 Hz 벽", "1차 공진 · 위빙 대역 응답 · 최악 자세",
-      "검토한 대안들의 1차 공진과 그에 따른 위빙 대역 응답. 붐 외팔 8.9 Hz에서 41.4 마이크로미터, 인덱싱 힌지 17.0 Hz에서 8.1, 자유 힌지 27.9 Hz에서 4.8, 채택안 34.4 Hz에서 1.3 마이크로미터.",
-      "오른쪽 열이 실제 판정이다 — 예산 ±5 µm 안에 드는 것은 자유 힌지(한계)와 채택안뿐이고, 자유 힌지는 그마저 케이블을 분리했을 때만이다. <b>기각한 다섯 안은 부재를 키워서는 이 열을 못 고친다</b> — 응답이 k 에 반비례하는데 k 는 위상이 정하기 때문이다."))
+  <h2>판정 종합 — 위빙 공진은 생각보다 약한 기준이었다</h2>
+  <p class="prose">붐 외팔, 자유 힌지, 인덱싱 힌지는 서로 다른 형태처럼 보이지만 <strong>“기둥을 하나로 줄인다”는 같은 뿌리</strong>에서 갈라져 나왔다. 그런데 §1의 기준을 <code>extract()</code>로부터 다시 도출하고 나니, <strong>위빙 공진만으로는 이들 중 둘밖에 걸러내지 못한다.</strong> 나머지는 각각 다른 항에서 걸린다.</p>''')
+A(fig("R_20Hz벽", "R", "공진과 위빙 재현 오차", "수용 시험 4번 기준 · 최악 자세",
+      "검토한 대안들의 1차 공진과 위빙 3 Hz·5 Hz 에서의 재현 오차. 붐 외팔 8.9 Hz 는 3 Hz 에서 5.51 퍼센트, 채택안 34.4 Hz 는 0.65 퍼센트. 기준선은 위빙 3 Hz 지원 시 20.9 Hz, 5 Hz 지원 시 27.9 Hz.",
+      "<b>회색 빗금 넷은 위빙 3 Hz 까지는 통과한다.</b> 이 도면의 가치는 기각 목록이 아니라 그 반대다 — 위빙 공진 기준 하나로는 대안을 못 거른다는 것을 보여 준다. 5 Hz 열로 가면 채택안만 남고, 3 Hz 열에서 이들을 기각한 근거는 아래 표의 <b>다른 항</b>들이다."))
 
-A(table(["안", "무너지는 항", "f<sub>n</sub>", "위빙 대역 응답", "왜 대체가 안 되는가"],
-        [[l("붐 외팔"), d("기둥 비틀림 <code>T = F·L</code>"), n("8.9 ~ 19.4 Hz"), n("<strong>41.4 ~ 6.8 µm</strong>"), d("GJ 는 D³t 로만 커진다. φ318(167 kg)로도 28 Hz.")],
-         [l("자유 힌지"), d("각도 증폭 · 진자 복원력"), n("27.9 Hz"), n("4.8 µm <span class=\"chip mid\">한계</span>"), d("구조는 통과. 레버 1600 mm 의 각도 증폭은 인코더 등급으로만 살 수 있고, ±10″ = +₩123만에 정확도는 19 µm 악화.")],
-         [l("인덱싱 힌지"), d("마스트가 굽힘재로"), n("13.9 ~ 20.7 Hz"), n("<strong>15.6 ~ 5.5 µm</strong>"), d("힌지를 용접해 붙여도 20.7 Hz. 원인은 관절이 아니라 단일 기둥 외팔이라는 형상.")],
-         [l("r 리니어 제거"), d("4G 도달 · 재배치"), n("—"), n("여유 15 mm"), d("4축 암 350 mm 가 자세 + 오프셋 300 + 진행 ±150 을 겸할 수 없다.")],
-         [l("<strong>채택 · 문형 + r 리니어</strong>"), d("<strong>—</strong>"), n("<strong>34.4 Hz</strong>"), n("<strong>1.3 µm</strong>"), d("<strong>하중선이 기둥선 위, 매크로 전 축이 직선.</strong>")]],
-        minw=880))
-A('''  <p class="note">두 번째 기둥이 사는 것은 <strong>비틀림 레버암의 제거</strong>이고, 진행축 리니어가 사는 것은 <strong>각도 증폭의 제거</strong>다. 둘 다 다른 부품으로 대체되지 않는다 — 강성이나 정확도를 <em>더 비싸게 사는</em> 문제가 아니라, 그 항이 <em>존재하느냐 마느냐</em>의 문제이기 때문이다.</p>
+A(table(["안", "실제로 무너지는 항", "f<sub>n</sub>",
+         "위빙 3 Hz", "위빙 5 Hz", "케이블 10 N", "왜 대체가 안 되는가"],
+        [[l("붐 외팔 φ150 + 붐1200"), d("정적 강성 · 비틀림"), n("8.9 Hz"),
+          n('<span class="chip no">5.51 %</span>'), n('<span class="chip no">15.31 %</span>'), n('<span class="chip no">70.9 µm</span>'),
+          d("유일하게 <strong>세 기준 모두 미달</strong>. 케이블 드래그만으로 절대 예산 146 µm 의 절반을 먹는다.")],
+         [l("붐 외팔 φ216 + 붐850 (최선)"), d("비틀림 사이징 비효율 · 비용"), n("19.4 Hz"),
+          n('<span class="chip ok">1.85 %</span>'), n('<span class="chip no">3.09 %</span>'), n("11.6 µm"),
+          d("<strong>3 Hz 까지는 통과한다.</strong> 기각 근거는 위빙이 아니라 — GJ 가 D³t 로만 커져 φ318(167 kg)로도 28 Hz, 베이스 회전 강성이 지배항, 강재 물량이 오히려 늘어 비용 절감 0.")],
+         [l("자유 힌지"), d("각도 증폭 · 진자 복원력"), n("27.9 Hz"),
+          n('<span class="chip ok">1.91 %</span>'), n('<span class="chip no">3.18 %</span>'), n("10.3 µm"),
+          d("<strong>구조로는 원래 기각하지 않았다.</strong> 레버 1600 mm 의 각도 증폭 233 µm 는 인코더 등급으로만 살 수 있고(±10″ = +₩123만에 정확도는 19 µm 악화), 진자 복원력 23 N 이 남는다.")],
+         [l("인덱싱 힌지 (최선 ~ 강접)"), d("클램프 재현성 · 4G 무익"), n("17.0 ~ 20.7 Hz"),
+          n('<span class="chip ok">1.94 ~ 1.60 %</span>'), n('<span class="chip no">3.24 ~ 2.66 %</span>'), n("13.9 ~ 9.4 µm"),
+          d("<strong>구조 기각 근거가 가장 크게 약해진 안이다.</strong> 남는 사유는 인덱싱 마운트를 없애며 지웠던 클램프 재현성 20 µm 의 부활, 자세마다 재영점, 4G 도달에 도움이 안 됨.")],
+         [l("r 리니어 제거"), d("4G 도달 · 세팅 재배치"), n("—"), n("—"), n("—"), n("—"),
+          d("위빙과 무관. 4축 암 350 mm 가 자세 + 오프셋 300 + 진행 ±150 을 겸할 수 없다 — 모서리 도달 335 mm, 여유 15 mm.")],
+         [l("<strong>채택 · 문형 + r 리니어</strong>"), d("<strong>—</strong>"), n("<strong>34.4 Hz</strong>"),
+          n('<span class="chip ok">0.65 %</span>'), n('<span class="chip ok">1.08 %</span>'), n("<strong>4.3 µm</strong>"),
+          d("<strong>유일하게 세 기준을 모두, 여유를 두고 통과한다.</strong> 하중선이 기둥선 위에 있고 매크로 전 축이 직선이다.")]],
+        minw=1040))
+A('''  <p class="note"><strong>이 재도출로 문서의 논지가 바뀐다.</strong> 원래는 “다섯 안이 전부 20&nbsp;Hz 벽에 걸렸다”였는데, 실제로는 <strong>위빙 공진에 걸리는 것은 붐 외팔 φ150 한 안뿐</strong>이고 나머지는 각도 증폭·진자 복원력·클램프 재현성·비용·4G 도달 같은 <em>서로 다른 항</em>에서 걸린다. 결론(채택안)은 유지되지만 <strong>근거가 하나의 기준에서 여러 기준으로 흩어졌다</strong>는 점을 명시해 둔다 — 나중에 위빙 사양이 3&nbsp;Hz로 확정되면 이 표의 3&nbsp;Hz 열이 판정이 되고, 5&nbsp;Hz로 확정되면 5&nbsp;Hz 열이 판정이 된다.</p>
+  <p class="note">두 번째 기둥이 사는 것은 <strong>비틀림 레버암의 제거</strong>이고, 진행축 리니어가 사는 것은 <strong>각도 증폭의 제거</strong>다. 이 둘은 여전히 다른 부품으로 대체되지 않는다 — 강성이나 정확도를 <em>더 비싸게 사는</em> 문제가 아니라 그 항이 <em>존재하느냐 마느냐</em>의 문제이기 때문이다.</p>
 </section>''')
 
 # ══ §5 바뀐 것 ══
@@ -400,7 +428,7 @@ A('''<section class="blk">
     <li><span class="n">1</span><div class="b"><h3>r 스트로크 2000 → 600</h3><p>심이 300 mm이므로 양쪽 150 여유면 충분하다. 스케일 정확도가 ±45 → ±25 µm로 좋아지고 오차 RSS가 154 → 146 µm가 된다.</p></div><span class="crit">−₩33만</span></li>
     <li><span class="n">2</span><div class="b"><h3>빔 스팬 2400 → 1800</h3><p>r 축소와 함께 1200까지 줄이려다, 1G에서 심 중심~기둥면이 525 mm밖에 안 남는다는 것을 확인하고 되돌렸다. 스팬은 강성과 거의 무관하므로(1200↔1800이 0.6 Hz) 작업 공간 쪽으로 정한다.</p></div><span class="crit">825 mm 확보</span></li>
     <li><span class="n">3</span><div class="b"><h3>가새를 후방 전용으로</h3><p>강관 가새는 인장·압축을 모두 받으므로 한쪽으로만 몰아도 강성이 같다. 좌굴 여유 수만 배. 전면이 완전히 열리고 설치 깊이가 1400 → 900 mm가 된다.</p></div><span class="crit">0 Hz 손실</span></li>
-    <li><span class="n">4</span><div class="b"><h3>공진 공표값과 수용 기준을 함께 정정</h3><p>기존 79.6 Hz는 프레임만의 값이었다. 마스트를 직렬 항으로 넣으면 Z 완전 신장 시 34.4 Hz다. 동시에 수용 기준도 실물 토치 이동질량 기준으로 20 → 30 Hz로 올라간다. 여유는 15 %로 줄지만 통과한다. 수용 시험 3번에 <strong>“Z 완전 신장 상태에서 측정”</strong> 조건을 붙이고, <strong>정적 강성 k ≥ 1,500 N/mm</strong>를 별도 항목으로 추가한다.</p></div><span class="crit">34.4 Hz / 30 Hz</span></li>
+    <li><span class="n">4</span><div class="b"><h3>공진 공표값과 수용 기준을 함께 정정</h3><p>기존 79.6 Hz는 프레임만의 값이었다. 마스트를 직렬 항으로 넣으면 Z 완전 신장 시 34.4 Hz다. 수용 기준은 <code>extract()</code>에서 역산해 <strong>위빙 3 Hz 지원 시 21 Hz, 5 Hz 지원 시 28 Hz</strong>로 바뀐다(단일 숫자가 아니다). 수용 시험 3번에 <strong>“Z 완전 신장 상태에서 측정”</strong> 조건을 붙이고, 위빙과 무관한 <strong>정적 강성 k ≥ 250 N/mm</strong>(케이블 드래그 10 N에서 40 µm)를 별도 항목으로 추가한다.</p></div><span class="crit">34.4 Hz / 21~28 Hz</span></li>
   </ol>''')
 
 A('''  <h3>1G 작업 공간 — 스팬이 정하는 유일한 것</h3>
@@ -537,8 +565,11 @@ A("""  <p class="note">그리고 실무 제약 하나 — <strong>FARO를 사서
   재생 대상 myCobot 280 의 반복도  =  ±500 µm
 
   <span class="c">→ 위빙 대역 허용치는 5 µm 이 아니라 40~100 µm 로 보는 것이 맞다.</span>
-  <span class="c">  §1 에서 역산한 30 Hz 기준도 이 값을 다시 넣어 재도출해야 한다.</span>
-  <span class="c">  다만 f_n 이 위빙 분석 대역(0.5~10 Hz) 밖이어야 필터로 분리된다는 조건은 그대로다.</span></pre>
+
+<span class="c">§1 의 기준은 이 값을 넣어 재도출을 마쳤다 — extract() 의 실제 알고리즘에서 역산했다.</span>
+  위빙 3 Hz 까지 지원  →  f_n ≥ <span class="ok">20.9 Hz</span>   <span class="c">(수용 시험 4번이 시험하는 범위)</span>
+  위빙 5 Hz 까지 지원  →  f_n ≥ <span class="ok">27.9 Hz</span>
+  <span class="c">그리고 이 재도출로 기각 판정 셋이 위빙 기준만으로는 통과하게 됐다 — §4 참조.</span></pre>
 
   <h3>“완전 벤치마킹” 의 세 가지 해석</h3>""")
 A(table(["", "내용", "비용", "기간", "평가"],
@@ -584,13 +615,15 @@ A('''<section class="blk">
     <li><h3>가새 강성 식에서 부착 높이비를 빠뜨렸다</h3>
       <p><code>4·EA/L·(a/L)²</code> 로 계산해 89.1 Hz가 나왔으나 <code>(h/H)²</code> 항이 없었다. 정정하면 <strong>79.6 Hz</strong>다. 여전히 외팔의 4.6배라 결론은 안 바뀐다.</p></li>
     <li><h3>“관절형은 정확도가 아니라 접근성” 은 비교 대상을 잘못 잡았다</h3>
-      <p>갠트리 CMM(1~3&nbsp;µm)과의 비교로는 맞지만, <strong>비교했어야 할 대상은 내가 설계한 146&nbsp;µm였다.</strong> FARO급 2.5&nbsp;m 암은 34&nbsp;µm로 <span class="was">4.3배 더 정확하고 35배 가볍다</span>. 각도 증폭 논리 자체는 맞으나 그것으로 관절형 매크로를 통째로 기각한 것이 틀렸다 — <strong>위상이 아니라 실행 품질이 지배한다.</strong> §7 참조.</p></li>
+      <p>갠트리 CMM(1~3&nbsp;µm)과의 비교로는 맞지만, <strong>비교했어야 할 대상은 내가 설계한 146&nbsp;µm였다.</strong> FARO급 2.5&nbsp;m 암은 34&nbsp;µm로 <span class="was">4.3배 더 정확하고 35배 가볍다</span>. 각도 증폭 논리 자체는 맞으나 그것으로 관절형 매크로를 통째로 기각한 것이 틀렸다 — <strong>위상이 아니라 실행 품질이 지배한다.</strong> §6 참조.</p></li>
+    <li><h3>30&nbsp;Hz 기준은 두 오류가 서로를 상쇄한 값이었다</h3>
+      <p>허용치를 <span class="was">±5&nbsp;µm</span>로 지나치게 좁게 잡고(실제 요구는 2&nbsp;% = 60&nbsp;µm), 반대로 구동 주파수를 <span class="was">1.5&nbsp;Hz</span>로 낮게 잡았다(F<sub>h</sub> ∝ ω² 이라 5&nbsp;Hz에서 11배). <code>extract()</code>의 실제 알고리즘에서 다시 도출하면 <strong>위빙 3&nbsp;Hz 지원 시 21&nbsp;Hz, 5&nbsp;Hz 지원 시 28&nbsp;Hz</strong>다. 그리고 이 재도출로 <strong>기각 판정 셋이 위빙 기준만으로는 통과</strong>하게 되어 §4의 근거가 여러 항으로 흩어졌다.</p></li>
     <li><h3>위빙 대역 ±5&nbsp;µm 를 요구사항인 것처럼 써 왔다</h3>
-      <p>그 값은 마이크로 스테이지가 <em>우연히 낸 값</em>이지 요구사항이 아니다. 실제 요구는 수용 시험 4번의 “진폭 오차 ≤ 2 %”이고, 진폭 ±3&nbsp;mm에서 <strong>60&nbsp;µm</strong>다. 재생 대상 myCobot 280의 반복도는 ±500&nbsp;µm다. <span class="was">§1에서 역산한 30&nbsp;Hz 기준도 이 값을 다시 넣어 재도출해야 한다.</span></p></li>
+      <p>그 값은 마이크로 스테이지가 <em>우연히 낸 값</em>이지 요구사항이 아니다. 실제 요구는 수용 시험 4번의 “진폭 오차 ≤ 2 %”이고, 진폭 ±3&nbsp;mm에서 <strong>60&nbsp;µm</strong>다. 재생 대상 myCobot 280의 반복도는 ±500&nbsp;µm다. §1의 기준은 이 값을 넣어 <strong>재도출을 마쳤다</strong> — 결과는 아래 항목에 있다.</p></li>
     <li><h3>“위빙 고조파는 진폭이 작다”는 논거가 틀렸다</h3>
       <p><span class="was">기존 논거</span> — “삼각 위빙 3고조파는 진폭의 11 %, 5고조파는 4 %”. 구조에 걸리는 것은 변위가 아니라 <strong>가속도</strong>이고, 삼각파의 가속도 스펙트럼은 <strong>고조파에 걸쳐 평평</strong>하다. 6차(9 Hz)가 1차와 똑같은 힘을 낸다. 실제 결정타는 진폭이 아니라 <strong>f<sub>n</sub> 에 얹히는 고조파의 Q 배 증폭</strong>이다.</p></li>
     <li><h3>이동질량 150 g 은 더미 토치를 가정한 값이었다</h3>
-      <p>이 리그는 <strong>실물 CO2 반자동 용접</strong>의 위빙을 잰다. 토치 전체가 마이크로 이동측에 실리므로 <span class="was">0.15 kg</span> 이 아니라 <strong>1.8 kg</strong>(케이블 분리 시)이다. 반력이 질량에 정비례하므로 <strong>수용 기준이 20 → 30 Hz 로 올라간다.</strong> 채택안 34.4 Hz 는 여전히 통과하고 기각한 다섯 안은 더 크게 미달하므로 결론은 바뀌지 않는다.</p></li>
+      <p>이 리그는 <strong>실물 CO2 반자동 용접</strong>의 위빙을 잰다. 토치 전체가 마이크로 이동측에 실리므로 <span class="was">0.15 kg</span> 이 아니라 <strong>1.8 kg</strong>(케이블 분리 시)이다. 반력이 질량에 정비례하므로 <strong>수용 기준이 20 → 21~28&nbsp;Hz(위빙 3~5&nbsp;Hz)로 올라간다.</strong> 채택안 34.4 Hz 는 여전히 통과하고 기각한 다섯 안은 더 크게 미달하므로 결론은 바뀌지 않는다.</p></li>
     <li><h3>스팬과 r 스트로크를 한 덩어리로 줄였다</h3>
       <p>r을 600으로 줄일 근거(정확도·비용·4G 도달)를 스팬에도 적용해 1200으로 함께 줄였는데, <strong>둘은 독립 결정</strong>이다. 스팬은 강성과 거의 무관하고 1G 작업 공간만 정한다. 1200은 심 중심~기둥면이 525 mm로 필요치 700에 못 미친다.</p></li>
   </ol>
@@ -604,6 +637,13 @@ A('''<div class="foot">
 </div>
 </div>''')
 
+html = "\n\n".join(P)
+
+# h2 에 절 번호를 자동으로 붙인다 (본문 §N 참조와 대조 가능하게)
+import itertools
+_c = itertools.count(1)
+html = re.sub(r'<h2>', lambda m: f'<h2><span class="secno">§{next(_c)}</span>', html)
+
 out = os.path.join(DOCS, "macro_topology_rationale.html")
-open(out, "w", encoding="utf-8").write("\n\n".join(P))
+open(out, "w", encoding="utf-8").write(html)
 print(f"작성 완료: {out}  ({os.path.getsize(out):,} bytes)")

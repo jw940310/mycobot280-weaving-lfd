@@ -147,7 +147,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <p class="lede">강관 기둥 둘 사이에 빔을 강접으로 걸고 에어 밸런서로 마스트를 무중력으로 매단다. 구조에 외팔보가 하나도 없고, 진행은 직선축이, 위빙은 마이크로 스테이지가 담당한다. 자세와 말단 오프셋은 4축 계측 관절 암이 맡고, IMU가 제2트랙으로 검증한다.</p>
   <dl class="specs">
     <div><dt>절대 정확도</dt><dd>±0.20 <small>mm</small></dd></div>
-    <div><dt>위빙 대역 오차</dt><dd>±5 <small>µm</small></dd></div>
+    <div><dt>위빙 재현 오차</dt><dd>0.65 <small>% · 허용 2 %</small></dd></div>
     <div><dt>자세 정확도</dt><dd>0.025 <small>° · 투트랙</small></dd></div>
     <div><dt>1차 공진</dt><dd>33.3 <small>Hz · 계통값</small></dd></div>
     <div><dt>설치 면적</dt><dd>2400×1600</dd></div>
@@ -226,7 +226,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
   양단 지지  →  전도 모멘트 <span class="ok">0</span>  (카운터웨이트 불필요)
   앵커는 전도 방지가 아니라 <span class="c">기둥 고정단 확보</span>를 위해 넣는다.
   핀 접합이면 3,177 → 794 N/mm 로 4배 떨어진다.</pre>
-  <p class="note" style="margin-top:18px">면외(위빙 방향)가 약축이라는 점이 이 구조의 유일한 주의 사항이다. 마이크로 스테이지가 위빙을 흡수하지만 <strong>반력이 0이 되지는 않는다</strong> — 스테이지 마찰 0.05&nbsp;N에 이동질량 1.8&nbsp;kg의 <strong>관성 반력 0.58&nbsp;N</strong>(1.5&nbsp;Hz·±3&nbsp;mm)이 더해지고, 삼각 위빙은 가속도 스펙트럼이 고조파에 걸쳐 평평해 <strong>f_n에 얹히는 고조파가 Q≈15배로 증폭</strong>된다. 무가새 22.4&nbsp;Hz는 목표 30&nbsp;Hz에 한참 못 미친다. <strong>면외 대각 가새는 선택이 아니라 필수</strong>이며, 수용 시험 3번에서 실측으로 확인한다.</p>
+  <p class="note" style="margin-top:18px">면외(위빙 방향)가 약축이라는 점이 이 구조의 유일한 주의 사항이다. 마이크로 스테이지가 위빙을 흡수하지만 <strong>반력이 0이 되지는 않는다</strong> — 스테이지 마찰 0.05&nbsp;N에 이동질량 1.8&nbsp;kg의 <strong>관성 반력 0.58&nbsp;N</strong>(1.5&nbsp;Hz·±3&nbsp;mm)이 더해지고, 삼각 위빙은 가속도 스펙트럼이 고조파에 걸쳐 평평해 <strong>f_n에 얹히는 고조파가 Q≈15배로 증폭</strong>된다. 무가새 22.4&nbsp;Hz는 위빙 3&nbsp;Hz 기준(21&nbsp;Hz)은 겨우 넘지만 5&nbsp;Hz 기준(28&nbsp;Hz)에 미달한다. <strong>면외 대각 가새는 선택이 아니라 필수</strong>이며, 수용 시험 3번에서 실측으로 확인한다.</p>
 </section>
 
 <figure class="sheet"><div class="sheet-inner">
@@ -591,7 +591,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
       <tfoot><tr><td>RSS 합계</td><td class="num">≈ 0.15 mm</td><td>공표값 ±0.20 mm</td></tr></tfoot>
     </table>
   </div>
-  <p class="note" style="margin-top:18px"><strong>관절 암 항이 예산의 지배항</strong>이고, 그 안에서도 조인트 유격(96&nbsp;µm)이 인코더(70&nbsp;µm)보다 크다 — <strong>유격은 캘리브레이션으로 지울 수 없으므로 예압 베어링이 필수</strong>다. 인덱싱 마운트가 사라지면서 재현성 20&nbsp;µm 항도 함께 없어졌다. 매크로 축은 모두 직선이라 각도 증폭이 없다. 빔 처짐과 마스트 틸트는 r·Z 위치의 함수인 저주파 계통오차라 위빙 대역을 오염시키지 않고 LUT로 보정한다. 위빙 대역(0.5~10&nbsp;Hz) 오차는 마이크로 스케일 ±3&nbsp;µm에 스테이지 변형 2&nbsp;µm를 더한 <strong>±5&nbsp;µm</strong>인데, <strong>매크로와 완전히 무관하지는 않다</strong> — 마이크로가 걸러 낸 뒤에도 남는 관성 반력 0.58&nbsp;N이 구조 공진에서 Q배 증폭되므로, 이 예산은 <strong>수용 시험 3번(f_n ≥ 30&nbsp;Hz)이 지켜 주는 전제</strong> 위에 성립한다. 계산상 면외 1.5&nbsp;µm · 면내 2.8&nbsp;µm로 예산 안이다.</p>
+  <p class="note" style="margin-top:18px"><strong>관절 암 항이 예산의 지배항</strong>이고, 그 안에서도 조인트 유격(96&nbsp;µm)이 인코더(70&nbsp;µm)보다 크다 — <strong>유격은 캘리브레이션으로 지울 수 없으므로 예압 베어링이 필수</strong>다. 인덱싱 마운트가 사라지면서 재현성 20&nbsp;µm 항도 함께 없어졌다. 매크로 축은 모두 직선이라 각도 증폭이 없다. 빔 처짐과 마스트 틸트는 r·Z 위치의 함수인 저주파 계통오차라 위빙 대역을 오염시키지 않고 LUT로 보정한다. 위빙 대역(0.5~10&nbsp;Hz) 오차는 마이크로 스케일 ±3&nbsp;µm에 스테이지 변형 2&nbsp;µm를 더한 <strong>±5&nbsp;µm</strong>인데, <strong>매크로와 완전히 무관하지는 않다</strong> — 마이크로가 걸러 낸 뒤에도 남는 관성 반력 0.58&nbsp;N이 구조 공진에서 Q배 증폭되므로, 이 예산은 <strong>수용 시험 3번이 지켜 주는 전제</strong> 위에 성립한다. 다만 <strong>±5&nbsp;µm은 요구사항이 아니라 마이크로 스테이지가 낸 값</strong>이다 — 실제 요구는 수용 시험 4번의 진폭 오차 ≤ 2&nbsp;%이고, 그것으로 역산한 기준은 위빙 3&nbsp;Hz까지 f_n ≥ 21&nbsp;Hz, 5&nbsp;Hz까지 28&nbsp;Hz다. 계산상 면외 33.3&nbsp;Hz · 면내 28.5&nbsp;Hz로 통과한다.</p>
 </section>
 
 <figure class="sheet"><div class="sheet-inner">
@@ -763,7 +763,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <h2>수용 시험</h2>
   <div class="tbl-wrap"><table>
     <thead><tr><th>#</th><th>항목</th><th>방법</th><th>합격 기준</th></tr></thead>
-    <tbody><tr><td class="num">1</td><td class="rowlab">반복도</td><td>고정 기준점 20회 터치</td><td class="num">σ ≤ 0.05 mm</td></tr><tr><td class="num">2</td><td class="rowlab">절대 정확도</td><td>기준 스케일 바 2점 거리</td><td class="num">오차 ≤ 0.20 mm</td></tr><tr><td class="num">3</td><td class="rowlab">1차 공진 · 정적 강성</td><td>임팩트 해머 가진 + 토치 IMU 가속도 FFT로 f_n과 Q를, 푸시풀 게이지 + 다이얼로 k를 잰다. <strong>면내·면외 두 방향 모두, Z를 완전히 신장한 상태에서</strong></td><td class="num">f_n ≥ 30 Hz<br>k ≥ 1,500 N/mm<br>Q·F_h·roll/k ≤ 5 µm<br>(계산 33.3 / 28.5 Hz)</td></tr><tr><td class="num">4</td><td class="rowlab">위빙 재현</td><td>리니어 스테이지로 1·2·3 Hz × 진폭 2·3·5 mm 주입 후 <code>weave_params.extract()</code>로 되뽑기</td><td class="num">진폭 오차 ≤ 2 %</td></tr><tr><td class="num">4b</td><td class="rowlab">위빙 평면 자동 정렬</td><td>2G·3G 세팅에서 <strong>수직 성분을 포함한 삼각 위빙</strong>을 주입해 되뽑기. 관절 암이 평면을 따라 도는지 확인</td><td class="num">수직 성분 누락 0</td></tr><tr><td class="num">4d</td><td class="rowlab">특이점 회피</td><td>1G(하향) → 2G·3G(수평) → 4G(상향)로 자세를 연속 전환하며 관절 암 야코비안 조건수 기록</td><td class="num">조건수 ≤ 20<br>전 구간 연속</td></tr><tr><td class="num">4c</td><td class="rowlab">투트랙 일치도</td><td>관절 암 인코더 자세와 IMU 자세를 동시 기록해 차이 추이 확인</td><td class="num">RMS ≤ 0.3°<br>드리프트 없음</td></tr><tr><td class="num">5</td><td class="rowlab">TCP 마찰</td><td>푸시풀 게이지. 진행은 <strong>Z 방향(3G 조건)</strong>으로 잰다</td><td class="num">위빙 ≤ 0.15 N<br>Z 진행 ≤ 2 N</td></tr><tr><td class="num">6</td><td class="rowlab">간섭 검증</td><td>동일 시연을 리그 부착/미부착으로 수행. IMU 가속도 스펙트럼 + <strong>심 위치별 진행속도 프로파일</strong> 비교</td><td class="num">고조파 분포 유지<br>속도 드리프트 ≤ 5 %</td></tr></tbody>
+    <tbody><tr><td class="num">1</td><td class="rowlab">반복도</td><td>고정 기준점 20회 터치</td><td class="num">σ ≤ 0.05 mm</td></tr><tr><td class="num">2</td><td class="rowlab">절대 정확도</td><td>기준 스케일 바 2점 거리</td><td class="num">오차 ≤ 0.20 mm</td></tr><tr><td class="num">3</td><td class="rowlab">1차 공진 · 정적 강성</td><td>임팩트 해머 가진 + 토치 IMU 가속도 FFT로 f_n과 Q를, 푸시풀 게이지 + 다이얼로 k를 잰다. <strong>면내·면외 두 방향 모두, Z를 완전히 신장한 상태에서</strong>. 기준 f_n은 지원할 위빙 상한에서 역산한다 — <code>weave_params.extract()</code> 기준</td><td class="num">위빙 3 Hz까지 → f_n ≥ 21 Hz<br>위빙 5 Hz까지 → f_n ≥ 28 Hz<br>k ≥ 250 N/mm (케이블 10 N)<br>(계산 33.3 / 28.5 Hz)</td></tr><tr><td class="num">4</td><td class="rowlab">위빙 재현</td><td>리니어 스테이지로 1·2·3 Hz × 진폭 2·3·5 mm 주입 후 <code>weave_params.extract()</code>로 되뽑기</td><td class="num">진폭 오차 ≤ 2 %</td></tr><tr><td class="num">4b</td><td class="rowlab">위빙 평면 자동 정렬</td><td>2G·3G 세팅에서 <strong>수직 성분을 포함한 삼각 위빙</strong>을 주입해 되뽑기. 관절 암이 평면을 따라 도는지 확인</td><td class="num">수직 성분 누락 0</td></tr><tr><td class="num">4d</td><td class="rowlab">특이점 회피</td><td>1G(하향) → 2G·3G(수평) → 4G(상향)로 자세를 연속 전환하며 관절 암 야코비안 조건수 기록</td><td class="num">조건수 ≤ 20<br>전 구간 연속</td></tr><tr><td class="num">4c</td><td class="rowlab">투트랙 일치도</td><td>관절 암 인코더 자세와 IMU 자세를 동시 기록해 차이 추이 확인</td><td class="num">RMS ≤ 0.3°<br>드리프트 없음</td></tr><tr><td class="num">5</td><td class="rowlab">TCP 마찰</td><td>푸시풀 게이지. 진행은 <strong>Z 방향(3G 조건)</strong>으로 잰다</td><td class="num">위빙 ≤ 0.15 N<br>Z 진행 ≤ 2 N</td></tr><tr><td class="num">6</td><td class="rowlab">간섭 검증</td><td>동일 시연을 리그 부착/미부착으로 수행. IMU 가속도 스펙트럼 + <strong>심 위치별 진행속도 프로파일</strong> 비교</td><td class="num">고조파 분포 유지<br>속도 드리프트 ≤ 5 %</td></tr></tbody>
   </table></div>
 </section>
 
@@ -952,7 +952,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <h3 style="margin-top:30px">재검토 트리거</h3>
   <ul style="font-size:14.5px; line-height:1.7; padding-left:20px">
     <li>심이 곡선이거나 ±30&nbsp;mm를 넘는 횡이동이 필요 → <strong>XY 크로스 레일</strong> (+₩80만)</li>
-    <li>공진 실측이 30&nbsp;Hz 미달 → 수용 시험 3번의 대응 순서 (이동질량 → 가새 → 앵커 → 접합)</li>
+    <li>공진 실측이 기준 미달 → 수용 시험 3번의 대응 순서 (이동질량 → 가새 → 앵커 → 접합). 또는 <strong>지원할 위빙 상한을 낮춰</strong> 기준 자체를 내린다 — 3&nbsp;Hz면 21&nbsp;Hz, 5&nbsp;Hz면 28&nbsp;Hz다</li>
     <li>수용 시험 6번에서 <strong>마찰 1&nbsp;N이 실제로 시연을 왜곡한다는 결과</strong>가 나오면 → 체인을 1G·2G·4G 한정으로 재검토 (3G는 여전히 마스트)</li>
     <li>오차 예산의 지배항을 더 줄이려면 → 관절 암 조인트 유격 축소(예압 강화) 또는 인코더 등급 상향</li>
   </ul>

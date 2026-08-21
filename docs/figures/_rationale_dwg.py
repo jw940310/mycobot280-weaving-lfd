@@ -173,59 +173,69 @@ Q = f'''
 B["Q_각도증폭"] = {"vb": "0 0 940 502", "body": Q.strip()}
 
 
-# ══════════ R — 30 Hz 벽 ══════════
-X0, PXHZ, BH, XUM = 300, 13.5, 22, 1078
+# ══════════ R — 공진과 위빙 재현 오차 ══════════
+Q_, CUT_, MMOV_, MEFF_ = 15.0, 25.0, 1.8, 50.0
+def _roll(fn): return 1.0 if fn <= CUT_ else (CUT_/fn)**2
+def _err(fw, k, fn):
+    """진폭·주파수 두 경로 중 큰 오차 [%]. 진폭 A 는 소거되므로 임의값."""
+    A = 0.003
+    ar = Q_*MMOV_*(2*math.pi*fw)**2*0.81*A*_roll(fn)/(k*1000)
+    return max(ar/A*100, ar*(fn/fw)/(math.pi*A)*100)
+
+X0, PXHZ, BH, XE3, XE5 = 300, 13.5, 22, 990, 1078
 ROWS = [("붐 외팔 · 기둥 φ150 + 붐 1200",      8.9,  141,  "no"),
         ("붐 외팔 · 기둥 φ200 + 붐 850",       17.3, 629,  "no"),
-        ("붐 외팔 · 기둥 φ216 + 붐 850 (최선)", 19.4, 863,  "no"),
-        ("인덱싱 힌지 · 최선 조합",              17.0, 722,  "no"),
-        ("인덱싱 힌지 · 힌지를 강접해도",         20.7, 1069, "no"),
+        ("붐 외팔 · 기둥 φ216 + 붐 850 (최선)", 19.4, 863,  "meta"),
+        ("인덱싱 힌지 · 최선 조합",              17.0, 722,  "meta"),
+        ("인덱싱 힌지 · 힌지를 강접해도",         20.7, 1069, "meta"),
         ("자유 힌지 · 구조만 보면",              27.9, 967,  "meta"),
         ("채택 · 문형 스팬 1800",              34.4, 2319, "ok")]
 CLS = {"no":"fhot", "meta":"fn", "ok":"facc"}
-Q, CUT, FH = 15.0, 25.0, 0.389        # 이동질량 1.8 kg 의 고조파당 힘 [N]
-rows = []
-y = 108
+rows, y = [], 126
 for lab, v, k, kind in ROWS:
-    w = v*PXHZ
+    bw = v*PXHZ
     sty = ' style="fill:url(#hx)"' if kind == "meta" else ""
-    rows.append(f'<rect class="{CLS[kind]}" x="{X0}" y="{y}" width="{w:.0f}" height="{BH}"{sty}/>')
+    rows.append(f'<rect class="{CLS[kind]}" x="{X0}" y="{y}" width="{bw:.0f}" height="{BH}"{sty}/>')
     if kind == "meta":
-        rows.append(f'<rect class="ln-t fn" x="{X0}" y="{y}" width="{w:.0f}" height="{BH}"/>')
+        rows.append(f'<rect class="ln-t fn" x="{X0}" y="{y}" width="{bw:.0f}" height="{BH}"/>')
     cls = "ta" if kind == "ok" else ("t" if kind == "meta" else "th")
-    lx = X0 + w + 14
-    wall = X0 + 30*PXHZ
-    if lx < wall + 14: lx = wall + 16
+    lx = max(X0 + bw + 14, X0 + 27.9*PXHZ + 16)
     rows.append(f'<text class="{cls}" x="{lx:.0f}" y="{y+16}">{v} Hz</text>')
     rows.append(f'<text class="t" x="288" y="{y+16}" text-anchor="end">{lab}</text>')
-    um = Q*FH*(1.0 if v <= CUT else (CUT/v)**2)/k*1000
-    ucls = "ta" if um <= 5 else "th"
-    rows.append(f'<text class="{ucls}" x="{XUM}" y="{y+16}" text-anchor="end" '
-                f'style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">{um:.1f}</text>')
+    for fw, xx in ((3, XE3), (5, XE5)):
+        e = _err(fw, k, v)
+        c = "th" if e > 2 else "ta"
+        rows.append(f'<text class="{c}" x="{xx}" y="{y+16}" text-anchor="end" '
+                    f'style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">{e:.2f}</text>')
     y += 34
-ticks = "".join(f'<line class="ln-t" x1="{X0+h*PXHZ:.0f}" y1="94" x2="{X0+h*PXHZ:.0f}" y2="{y-4}"/>'
+ticks = "".join(f'<line class="ln-t" x1="{X0+h*PXHZ:.0f}" y1="112" x2="{X0+h*PXHZ:.0f}" y2="{y-4}"/>'
                 f'<text class="tm" x="{X0+h*PXHZ:.0f}" y="{y+14}" text-anchor="middle">{h}</text>'
-                for h in (0,10,20,40))
+                for h in (0,10,40))
 R = f'''
-  <text class="tb" x="40" y="34">검토한 매크로 위상 — 1차 공진과 위빙 대역 응답</text>
-  <text class="tm" x="40" y="56">실물 CO2 반자동 토치를 직결한 이동질량 1.8 kg 기준. 고조파당 힘 0.389 N, Q = 15, 손 동작 컷오프 25 Hz.</text>
-  <text class="tm" x="40" y="74">구조 변형은 스케일이 읽지 못하므로 후처리로 지울 수 없다.</text>
-  <line class="ln-t" x1="{XUM-150}" y1="94" x2="{XUM-150}" y2="{y-4}"/>
-  <text class="tm" x="{XUM}" y="84" text-anchor="end">위빙 대역 응답 [µm]</text>
-  <text class="tm" x="{XUM}" y="{y+14}" text-anchor="end">예산 ±5</text>
+  <text class="tb" x="40" y="34">검토한 매크로 위상 — 1차 공진과 위빙 재현 오차</text>
+  <text class="tm" x="40" y="56">실물 CO2 토치 이동질량 1.8 kg, Q = 15, 손 동작 컷오프 25 Hz. 판정은 수용 시험 4번 — weave_params.extract() 진폭·주파수 오차 ≤ 2 %.</text>
+  <text class="tm" x="40" y="74">구동력도 허용치도 위빙 진폭에 비례하므로 <tspan style="font-weight:600">진폭은 소거된다</tspan> — 기준은 위빙 주파수만의 함수다.</text>
+  <line class="ln-t" x1="{XE3-96}" y1="112" x2="{XE3-96}" y2="{y-4}"/>
+  <text class="tm" x="{XE3}" y="102" text-anchor="end">위빙 3 Hz [%]</text>
+  <text class="tm" x="{XE5}" y="102" text-anchor="end">5 Hz [%]</text>
+  <text class="tm" x="{XE5}" y="{y+14}" text-anchor="end">허용 2.00</text>
   {ticks}
-  <line class="hot" x1="{X0+30*PXHZ:.0f}" y1="88" x2="{X0+30*PXHZ:.0f}" y2="{y-4}" stroke-dasharray="7 5"/>
-  <text class="th" x="{X0+30*PXHZ:.0f}" y="82" text-anchor="middle">수용 기준 30 Hz</text>
-  <text class="tm" x="{X0+30*PXHZ:.0f}" y="{y+14}" text-anchor="middle">30</text>
+  <line class="hot" x1="{X0+20.9*PXHZ:.0f}" y1="106" x2="{X0+20.9*PXHZ:.0f}" y2="{y-4}" stroke-dasharray="7 5"/>
+  <text class="th" x="{X0+20.9*PXHZ:.0f}" y="100" text-anchor="middle">20.9</text>
+  <text class="tm" x="{X0+20.9*PXHZ:.0f}" y="{y+14}" text-anchor="middle">21</text>
+  <line class="hot-t" x1="{X0+27.9*PXHZ:.0f}" y1="106" x2="{X0+27.9*PXHZ:.0f}" y2="{y-4}" stroke-dasharray="4 5"/>
+  <text class="th" x="{X0+27.9*PXHZ:.0f}" y="100" text-anchor="middle">27.9</text>
+  <text class="tm" x="{X0+27.9*PXHZ:.0f}" y="{y+14}" text-anchor="middle">28</text>
   <text class="tm" x="{X0+40*PXHZ+30:.0f}" y="{y+14}">Hz</text>
   {"".join(rows)}
   <line class="ln-b" x1="{X0}" y1="{y-4}" x2="{X0+40*PXHZ:.0f}" y2="{y-4}"/>
-  <text class="tm" x="40" y="{y+54}">기준 30 Hz 는 임의값이 아니라 위빙 대역 예산 ±5 µm 에서 역산한 값이다 — 이동질량 1.8 kg 에서 24.3 Hz,</text>
-  <text class="tm" x="40" y="{y+71}">케이블을 이동측에 실으면(2.6 kg) 27.1 Hz 가 필요하고, 여유를 둬 30 Hz 로 공표한다.</text>
-  <text class="tm" x="40" y="{y+88}">회색 빗금 — 자유 힌지는 케이블 분리 시에만 한계선에 걸치고(4.8 µm), 각도 증폭과 진자 복원력 때문에 계측에서 기각됐다.</text>
+  <text class="th" x="{X0-12}" y="100" text-anchor="end">기준선 —</text>
+  <text class="tm" x="40" y="{y+54}">기준선은 임의값이 아니라 2 % 에서 역산한 값이다 — 위빙 3 Hz 까지 지원하면 f_n ≥ 20.9 Hz, 5 Hz 까지면 27.9 Hz.</text>
+  <text class="tm" x="40" y="{y+71}">회색 빗금 넷은 <tspan style="font-weight:600">위빙 기준만 보면 3 Hz 까지 통과한다.</tspan> 이들이 기각된 근거는 위빙 공진이 아니라 각각</text>
+  <text class="tm" x="40" y="{y+88}">비틀림 사이징 비효율 · 각도 증폭 233 µm · 진자 복원력 23 N · 클램프 재현성 부활 · 정적 강성(케이블 드래그)이다.</text>
 
-  <rect class="ln-t fp" x="800" y="{y+112}" width="262" height="20"/>
-  <text class="tn" x="812" y="{y+127}">DWG R · 30 Hz 벽</text>
+  <rect class="ln-t fp" x="800" y="{y+112}" width="278" height="20"/>
+  <text class="tn" x="812" y="{y+127}">DWG R · 공진과 위빙 재현 오차</text>
 '''
 B["R_20Hz벽"] = {"vb": f"0 0 1100 {y+144}", "body": R.strip()}
 
