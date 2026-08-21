@@ -1,0 +1,909 @@
+<title>SCARA 3-DoF 캡처 리그 설계도서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+
+<style>
+/* ── tokens ─────────────────────────────────── */
+:root{
+  --paper:#F2F4F4; --sheet:#FBFCFC; --sheet-2:#E9EDED; --panel:#FFFFFF;
+  --ink:#141A1B; --muted:#5C6A6C;
+  --rule:#C2CDCE; --rule-soft:#DBE2E2;
+  --acc:#0C6C84; --acc-wash:#DCECF0;
+  --hot:#BC4E16; --hot-wash:#F7E4D8;
+  --hatch:#B4C0C1;
+  --shadow:0 1px 2px rgba(20,26,27,.06), 0 8px 24px -16px rgba(20,26,27,.28);
+  --sans:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1416; --sheet:#161D1F; --sheet-2:#1D2628; --panel:#151C1E;
+    --ink:#E4EAEA; --muted:#93A2A4;
+    --rule:#2E393B; --rule-soft:#232C2E;
+    --acc:#5FBBD4; --acc-wash:#10333D;
+    --hot:#E4863F; --hot-wash:#3A2113;
+    --hatch:#32403F;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#000000; --sheet:#161D1F; --sheet-2:#1D2628; --panel:#151C1E;
+  --ink:#E4EAEA; --muted:#93A2A4;
+  --rule:#2E393B; --rule-soft:#232C2E;
+  --acc:#5FBBD4; --acc-wash:#10333D;
+  --hot:#E4863F; --hot-wash:#3A2113;
+  --hatch:#32403F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+}
+
+/* ── base ───────────────────────────────────── */
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.78; font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:62rem; margin:0 auto; padding:clamp(1rem,3vw,2.5rem) clamp(1rem,4vw,2.75rem) 5rem}
+.col{max-width:44rem}
+p{margin:0}
+strong{font-weight:600}
+em{font-style:normal; border-bottom:1px solid var(--acc)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc); outline-offset:3px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.stack{display:flex; flex-direction:column; gap:1.15rem}
+
+/* ── title block ────────────────────────────── */
+header{border:1px solid var(--rule); background:var(--sheet); box-shadow:var(--shadow); margin-bottom:2.5rem}
+.tb-top{padding:clamp(1.5rem,4vw,2.5rem) clamp(1.25rem,3vw,2rem) 1.5rem; border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:var(--mono); font-size:.7rem; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin-bottom:1rem
+}
+h1{
+  margin:0; font-size:clamp(1.9rem,5vw,2.9rem); line-height:1.14; font-weight:700;
+  letter-spacing:-.022em; text-wrap:balance
+}
+.lede{margin-top:.9rem; color:var(--muted); font-size:1.02rem; max-width:40rem}
+.tb-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr))}
+.tb-cell{padding:.95rem 1.25rem; border-right:1px solid var(--rule-soft); border-top:1px solid var(--rule-soft)}
+.tb-cell:last-child{border-right:0}
+.tb-k{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.3rem
+}
+.tb-v{font-family:var(--mono); font-size:1.02rem; font-weight:500; font-variant-numeric:tabular-nums}
+.tb-v small{font-size:.76rem; font-weight:400; color:var(--muted)}
+
+/* ── sections ───────────────────────────────── */
+.overview{margin-bottom:4rem}
+section{margin-bottom:4rem}
+.sec-head{display:flex; gap:1rem; align-items:baseline; border-top:2px solid var(--ink); padding-top:.8rem; margin-bottom:1.6rem}
+.sec-no{font-family:var(--mono); font-size:.82rem; font-weight:600; color:var(--acc); padding-top:.35rem}
+h2{margin:0; font-size:clamp(1.32rem,3vw,1.65rem); font-weight:600; letter-spacing:-.015em; line-height:1.3; text-wrap:balance}
+.sec-sub{color:var(--muted); font-size:.95rem; margin-top:.25rem}
+h3{
+  margin:2.4rem 0 .9rem; font-size:1.02rem; font-weight:600; letter-spacing:-.005em;
+  padding-bottom:.45rem; border-bottom:1px solid var(--rule-soft)
+}
+ul{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.5rem}
+li::marker{color:var(--acc)}
+li strong{font-weight:600}
+
+/* ── callouts ───────────────────────────────── */
+.note{
+  border-left:3px solid var(--acc); background:var(--sheet); padding:1rem 1.2rem;
+  display:flex; flex-direction:column; gap:.55rem
+}
+.note.warn{border-left-color:var(--hot)}
+.note-k{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--acc); font-weight:600
+}
+.note.warn .note-k{color:var(--hot)}
+
+/* ── formula ───────────────────────────────── */
+.calc{
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  background:var(--sheet); border:1px solid var(--rule-soft); border-left:3px solid var(--hot);
+  padding:1.05rem 1.2rem; font-size:.9rem; line-height:2; overflow-x:auto; white-space:pre
+}
+.calc b{color:var(--hot); font-weight:600}
+
+/* ── tables ─────────────────────────────────── */
+.tw{overflow-x:auto; border:1px solid var(--rule); background:var(--sheet)}
+table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:32rem}
+th,td{text-align:left; padding:.68rem .85rem; border-bottom:1px solid var(--rule-soft); vertical-align:top}
+thead th{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; background:var(--sheet-2); border-bottom:1px solid var(--rule); white-space:nowrap
+}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.num small{font-family:var(--sans); color:var(--muted)}
+tr.pick td{background:var(--acc-wash)}
+tr.total td{border-top:1.5px solid var(--ink); font-weight:600; background:var(--sheet-2)}
+.tag{
+  font-family:var(--mono); font-size:.72rem; font-weight:600; white-space:nowrap;
+  padding:.12rem .45rem; border:1px solid currentColor
+}
+.tag.no{color:var(--hot)}
+.tag.yes{color:var(--acc)}
+.tag.mech{color:var(--acc)}
+.tag.imu{color:var(--hot)}
+
+/* ── drawing sheets ─────────────────────────── */
+.dwg-sheet{
+  position:relative; margin:0; background:var(--panel);
+  border:1px solid var(--rule); padding:7px; box-shadow:var(--shadow)
+}
+.sheet-inner{border:1px solid var(--rule-soft)}
+.sheet-head{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px;
+  padding:11px 16px; border-bottom:1px solid var(--rule-soft);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase
+}
+.dwg-id{color:var(--acc); font-weight:600}
+.dwg-name{color:var(--ink); font-weight:500; letter-spacing:.06em}
+.dwg-meta{margin-left:auto; color:var(--muted); font-size:.66rem}
+.dwg-wrap{overflow-x:auto; padding:8px 12px 4px}
+svg.dwg{display:block; width:100%; min-width:560px; height:auto}
+
+.legend{
+  list-style:none; margin:0; padding:14px 18px 18px;
+  border-top:1px solid var(--rule-soft);
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:7px 26px; font-size:.85rem; line-height:1.5
+}
+.legend li{display:flex; gap:9px; align-items:baseline}
+.legend b{
+  flex:0 0 auto; font-family:var(--mono); font-size:.7rem; font-weight:600;
+  color:var(--acc); border:1px solid var(--rule); border-radius:50%;
+  width:19px; height:19px; display:grid; place-items:center; line-height:1;
+  transform:translateY(2px)
+}
+.legend span{color:var(--muted)}
+.legend strong{font-weight:500; color:var(--ink)}
+
+figcaption{
+  padding:13px 18px 15px; border-top:1px solid var(--rule-soft);
+  font-size:.85rem; color:var(--muted); line-height:1.62
+}
+figcaption b{color:var(--ink); font-weight:600}
+
+/* ── svg drawing tokens ─────────────────────── */
+.ln{fill:none; stroke:var(--ink); stroke-width:1.5}
+.ln-b{fill:none; stroke:var(--ink); stroke-width:2.4}
+.ln-t{fill:none; stroke:var(--rule); stroke-width:1}
+.ln-c{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:15 4 3 4}
+.ln-h{fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:8 5}
+.ln-d{fill:none; stroke:var(--muted); stroke-width:1}
+.acc{fill:none; stroke:var(--acc); stroke-width:2.4}
+.acc-t{fill:none; stroke:var(--acc); stroke-width:1.4}
+.hot{fill:none; stroke:var(--hot); stroke-width:2.4}
+.hot-t{fill:none; stroke:var(--hot); stroke-width:1.4}
+.hot-x{fill:none; stroke:var(--hot); stroke-width:3.4; stroke-linecap:round}
+.bar-o{fill:none; stroke:var(--ink); stroke-width:22; stroke-linecap:round}
+.bar-i{fill:none; stroke:var(--panel); stroke-width:18; stroke-linecap:round}
+.fp{fill:var(--panel)}
+.fa{fill:var(--acc-wash)}
+.fh{fill:var(--hot-wash)}
+.fn{fill:none}
+.fm{fill:var(--muted)}
+.fi{fill:var(--ink)}
+.fhot{fill:var(--hot)}
+text{font-family:var(--sans)}
+text.t{fill:var(--ink); font-size:13px; font-weight:500}
+text.tb{fill:var(--ink); font-size:14.5px; font-weight:600}
+text.tm{fill:var(--muted); font-family:var(--mono); font-size:11.5px}
+text.tn{fill:var(--ink); font-family:var(--mono); font-size:12px; font-weight:500}
+text.ta{fill:var(--acc); font-size:13px; font-weight:600}
+text.th{fill:var(--hot); font-size:13px; font-weight:600}
+
+footer{
+  border-top:1px solid var(--rule); margin-top:1rem; padding-top:1rem;
+  color:var(--muted); font-size:.8rem; font-family:var(--mono);
+  display:flex; flex-wrap:wrap; gap:.4rem 1.6rem
+}
+</style>
+
+<!-- shared arrowheads + hatch patterns -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--ink)"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--muted)"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--acc)"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--hot)"/></marker>
+    <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="var(--hatch)" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--hot)" stroke-width="1.1"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="page">
+
+<header>
+  <div class="tb-top">
+    <div class="eyebrow">CO₂ 아크 용접 · 위빙 LfD · 시연 캡처 계측</div>
+    <h1>SCARA 3-DoF 캡처 장비</h1>
+    <p class="lede">
+      CO₂ 반자동 용접 시연 캡처 — 위치 3축은 인코더가, 자세 3축은 IMU가 측정</p>
+  </div>
+  <div class="tb-grid">
+    <div class="tb-cell"><span class="tb-k">도달 반경</span><span class="tb-v">R550 <small>mm</small></span></div>
+    <div class="tb-cell"><span class="tb-k">계측 축</span><span class="tb-v">3 <small>+ IMU 3축</small></span></div>
+    <div class="tb-cell"><span class="tb-k">TCP 환산 마찰</span><span class="tb-v">&lt; 0.15 <small>N</small></span></div>
+    <div class="tb-cell"><span class="tb-k">위빙 재현 오차</span><span class="tb-v">0.03 <small>mm</small></span></div>
+    <div class="tb-cell"><span class="tb-k">구성비</span><span class="tb-v">₩215만</span></div>
+  </div>
+</header>
+
+<div class="overview col stack">
+  <p>연직 컬럼 위에 <strong>수직 회전축 2개(J1·J2)</strong>를 얹어 수평면 위치를 잡고, 컬럼을 타고 오르내리는
+    <strong>직동축 1개</strong>가 높이를 잡습니다. 그 끝에는 인코더가 하나도 없는 <strong>3-DoF 볼조인트</strong>가
+    달려 있어 용접사가 토치 각도를 마음대로 바꿔도 저항이 거의 없고, 자세 3축은 토치에 붙인 IMU가 읽습니다.</p>
+  <p>CO₂ 반자동 토치는 와이어 컨듀잇·가스 호스·전류 케이블이 한 다발로 따라옵니다.
+    그 케이블을 링크에 어떻게 얹느냐가 마찰 예산의 독립 항목이 됩니다.</p>
+</div>
+
+<!-- 01 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <div>
+      <h2>최대 위험: 계측 장치가 시연을 방해</h2>
+      <p class="sec-sub">정확도보다 먼저 풀어야 할 문제</p>
+    </div>
+  </div>
+  <div class="col stack">
+    <p>LfD의 목적은 자연스러운 사람의 동작을 뜨는 건데, 링키지의 마찰과 관성이 바로 그 동작을 바꿉니다.</p>
+
+    <div class="calc">위빙 관성력 = m_eff · A · (2πf)²
+CO₂ 토치 1.2 kg + 케이블 유효 0.8 kg, A = 3 mm, f = 1.5 Hz  →  <b>0.5 N</b></div>
+
+    <ul>
+      <li>사람 손의 힘 분해능 ≈ <span class="mono">0.1~0.5 N</span> → 팔의 마찰이 <span class="mono">0.2 N</span>만 되어도 용접사가 느낍니다.</li>
+      <li>관절형 6축 팔은 중력 보상 없이 마찰이 <span class="mono">수N</span> → 위빙 파형이 뭉개집니다.</li>
+      <li>진폭 <span class="mono">3 mm</span>는 박판 단락이행의 가장 좁은 위빙을 잡은 값 — 마찰 대비 <strong>최악 조건</strong>입니다. 후판 다층 개선에서는 <span class="mono">4~8 mm</span>로 커져 관성력이 오히려 여유를 만듭니다.</li>
+      <li>CO₂는 토치 케이블 다발이 함께 움직입니다 → 굽힘 반력이 조인트 마찰보다 커질 수 있어, 케이블 경로를 마찰 대책과 같은 급으로 다룹니다.</li>
+    </ul>
+
+    <div class="note">
+      <span class="note-k">설계 목표</span>
+      <p>TCP 환산 마찰 <strong>&lt; 0.15 N</strong>, 반영 관성 <strong>&lt; 0.5 kg</strong>.
+        이 제약이 기구 형식을 결정합니다.</p>
+    </div>
+
+    <div class="note warn">
+      <span class="note-k">대안 — 가장 싼 해법</span>
+      <p>무아크 드라이런 캡처(가스·와이어 송급을 끊고 동작만 시연). 그러면 기존 웹캠 계획이 그대로 살아납니다.
+        다만 CO₂ 단락이행은 초당 100회 넘는 단락·재점화의 소리와 미세 반력으로 아크 길이를 판단하는 작업입니다.
+        그 피드백이 빠져 동작이 달라진다는 판단이시라면 아래로 진행하시면 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <div>
+      <h2>기구 형식 — SCARA형 3-DoF 권장</h2>
+      <p class="sec-sub">회전축을 연직으로 세워 중력을 조인트 마찰에서 분리</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="tw">
+      <table>
+        <thead><tr><th>안</th><th>구성</th><th>마찰</th><th class="num">비용</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>A.</strong> 관절형 6축 (FARO 클론)</td>
+            <td>6 인코더 + 카운터웨이트</td>
+            <td>수 N (중력이 조인트에 실림)</td>
+            <td class="num">₩500만~</td>
+            <td><span class="tag no">✗ 시연 왜곡</span></td>
+          </tr>
+          <tr class="pick">
+            <td><strong>B.</strong> SCARA형 3-DoF</td>
+            <td>수직축 회전 ×2 + 수직 직동 ×1</td>
+            <td>0.1~0.2 N</td>
+            <td class="num">₩70~200만</td>
+            <td><span class="tag yes">★ 채택</span></td>
+          </tr>
+          <tr>
+            <td><strong>C.</strong> 드로우와이어 4개 다변측량</td>
+            <td>와이어 인코더 ×4</td>
+            <td>와이어 장력 5~15 N ×4</td>
+            <td class="num">₩60~100만</td>
+            <td><span class="tag no">✗ 손에 힘</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="note">
+        <span class="note-k">B를 고르는 결정적 이유</span>
+        <p>회전축이 수직이라 <strong>중력이 조인트 마찰에 전혀 실리지 않습니다.</strong>
+          수직(Z) 축만 카운터웨이트로 잡아주면 되고, 위빙은 주로 수평면 운동이라 Z축 마찰의 영향이 작습니다.</p>
+      </div>
+    </div>
+
+<figure class="dwg-sheet">
+ <div class="sheet-inner">
+  <div class="sheet-head">
+    <span class="dwg-id">도면 C</span>
+    <span class="dwg-name">비교 · 중력 하중 경로와 파형 손실</span>
+    <span class="dwg-meta">개념도 · 축척 없음</span>
+  </div>
+  <div class="dwg-wrap">
+   <svg class="dwg" viewBox="0 0 900 420" role="img" aria-label="관절형 6축과 SCARA 3축 비교. 관절형은 수평 회전축이라 중력이 각 조인트에 토크를 만들고 TCP 환산 마찰이 2에서 5뉴턴에 이르며, 복원된 위빙 파형이 진폭 손실과 피크 뭉개짐을 보인다. SCARA는 연직 회전축이라 중력이 컬럼을 타고 베이스로 흘러 마찰이 0.1에서 0.2뉴턴이고, 복원 파형이 실제 동작과 거의 일치한다.">
+
+    <line class="ln-t" x1="450" y1="18" x2="450" y2="404"/>
+
+    <!-- ── LEFT : articulated ── -->
+    <text class="th" x="44" y="38">✕  관절형 6축 — 회전축이 수평</text>
+
+    <rect class="ln-b" x="54" y="250" width="56" height="18" style="fill:url(#hx)"/>
+    <rect class="ln-b fp" x="70" y="168" width="24" height="84"/>
+    <line class="ln-c" x1="54" y1="168" x2="112" y2="168"/>
+    <line class="bar-o" x1="82" y1="168" x2="186" y2="130"/>
+    <line class="bar-i" x1="82" y1="168" x2="186" y2="130"/>
+    <line class="ln-c" x1="160" y1="130" x2="214" y2="130"/>
+    <line class="bar-o" x1="186" y1="130" x2="290" y2="186"/>
+    <line class="bar-i" x1="186" y1="130" x2="290" y2="186"/>
+    <circle class="ln-b fp" cx="82" cy="168" r="12"/>
+    <circle class="ln-b fp" cx="186" cy="130" r="11"/>
+    <circle class="hot fh" cx="290" cy="186" r="10"/>
+
+    <!-- gravity load at each link -->
+    <line class="ln-d" x1="134" y1="150" x2="134" y2="184" marker-end="url(#ai)"/>
+    <line class="ln-d" x1="238" y1="158" x2="238" y2="192" marker-end="url(#ai)"/>
+    <line class="ln-d" x1="290" y1="200" x2="290" y2="234" marker-end="url(#ai)"/>
+    <text class="tm" x="300" y="228">m·g</text>
+
+    <!-- torque arcs -->
+    <path class="hot-t" d="M 112 152 A 34 34 0 0 1 106 194" marker-end="url(#ah)"/>
+    <path class="hot-t" d="M 214 118 A 30 30 0 0 1 210 158" marker-end="url(#ah)"/>
+    <text class="th" x="122" y="120">τ = m·g·L</text>
+
+    <text class="th" x="150" y="240" style="font-size:14.5px">TCP 환산 마찰  2 ~ 5 N</text>
+    <text class="tm" x="150" y="259">중력 토크가 그대로 조인트 마찰로 전이</text>
+
+    <!-- ── RIGHT : SCARA ── -->
+    <text class="ta" x="504" y="38">✓  SCARA 3축 — 회전축이 연직</text>
+
+    <rect class="ln-b" x="506" y="250" width="64" height="18" style="fill:url(#hx)"/>
+    <rect class="ln-b fp" x="522" y="112" width="32" height="140"/>
+    <line class="ln-c" x1="538" y1="88" x2="538" y2="152"/>
+    <line class="bar-o" x1="538" y1="112" x2="676" y2="112"/>
+    <line class="bar-i" x1="538" y1="112" x2="676" y2="112"/>
+    <line class="ln-c" x1="676" y1="90" x2="676" y2="160"/>
+    <line class="bar-o" x1="676" y1="130" x2="796" y2="130"/>
+    <line class="bar-i" x1="676" y1="130" x2="796" y2="130"/>
+    <circle class="acc fp" cx="538" cy="112" r="12"/>
+    <circle class="acc fp" cx="676" cy="112" r="11"/>
+    <circle class="hot fh" cx="796" cy="130" r="10"/>
+
+    <!-- load path down the column -->
+    <polyline class="acc" points="712,126 538,126 538,242" marker-end="url(#aa)" style="stroke-width:3.4"/>
+    <text class="ta" x="566" y="204">중력 → 컬럼 → 베이스</text>
+    <text class="ta" x="600" y="84">τ_g = 0  (양 축 모두)</text>
+
+    <text class="ta" x="606" y="240" style="font-size:14.5px">TCP 환산 마찰  0.1 ~ 0.2 N</text>
+    <text class="tm" x="606" y="259">위빙 관성력 0.5 N 대비 40 % 이하</text>
+
+    <!-- ── waveform strip ── -->
+    <line class="ln-t" x1="20" y1="284" x2="880" y2="284"/>
+    <text class="tm" x="44" y="306">복원 위빙 파형</text>
+    <text class="tm" x="504" y="306">복원 위빙 파형</text>
+
+    <path class="ln-h" d="M 44 348 C 62 314 81 314 99 348 C 117 382 136 382 154 348 C 172 314 191 314 209 348 C 227 382 246 382 264 348 C 282 314 301 314 319 348 C 337 382 356 382 374 348"/>
+    <path class="hot" d="M 52 348 C 74 330 82 330 107 348 C 132 366 140 366 162 348 C 184 330 192 330 217 348 C 242 366 250 366 272 348 C 294 330 302 330 327 348 C 352 366 360 366 382 348"/>
+    <text class="th" x="44" y="400">진폭 손실 · 피크 뭉개짐 · 위상 지연</text>
+
+    <path class="ln-h" d="M 504 348 C 522 314 541 314 559 348 C 577 382 596 382 614 348 C 632 314 651 314 669 348 C 687 382 706 382 724 348 C 742 314 761 314 779 348 C 797 382 816 382 834 348"/>
+    <path class="hot" d="M 506 348 C 524 315 543 315 561 348 C 579 381 598 381 616 348 C 634 315 653 315 671 348 C 689 381 708 381 726 348 C 744 315 763 315 781 348 C 799 381 818 381 836 348"/>
+    <text class="ta" x="504" y="400">원형 유지 — 진폭 오차 ≈ 1 %</text>
+   </svg>
+  </div>
+  <figcaption><b>형식을 가르는 것은 인코더 등급이 아니라 중력이 어디로 흐르느냐다.</b> 점선은 용접사의 실제 손 동작, 실선은 리그가 기록한 파형이다. 관절형에서는 중력이 각 조인트에 토크를 만들고 그것이 마찰로 나타나, 정작 측정하려던 0.5&nbsp;N짜리 위빙 동작을 마찰이 눌러버린다.</figcaption>
+ </div>
+</figure>
+
+<figure class="dwg-sheet">
+ <div class="sheet-inner">
+  <div class="sheet-head">
+    <span class="dwg-id">도면 A</span>
+    <span class="dwg-name">평면도 · XY</span>
+    <span class="dwg-meta">Scale 1:1.25 · 단위 mm</span>
+  </div>
+  <div class="dwg-wrap">
+   <svg class="dwg" viewBox="0 0 900 570" role="img" aria-label="SCARA 캡처 리그 평면도. 베이스에서 J1 회전축, 길이 300mm의 L1 링크, J2 회전축, 길이 250mm의 L2 링크를 지나 TCP가 용접선 위에 놓인다. 도달 한계는 반경 550mm이며 TCP 뒤쪽 용접선에는 위빙 궤적이 그려져 있다.">
+
+    <!-- notes -->
+    <text class="tn" x="44" y="40">⊗  J1 · J2 회전축 — 지면에 수직(연직)</text>
+    <text class="tm" x="44" y="60">중력이 두 회전축에 토크를 만들지 않음</text>
+
+    <!-- workpiece (no fill: 치수선이 위로 지나가도 읽힘) -->
+    <rect class="ln fn" x="350" y="318" width="300" height="132"/>
+    <text class="tm" x="358" y="336">모재</text>
+
+    <!-- reach limit arc -->
+    <path class="ln-h" d="M 561 80 A 440 440 0 0 1 579 486"/>
+    <line class="ln-d" x1="588" y1="70" x2="566" y2="84"/>
+    <text class="tm" x="594" y="66">R550 도달 한계</text>
+
+    <!-- seam: welded (weave) behind TCP, remaining ahead -->
+    <polyline class="hot" points="372,356 380,338 399,374 418,338 437,374 456,338 475,374 494,338 513,374 532,338 551,374 560,356"/>
+    <line class="ln-h" x1="560" y1="356" x2="612" y2="356"/>
+    <line class="ln-d" x1="470" y1="398" x2="479" y2="376"/>
+    <text class="th" x="396" y="414">위빙 궤적 (진폭 확대 표시)</text>
+
+    <!-- seam dimension -->
+    <line class="ln-d" x1="372" y1="360" x2="372" y2="482"/>
+    <line class="ln-d" x1="612" y1="360" x2="612" y2="482"/>
+    <line class="ln-d" x1="372" y1="474" x2="612" y2="474" marker-start="url(#am)" marker-end="url(#am)"/>
+    <text class="tn" x="492" y="466" text-anchor="middle">용접선 300</text>
+
+    <!-- links -->
+    <line class="bar-o" x1="180" y1="300" x2="408" y2="226"/>
+    <line class="bar-i" x1="180" y1="300" x2="408" y2="226"/>
+    <line class="bar-o" x1="408" y1="226" x2="560" y2="356"/>
+    <line class="bar-i" x1="408" y1="226" x2="560" y2="356"/>
+
+    <!-- base -->
+    <rect class="ln-b" x="146" y="266" width="68" height="68" style="fill:url(#hx)"/>
+    <circle class="ln-b fp" cx="180" cy="300" r="17"/>
+    <line class="ln" x1="168" y1="288" x2="192" y2="312"/>
+    <line class="ln" x1="192" y1="288" x2="168" y2="312"/>
+
+    <!-- J2 -->
+    <circle class="acc fp" cx="408" cy="226" r="14"/>
+    <line class="ln" x1="398" y1="216" x2="418" y2="236"/>
+    <line class="ln" x1="418" y1="216" x2="398" y2="236"/>
+
+    <!-- wrist / TCP -->
+    <circle class="hot fp" cx="560" cy="356" r="15"/>
+    <circle class="fhot" cx="560" cy="356" r="5"/>
+
+    <!-- rotation arrows -->
+    <path class="acc-t" d="M 133 327 A 54 54 0 0 1 136 269" marker-end="url(#aa)"/>
+    <text class="ta" x="104" y="304" text-anchor="end">θ₁</text>
+    <path class="acc-t" d="M 367 219 A 42 42 0 0 1 397 185" marker-end="url(#aa)"/>
+    <text class="ta" x="352" y="196" text-anchor="end">θ₂</text>
+
+    <!-- L1 dimension (lower-right side) -->
+    <line class="ln-d" x1="180" y1="300" x2="199" y2="358"/>
+    <line class="ln-d" x1="408" y1="226" x2="427" y2="284"/>
+    <line class="ln-d" x1="194" y1="342" x2="422" y2="268" marker-start="url(#am)" marker-end="url(#am)"/>
+    <text class="tn" x="304" y="299" text-anchor="middle" transform="rotate(-18 304 299)">L1  300</text>
+
+    <!-- L2 dimension (upper-right side) -->
+    <line class="ln-d" x1="408" y1="226" x2="442" y2="186"/>
+    <line class="ln-d" x1="560" y1="356" x2="594" y2="316"/>
+    <line class="ln-d" x1="434" y1="196" x2="586" y2="326" marker-start="url(#am)" marker-end="url(#am)"/>
+    <text class="tn" x="510" y="255" text-anchor="middle" transform="rotate(40.5 510 255)">L2  250</text>
+
+    <!-- axis indicator -->
+    <line class="ln-d" x1="70" y1="512" x2="122" y2="512" marker-end="url(#am)"/>
+    <line class="ln-d" x1="70" y1="512" x2="70" y2="460" marker-end="url(#am)"/>
+    <text class="tm" x="128" y="516">X</text>
+    <text class="tm" x="62" y="456" text-anchor="end">Y</text>
+
+    <!-- title block -->
+    <rect class="ln-t fp" x="660" y="492" width="222" height="58"/>
+    <line class="ln-t" x1="660" y1="518" x2="882" y2="518"/>
+    <text class="tn" x="672" y="512">평면도 — 수평 2축 배치</text>
+    <text class="tm" x="672" y="538">DWG A · REV 0 · 위빙 LfD</text>
+   </svg>
+  </div>
+  <figcaption><b>수평면의 위치는 두 개의 회전만으로 결정된다.</b> J1·J2 축은 모두 지면에 수직(⊗)이라 링크 자중이 회전 방향에 전혀 실리지 않는다. 팔은 모재 위를 지나가고, TCP 뒤쪽에 남은 지그재그가 기록 대상인 위빙 궤적이다 — 실제 진폭 ±3&nbsp;mm는 도면 축척에서 2&nbsp;px에 불과해 확대해 그렸다.</figcaption>
+ </div>
+</figure>
+
+<figure class="dwg-sheet">
+ <div class="sheet-inner">
+  <div class="sheet-head">
+    <span class="dwg-id">도면 B</span>
+    <span class="dwg-name">정면도 · XZ</span>
+    <span class="dwg-meta">Scale 1:1.3 · 단위 mm</span>
+  </div>
+  <div class="dwg-wrap">
+   <svg class="dwg" viewBox="0 0 820 560" role="img" aria-label="SCARA 캡처 리그 정면도. 연직 컬럼에 Z 직동축 캐리지가 붙고 가스 스프링이 중력을 보상한다. 캐리지에서 수평으로 L1, L2 링크가 뻗어 나가고 끝에 볼조인트와 토치가 달려 모재를 향한다. J1과 J2의 회전축은 중력 방향과 평행하다.">
+
+    <!-- key claim -->
+    <text class="ta" x="400" y="52" text-anchor="middle" style="font-size:15px">회전축 ∥ g  →  중력 토크 = 0</text>
+    <line class="ln-d" x1="348" y1="62" x2="244" y2="112"/>
+    <line class="ln-d" x1="452" y1="62" x2="452" y2="124"/>
+
+    <!-- table -->
+    <line class="ln-b" x1="70" y1="470" x2="790" y2="470"/>
+    <g class="ln-t">
+      <line x1="86" y1="470" x2="75" y2="482"/><line x1="126" y1="470" x2="115" y2="482"/>
+      <line x1="166" y1="470" x2="155" y2="482"/><line x1="206" y1="470" x2="195" y2="482"/>
+      <line x1="246" y1="470" x2="235" y2="482"/><line x1="286" y1="470" x2="275" y2="482"/>
+      <line x1="326" y1="470" x2="315" y2="482"/><line x1="366" y1="470" x2="355" y2="482"/>
+      <line x1="406" y1="470" x2="395" y2="482"/><line x1="446" y1="470" x2="435" y2="482"/>
+      <line x1="486" y1="470" x2="475" y2="482"/><line x1="526" y1="470" x2="515" y2="482"/>
+      <line x1="566" y1="470" x2="555" y2="482"/><line x1="606" y1="470" x2="595" y2="482"/>
+      <line x1="646" y1="470" x2="635" y2="482"/><line x1="686" y1="470" x2="675" y2="482"/>
+      <line x1="726" y1="470" x2="715" y2="482"/><line x1="766" y1="470" x2="755" y2="482"/>
+    </g>
+
+    <!-- column -->
+    <rect class="ln-b fp" x="170" y="86" width="44" height="384"/>
+    <line class="ln-c" x1="192" y1="70" x2="192" y2="490"/>
+    <line class="ln-t" x1="178" y1="100" x2="178" y2="452"/>
+    <line class="ln-t" x1="206" y1="100" x2="206" y2="452"/>
+    <rect class="ln-b" x="136" y="452" width="112" height="18" style="fill:url(#hx)"/>
+
+    <!-- linear scale -->
+    <rect class="acc-t fn" x="216" y="112" width="9" height="330"/>
+    <g class="acc-t">
+      <line x1="216" y1="130" x2="225" y2="130"/><line x1="216" y1="170" x2="225" y2="170"/>
+      <line x1="216" y1="210" x2="225" y2="210"/><line x1="216" y1="250" x2="225" y2="250"/>
+      <line x1="216" y1="290" x2="225" y2="290"/><line x1="216" y1="330" x2="225" y2="330"/>
+      <line x1="216" y1="370" x2="225" y2="370"/><line x1="216" y1="410" x2="225" y2="410"/>
+    </g>
+
+    <!-- Z carriage -->
+    <rect class="acc fa" x="150" y="150" width="84" height="66"/>
+
+    <!-- gas spring -->
+    <line class="ln-b" x1="234" y1="216" x2="248" y2="216"/>
+    <line class="ln-b" x1="248" y1="216" x2="248" y2="306"/>
+    <rect class="ln fp" x="238" y="306" width="20" height="116"/>
+    <line class="ln-b" x1="248" y1="422" x2="248" y2="450"/>
+    <line class="ln-b" x1="214" y1="450" x2="252" y2="450"/>
+
+    <!-- Z dimension -->
+    <line class="ln-d" x1="150" y1="152" x2="106" y2="152"/>
+    <line class="ln-d" x1="150" y1="386" x2="106" y2="386"/>
+    <line class="ln-d" x1="118" y1="152" x2="118" y2="386" marker-start="url(#am)" marker-end="url(#am)"/>
+    <text class="tn" x="108" y="269" text-anchor="middle" transform="rotate(-90 108 269)">Z 300</text>
+
+    <!-- gravity -->
+    <line class="ln-b" x1="72" y1="196" x2="72" y2="300" marker-end="url(#ai)" style="stroke-width:3"/>
+    <text class="tb" x="84" y="256">g</text>
+
+    <!-- arm -->
+    <line class="ln-c" x1="240" y1="116" x2="240" y2="206"/>
+    <rect class="ln-b fp" x="232" y="138" width="234" height="26"/>
+    <line class="ln-c" x1="452" y1="124" x2="452" y2="234"/>
+    <rect class="ln-b fp" x="440" y="164" width="198" height="24"/>
+
+    <!-- wrist + torch assembly -->
+    <circle class="hot fh" cx="622" cy="200" r="17"/>
+    <g transform="translate(622,206) rotate(-21.5)">
+      <rect class="ln-b fp" x="-9" y="0" width="18" height="200"/>
+      <rect class="hot" x="-13" y="26" width="26" height="24" style="fill:url(#hxh)"/>
+      <rect class="acc fa" x="9" y="112" width="36" height="18"/>
+      <polygon class="ln-b fp" points="-9,200 9,200 6,224 -6,224"/>
+    </g>
+
+    <!-- workpiece + arc -->
+    <rect class="ln-b fp" x="612" y="414" width="176" height="18"/>
+    <rect class="ln" x="632" y="432" width="22" height="38" style="fill:url(#hx)"/>
+    <rect class="ln" x="752" y="432" width="22" height="38" style="fill:url(#hx)"/>
+    <circle class="fhot" cx="704" cy="412" r="6"/>
+    <g class="hot-t">
+      <line x1="704" y1="398" x2="704" y2="390"/><line x1="690" y1="404" x2="682" y2="400"/>
+      <line x1="718" y1="404" x2="726" y2="400"/><line x1="694" y1="396" x2="688" y2="388"/>
+      <line x1="714" y1="396" x2="720" y2="388"/>
+    </g>
+
+    <!-- balloons -->
+    <g class="ln-t"><line x1="122" y1="122" x2="166" y2="132"/></g>
+    <circle class="ln-t fp" cx="110" cy="118" r="13"/><text class="tn" x="110" y="122" text-anchor="middle">1</text>
+
+    <g class="ln-t"><line x1="286" y1="452" x2="230" y2="424"/></g>
+    <circle class="ln-t fp" cx="298" cy="458" r="13"/><text class="tn" x="298" y="462" text-anchor="middle">2</text>
+
+    <g class="ln-t"><line x1="322" y1="358" x2="262" y2="358"/></g>
+    <circle class="ln-t fp" cx="334" cy="358" r="13"/><text class="tn" x="334" y="362" text-anchor="middle">3</text>
+
+    <g class="ln-t"><line x1="494" y1="238" x2="456" y2="206"/></g>
+    <circle class="ln-t fp" cx="504" cy="246" r="13"/><text class="tn" x="504" y="250" text-anchor="middle">4</text>
+
+    <g class="ln-t"><line x1="566" y1="256" x2="610" y2="212"/></g>
+    <circle class="ln-t fp" cx="556" cy="264" r="13"/><text class="tn" x="556" y="268" text-anchor="middle">5</text>
+
+    <g class="ln-t"><line x1="690" y1="188" x2="646" y2="238"/></g>
+    <circle class="ln-t fp" cx="700" cy="180" r="13"/><text class="tn" x="700" y="184" text-anchor="middle">6</text>
+
+    <g class="ln-t"><line x1="576" y1="336" x2="658" y2="322"/></g>
+    <circle class="ln-t fp" cx="564" cy="338" r="13"/><text class="tn" x="564" y="342" text-anchor="middle">7</text>
+
+    <!-- title block -->
+    <rect class="ln-t fp" x="586" y="496" width="212" height="52"/>
+    <line class="ln-t" x1="586" y1="522" x2="798" y2="522"/>
+    <text class="tn" x="598" y="516">정면도 — 중력 하중 경로</text>
+    <text class="tm" x="598" y="542">DWG B · REV 0 · 위빙 LfD</text>
+   </svg>
+  </div>
+  <ol class="legend">
+    <li><b>1</b><span><strong>컬럼</strong> — 모든 자중을 베이스로 흘려보내는 강성 기둥</span></li>
+    <li><b>2</b><span><strong>Z 직동축 + 리니어 스케일</strong> 5&nbsp;µm</span></li>
+    <li><b>3</b><span><strong>가스 스프링</strong> — Z축 중력 보상 (Z만 보상하면 끝)</span></li>
+    <li><b>4</b><span><strong>J1 · J2 로터리 인코더</strong> — 연직축, 위치 X·Y 담당</span></li>
+    <li><b>5</b><span><strong>3-DoF 볼조인트</strong> — 계측하지 않음, 마찰 ≈ 0</span></li>
+    <li><b>6</b><span><strong>절연 블록</strong> — 용접전류 차단 (도면 D 참조)</span></li>
+    <li><b>7</b><span><strong>IMU</strong> ICM-42688-P · 1&nbsp;kHz SPI — 자세 3축 담당</span></li>
+  </ol>
+  <figcaption><b>중력은 조인트가 아니라 컬럼이 받는다.</b> 두 회전축이 g와 나란하므로 J1·J2에 걸리는 중력 토크는 0이고, 보상이 필요한 축은 Z 하나뿐이라 가스 스프링 한 개로 끝난다. 아크와 최근접 링크 하단 사이는 열영향을 피해 <b>≥ 300&nbsp;mm</b>를 확보한다. 토치 케이블 다발은 L1·L2 상면을 따라 클램핑해 볼조인트 이후 자유 구간을 200&nbsp;mm 이하로 줄인다.</figcaption>
+ </div>
+</figure>
+
+    <div class="col">
+      <p><strong>말단 볼조인트는 계측하지 않습니다.</strong> CO₂ 반자동의 작업각·진행각(전진법·후진법 <span class="mono">10~15°</span>)을
+        용접사가 자유롭게 바꿔도 저항이 거의 없고, 그 3축은 IMU가 <span class="mono">0.3°</span> 정확도로 읽습니다.
+        컨택트 팁~모재 거리(CTWD)는 Z 직동축과 IMU 자세로 함께 복원됩니다.
+        도달 반경 <span class="mono">550 mm</span>, 심 길이 <span class="mono">300 mm</span> 시연에 충분합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">03</span>
+    <div>
+      <h2>자유도 6개를 누가 맡는가</h2>
+      <p class="sec-sub">손목 3축을 계측에서 빼는 것이 이 설계의 경제성 전부</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="col">
+      <p>인코더 3개(₩50~200만)와 기구 복잡도가 사라지고, 동시에 용접사가 느끼는 저항도 사라집니다.</p>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>자유도</th><th>계측 수단</th><th class="num">절대 정확도</th><th class="num">위빙 대역 정확도</th><th class="num">TCP 마찰 기여</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag mech">기계식</span> X · Y</td>
+            <td>J1 · J2 로터리 인코더 + 순기구학</td>
+            <td class="num">0.3 mm</td><td class="num">0.03 mm</td><td class="num">0.06 N</td>
+          </tr>
+          <tr>
+            <td><span class="tag mech">기계식</span> Z</td>
+            <td>직동축 리니어 스케일</td>
+            <td class="num">5 µm</td><td class="num">5 µm</td><td class="num">0.5 ~ 2 N <small>(연직)</small></td>
+          </tr>
+          <tr>
+            <td><span class="tag imu">IMU</span> Roll · Pitch</td>
+            <td>가속도계 중력 기준 + 자이로</td>
+            <td class="num">0.2 ~ 0.5°</td><td class="num">0.02°</td><td class="num">0</td>
+          </tr>
+          <tr>
+            <td><span class="tag imu">IMU</span> Yaw</td>
+            <td>자이로 적분 + 링크 기구학 구속</td>
+            <td class="num">1 ~ 2°</td><td class="num">0.02°</td><td class="num">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="note">
+        <span class="note-k">Z축 마찰만 큰 이유</span>
+        <p>리니어 가이드 특성 때문인데, 위빙은 심에 수직인 <em>수평</em> 진동이라 Z축을 거의 쓰지 않아 실제 영향은 작습니다.
+          다만 수직 상진·하진이나 상향 자세에서는 이 값이 지배적이 되므로, 그때는 가스 스프링 대신
+          카운터웨이트 + 저마찰 볼부시를 검토합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">04</span>
+    <div>
+      <h2>오차 예산</h2>
+      <p class="sec-sub">reach 550 mm 기준 · TCP 오차 ≈ Σ (관절 각오차 × 그 관절에서 TCP까지 거리)</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>항목</th><th class="num">절대 정확도 기여</th><th class="num">위빙 대역(0.5~10 Hz) 기여</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>J1 인코더 (광학 20000 CPR, ±30″)</td><td class="num">0.077 mm</td><td class="num">0.02 mm</td></tr>
+          <tr><td>J2 인코더 (동일)</td><td class="num">0.035 mm</td><td class="num">0.01 mm</td></tr>
+          <tr><td>Z 리니어 스케일 (5 µm)</td><td class="num">0.005 mm</td><td class="num">~0</td></tr>
+          <tr><td>예압 베어링 유격 (&lt;5 µm)</td><td class="num">0.01 mm</td><td class="num">0.01 mm</td></tr>
+          <tr><td>탄소섬유 링크 동적 처짐 (0.5 N 하중)</td><td class="num">—</td><td class="num">0.006 mm</td></tr>
+          <tr><td>기구학 캘리브레이션 잔차</td><td class="num">0.2~0.3 mm</td><td class="num">~0 (저주파 계통오차)</td></tr>
+          <tr><td>열팽창 (CF 링크, ΔT 10°C)</td><td class="num">0.01 mm</td><td class="num">~0</td></tr>
+          <tr class="total"><td>합계 (RSS)</td><td class="num">≈ 0.3 mm</td><td class="num">≈ 0.03 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="note">
+        <span class="note-k">핵심</span>
+        <p>위빙 진폭 <span class="mono">3 mm</span> 대비 재현 오차 <strong>1% 수준</strong>. 절대 <span class="mono">0.3 mm</span>는
+          LfD에 과분합니다 — DMP는 궤적 형상을 학습하고, 절대 좌표계는 재생 시 모재 기준으로 재정합되니까요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">05</span>
+    <div>
+      <h2>용접 환경 대응 — 전기 절연이 1순위</h2>
+      <p class="sec-sub">정확도가 아니라 안전·화재 항목</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="col">
+      <div class="note warn">
+        <span class="note-k">⚠ 절연</span>
+        <p>토치 마운트에 <strong>세라믹/G10 절연 블록 필수.</strong> 용접 전류 <span class="mono">80~350 A</span>가
+          팔 베어링을 타고 흐르면 볼-레이스 간 아크로 베어링이 즉시 파괴되고 인코더가 죽습니다.
+          CO₂ 단락이행은 초당 100회 이상 전류가 급변하므로 전기침식이 그만큼 빨라집니다.
+          접지 클램프는 반드시 모재에, 아크 지점 가까이.</p>
+      </div>
+    </div>
+
+<figure class="dwg-sheet">
+ <div class="sheet-inner">
+  <div class="sheet-head">
+    <span class="dwg-id">도면 D</span>
+    <span class="dwg-name">말단 상세 · 볼조인트 ~ 토치</span>
+    <span class="dwg-meta">Scale 2:1 · 단위 mm</span>
+  </div>
+  <div class="dwg-wrap">
+   <svg class="dwg" viewBox="0 0 760 430" role="img" aria-label="말단 상세도. L2 링크 끝의 3자유도 볼조인트에서 절연 블록을 거쳐 토치가 이어지고, 토치 몸통에 IMU가 붙는다. 절연 블록 아래에 X 표시가 있어 모재에서 팔로 흐르려는 용접전류가 차단됨을 나타낸다. 접지 클램프는 모재에 직접 물린다.">
+    <rect class="ln-b fp" x="34" y="132" width="170" height="28"/>
+    <text class="tm" x="46" y="124">L2 링크</text>
+
+    <rect class="ln-b fp" x="198" y="118" width="46" height="60"/>
+    <circle class="ln-b fp" cx="221" cy="148" r="24"/>
+    <circle class="ln-t fp" cx="221" cy="148" r="8"/>
+    <path class="ln-t" d="M 199 107 A 46 46 0 0 1 234 104" marker-end="url(#am)"/>
+    <path class="ln-t" d="M 251 113 A 46 46 0 0 1 267 142" marker-end="url(#am)"/>
+
+    <g transform="translate(221,148) rotate(-28)">
+      <rect class="ln-b fp" x="-11" y="0" width="22" height="44"/>
+      <rect class="hot" x="-19" y="44" width="38" height="32" style="fill:url(#hxh);stroke-width:2.6"/>
+      <rect class="ln-b fp" x="-13" y="76" width="26" height="170"/>
+      <rect class="acc fa" x="13" y="112" width="42" height="20"/>
+      <polygon class="ln-b fp" points="-13,246 13,246 9,272 -9,272"/>
+    </g>
+
+    <path class="hot-t" stroke-dasharray="8 6" d="M 349 384 L 276 250" marker-end="url(#ah)"/>
+    <line class="hot-x" x1="250" y1="217" x2="282" y2="249"/>
+    <line class="hot-x" x1="282" y1="217" x2="250" y2="249"/>
+    <text class="th" x="302" y="178">전류 경로 차단</text>
+    <text class="tm" x="302" y="197">80 ~ 350 A</text>
+
+    <rect class="ln-b fp" x="210" y="390" width="250" height="20"/>
+    <circle class="fhot" cx="349" cy="388" r="7"/>
+    <g class="hot-t">
+      <line x1="349" y1="374" x2="349" y2="365"/><line x1="334" y1="380" x2="325" y2="376"/>
+      <line x1="364" y1="380" x2="373" y2="376"/><line x1="338" y1="372" x2="332" y2="363"/>
+      <line x1="360" y1="372" x2="366" y2="363"/>
+    </g>
+    <rect class="ln-b fp" x="406" y="382" width="26" height="28"/>
+    <line class="ln-b" x1="432" y1="396" x2="492" y2="396"/>
+    <line class="ln-b" x1="492" y1="396" x2="492" y2="404"/>
+    <g class="ln-b">
+      <line x1="478" y1="404" x2="506" y2="404"/>
+      <line x1="483" y1="411" x2="501" y2="411"/>
+      <line x1="488" y1="418" x2="496" y2="418"/>
+    </g>
+
+    <g class="ln-t"><line x1="106" y1="188" x2="126" y2="164"/></g>
+    <circle class="ln-t fp" cx="96" cy="196" r="13"/><text class="tn" x="96" y="200" text-anchor="middle">1</text>
+    <g class="ln-t"><line x1="158" y1="96" x2="196" y2="120"/></g>
+    <circle class="ln-t fp" cx="148" cy="88" r="13"/><text class="tn" x="148" y="92" text-anchor="middle">2</text>
+    <g class="ln-t"><line x1="180" y1="228" x2="230" y2="208"/></g>
+    <circle class="ln-t fp" cx="168" cy="232" r="13"/><text class="tn" x="168" y="236" text-anchor="middle">3</text>
+    <g class="ln-t"><line x1="400" y1="228" x2="328" y2="236"/></g>
+    <circle class="ln-t fp" cx="412" cy="224" r="13"/><text class="tn" x="412" y="228" text-anchor="middle">4</text>
+    <g class="ln-t"><line x1="398" y1="318" x2="322" y2="312"/></g>
+    <circle class="ln-t fp" cx="410" cy="320" r="13"/><text class="tn" x="410" y="324" text-anchor="middle">5</text>
+    <g class="ln-t"><line x1="520" y1="342" x2="428" y2="380"/></g>
+    <circle class="ln-t fp" cx="532" cy="338" r="13"/><text class="tn" x="532" y="342" text-anchor="middle">6</text>
+   </svg>
+  </div>
+  <ol class="legend">
+    <li><b>1</b><span><strong>L2 링크</strong> — 카본파이버 (열팽창 ≈ 0&nbsp;ppm/°C)</span></li>
+    <li><b>2</b><span><strong>3-DoF 볼조인트</strong> — 인코더 0개. 토치 각도를 자유롭게</span></li>
+    <li><b>3</b><span><strong>G10 / 세라믹 절연 블록</strong> — 전류가 베어링을 타지 못하게</span></li>
+    <li><b>4</b><span><strong>IMU</strong> — roll·pitch·yaw 담당. 볼조인트 3축을 대신함</span></li>
+    <li><b>5</b><span><strong>토치 + 노즐</strong> — 실물과 같은 질량·케이블로 (동작 재현성)</span></li>
+    <li><b>6</b><span><strong>접지 클램프</strong> — 반드시 모재에, 아크 가까이</span></li>
+  </ol>
+  <figcaption><b>이 도면의 핵심은 ✕ 표시 하나다.</b> 절연 블록이 없으면 용접전류가 토치에서 볼조인트·베어링·인코더를 타고 흘러 베어링 레이스를 아크 침식으로 파괴하고 인코더를 즉사시킨다. 정확도 문제가 아니라 안전·화재 항목이라 설계 1순위다. CO₂에서는 도전성 스패터가 블록 표면에 쌓여 절연을 우회하는 브리지를 만들 수 있어, 블록은 매 시연 전 점검 대상이다.</figcaption>
+ </div>
+</figure>
+
+    <div class="col stack">
+      <h3>스패터 — CO₂의 지배적 환경 요인</h3>
+      <p>CO₂ 100% 실드가스 단락이행은 스패터가 가장 많이 나는 조건입니다. 부착력이 큰 입자가 조인트 틈과
+        스케일 면에 날아와 붙으므로, 대책은 "막는다"가 아니라 <strong>희생시키고 교체한다</strong>로 잡습니다.</p>
+      <ul>
+        <li>조인트마다 가죽/실리콘 부트 + 교체형 희생 커버, 리니어 스케일 창에는 스패터 시트</li>
+        <li>노출 금속면에 안티스패터 코팅, 전자부는 컨포멀 코팅</li>
+        <li>절연 블록 표면은 시연 전 점검 — 스패터가 브리지를 만들면 절연이 무의미해집니다</li>
+      </ul>
+
+      <h3>흄</h3>
+      <p>CO₂는 흄 발생량도 많습니다. 베어링·인코더 하우징을 실링하고, 국소 배기를 리그 반대편에 두어
+        흄이 계측부를 지나 빠져나가지 않게 합니다.</p>
+
+      <h3>토치 케이블</h3>
+      <p>CO₂ 특유의 항목입니다. 와이어 컨듀잇 다발은 무겁고 굽힘 강성이 커서, 그대로 늘어뜨리면
+        위빙 반력이 <span class="mono">1 N</span>을 넘어 조인트 마찰보다 커집니다.</p>
+      <ul>
+        <li>케이블을 L1·L2 상면에 클램핑하고, 볼조인트 이후 자유 구간을 <span class="mono">≤200 mm</span>로</li>
+        <li>리그 뒤쪽 스프링 밸런서로 케이블 하중을 받쳐 말단에 실리지 않게</li>
+        <li>클램핑 위치는 매 시연 동일하게 — 케이블 반력이 달라지면 위빙 파형도 달라집니다</li>
+      </ul>
+
+      <h3>열</h3>
+      <p>아크에서 <span class="mono">≥300 mm</span> 이격. 링크는 카본파이버(열팽창 ≈ <span class="mono">0 ppm/°C</span>).
+        알루미늄 <span class="mono">600 mm</span>는 <span class="mono">10°C</span> 상승에
+        <span class="mono">0.14 mm</span> 드리프트합니다. CO₂는 입열이 커서 다층 용접 중 모재 온도가 계속 올라가므로,
+        캘리브레이션은 냉간이 아니라 <strong>작업 온도에서</strong> 잡습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">06</span>
+    <div>
+      <h2>BOM</h2>
+      <p class="sec-sub">구성 합계 ₩215만</p>
+    </div>
+  </div>
+
+  <div class="tw">
+      <table>
+        <thead><tr><th>항목</th><th>사양</th><th class="num">비용</th></tr></thead>
+        <tbody>
+          <tr><td>회전 인코더 ×2</td><td>광학 인크리멘탈</td><td class="num">₩40만</td></tr>
+          <tr><td>Z축 스케일</td><td>자성 리니어 스케일</td><td class="num">₩20만</td></tr>
+          <tr><td>예압 앵귤러컨택트 베어링 세트</td><td>J1 · J2 각 1쌍</td><td class="num">₩25만</td></tr>
+          <tr><td>CF 튜브 + 가공 어댑터</td><td>L1 300 / L2 250</td><td class="num">₩40만</td></tr>
+          <tr><td>볼조인트 손목 + 토치 클램프</td><td></td><td class="num">₩20만</td></tr>
+          <tr><td>IMU</td><td>ICM-42688-P + Teensy 4.0</td><td class="num">₩10만</td></tr>
+          <tr><td>베이스 컬럼 + 카운터웨이트</td><td>가스 스프링 포함</td><td class="num">₩30만</td></tr>
+          <tr><td>절연 + 스패터 보호·케이블</td><td>G10 블록, 커버</td><td class="num">₩30만</td></tr>
+          <tr class="total"><td>합계</td><td></td><td class="num">₩215만</td></tr>
+        </tbody>
+      </table>
+  </div>
+</section>
+
+<footer>
+  <span>myCobot 280 위빙 LfD 파이프라인</span>
+  <span>CO₂ 아크 용접 · SCARA 3-DoF 패시브</span>
+  <span>도면 A~D</span>
+</footer>
+
+</div>

@@ -1,0 +1,410 @@
+<title>SCARA 3-DoF 캡처 리그</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#F2F4F4; --sheet:#FBFCFC; --sheet-2:#E9EDED;
+  --ink:#141A1B; --muted:#5C6A6C; --rule:#C2CDCE; --rule-soft:#DBE2E2;
+  --acc:#0C6C84; --acc-wash:#DCECF0; --hot:#BC4E16; --hot-wash:#F7E4D8;
+  --shadow:0 1px 2px rgba(20,26,27,.06), 0 8px 24px -16px rgba(20,26,27,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1416; --sheet:#161D1F; --sheet-2:#1D2628;
+    --ink:#E4EAEA; --muted:#93A2A4; --rule:#2E393B; --rule-soft:#232C2E;
+    --acc:#5FBBD4; --acc-wash:#10333D; --hot:#E4863F; --hot-wash:#3A2113;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1416; --sheet:#161D1F; --sheet-2:#1D2628;
+  --ink:#E4EAEA; --muted:#93A2A4; --rule:#2E393B; --rule-soft:#232C2E;
+  --acc:#5FBBD4; --acc-wash:#10333D; --hot:#E4863F; --hot-wash:#3A2113;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16.5px; line-height:1.78; font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{max-width:62rem; margin:0 auto; padding:clamp(1rem,3vw,2.5rem) clamp(1rem,4vw,2.75rem) 5rem}
+.col{max-width:44rem}
+p{margin:0}
+strong{font-weight:600}
+.mono{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",monospace; font-variant-numeric:tabular-nums}
+
+/* ── title block ───────────────────────────── */
+header{border:1px solid var(--rule); background:var(--sheet); box-shadow:var(--shadow); margin-bottom:3.5rem}
+.tb-top{padding:clamp(1.5rem,4vw,2.5rem) clamp(1.25rem,3vw,2rem) 1.5rem; border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace; font-size:.7rem; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin-bottom:1rem
+}
+h1{
+  margin:0; font-size:clamp(1.9rem,5vw,2.9rem); line-height:1.14; font-weight:700;
+  letter-spacing:-.022em; text-wrap:balance
+}
+.lede{margin-top:.9rem; color:var(--muted); font-size:1.02rem; max-width:40rem}
+.tb-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.tb-cell{padding:.95rem 1.25rem; border-right:1px solid var(--rule-soft)}
+.tb-cell:last-child{border-right:0}
+.tb-k{
+  font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.3rem
+}
+.tb-v{font-family:"IBM Plex Mono",monospace; font-size:1.02rem; font-weight:500; font-variant-numeric:tabular-nums}
+
+/* ── sections ──────────────────────────────── */
+section{margin-bottom:4rem}
+.sec-head{display:flex; gap:1rem; align-items:baseline; border-top:2px solid var(--ink); padding-top:.8rem; margin-bottom:1.6rem}
+.sec-no{font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:600; color:var(--acc); padding-top:.35rem}
+h2{margin:0; font-size:clamp(1.32rem,3vw,1.65rem); font-weight:600; letter-spacing:-.015em; line-height:1.3; text-wrap:balance}
+.sec-sub{color:var(--muted); font-size:.95rem; margin-top:.25rem}
+h3{
+  margin:2.4rem 0 .9rem; font-size:1.02rem; font-weight:600; letter-spacing:-.005em;
+  padding-bottom:.45rem; border-bottom:1px solid var(--rule-soft)
+}
+.stack{display:flex; flex-direction:column; gap:1.15rem}
+
+/* ── callouts ──────────────────────────────── */
+.note{
+  border-left:3px solid var(--acc); background:var(--sheet); padding:1rem 1.2rem;
+  display:flex; flex-direction:column; gap:.55rem
+}
+.note.warn{border-left-color:var(--hot)}
+.note-k{
+  font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--acc); font-weight:600
+}
+.note.warn .note-k{color:var(--hot)}
+
+/* ── formula ───────────────────────────────── */
+.calc{
+  font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
+  background:var(--sheet); border:1px solid var(--rule-soft); border-left:3px solid var(--hot);
+  padding:1.05rem 1.2rem; font-size:.9rem; line-height:2; overflow-x:auto; white-space:pre
+}
+.calc b{color:var(--hot); font-weight:600}
+pre.schem{
+  font-family:"IBM Plex Mono",monospace; background:var(--sheet); border:1px solid var(--rule-soft);
+  padding:1.3rem; margin:0; font-size:.79rem; line-height:1.75; overflow-x:auto; color:var(--muted)
+}
+
+/* ── tables ────────────────────────────────── */
+.tw{overflow-x:auto; border:1px solid var(--rule); background:var(--sheet)}
+table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:32rem}
+th,td{text-align:left; padding:.68rem .85rem; border-bottom:1px solid var(--rule-soft); vertical-align:top}
+thead th{
+  font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; background:var(--sheet-2); border-bottom:1px solid var(--rule); white-space:nowrap
+}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.pick td{background:var(--acc-wash)}
+tr.total td{border-top:1.5px solid var(--ink); font-weight:600; background:var(--sheet-2)}
+.won{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; font-weight:500; display:block; margin-top:.15rem}
+.tag{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:600; white-space:nowrap;
+  padding:.12rem .45rem; border:1px solid currentColor
+}
+.tag.no{color:var(--hot)}
+.tag.yes{color:var(--acc)}
+caption{caption-side:bottom; text-align:left; padding:.7rem .85rem; font-size:.8rem; color:var(--muted); border-top:1px solid var(--rule-soft)}
+
+/* ── drawing sheets ────────────────────────── */
+figure{margin:0; border:1px solid var(--rule); background:#FFFFFF; box-shadow:var(--shadow)}
+figure img{display:block; width:100%; height:auto}
+figcaption{
+  display:flex; flex-wrap:wrap; gap:.4rem 1rem; justify-content:space-between; align-items:baseline;
+  border-top:1px solid var(--rule); background:var(--sheet-2); color:var(--muted);
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.04em; padding:.55rem .8rem
+}
+figcaption b{color:var(--ink); font-weight:600; letter-spacing:.1em; text-transform:uppercase}
+
+ul{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.5rem}
+li::marker{color:var(--acc)}
+li strong{font-weight:600}
+footer{border-top:1px solid var(--rule); margin-top:1rem; padding-top:1rem; color:var(--muted); font-size:.8rem; font-family:"IBM Plex Mono",monospace}
+</style>
+
+<div class="sheet">
+
+<header>
+  <div class="tb-top">
+    <div class="eyebrow">위빙 LfD · 시연 캡처 계측</div>
+    <h1>SCARA 3-DoF 캡처 리그</h1>
+    <p class="lede">아크 환경에서 용접사의 위빙 동작을 왜곡 없이 뜨기 위한 패시브 계측 링키지 —
+      형식 선정, 오차 예산, 환경 대응, BOM.</p>
+  </div>
+  <div class="tb-grid">
+    <div class="tb-cell"><span class="tb-k">도달 반경</span><span class="tb-v">R550 mm</span></div>
+    <div class="tb-cell"><span class="tb-k">TCP 환산 마찰</span><span class="tb-v">&lt; 0.15 N</span></div>
+    <div class="tb-cell"><span class="tb-k">위빙 재현 오차</span><span class="tb-v">0.03 mm</span></div>
+    <div class="tb-cell"><span class="tb-k">구성비</span><span class="tb-v">₩71만 ~ 205만</span></div>
+  </div>
+</header>
+
+<!-- 01 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <div>
+      <h2>최대 위험: 계측 장치가 시연을 왜곡한다</h2>
+      <p class="sec-sub">정확도보다 먼저 풀어야 할 문제</p>
+    </div>
+  </div>
+  <div class="col stack">
+    <p>LfD의 목적은 자연스러운 사람의 동작을 뜨는 건데, 링키지의 마찰과 관성이 바로 그 동작을 바꿉니다.</p>
+
+    <div class="calc">위빙 관성력 = m_torch · A · (2πf)²
+토치 1.5 kg, A = 3 mm, f = 1.5 Hz  →  <b>0.4 N</b></div>
+
+    <ul>
+      <li>사람 손의 힘 분해능 ≈ <span class="mono">0.1~0.5 N</span> → 팔의 마찰이 <span class="mono">0.2 N</span>만 되어도 용접사가 느낍니다.</li>
+      <li>관절형 6축 팔은 중력 보상 없이 마찰이 <span class="mono">수 N</span> → 위빙 파형이 뭉개집니다.</li>
+    </ul>
+
+    <div class="note">
+      <span class="note-k">설계 목표</span>
+      <p>TCP 환산 마찰 <strong>&lt; 0.15 N</strong>, 반영 관성 <strong>&lt; 0.5 kg</strong>.
+        이 제약이 기구 형식을 결정합니다.</p>
+    </div>
+
+    <div class="note warn">
+      <span class="note-k">대안 — 가장 싼 해법</span>
+      <p>무아크 드라이런 캡처(토치 끄고 동일 동작 시연). 그러면 기존 웹캠 계획이 그대로 살아납니다.
+        다만 아크 반력·용융지 관찰 피드백이 빠져 동작이 달라진다는 판단이시라면 아래로 진행하시면 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <div>
+      <h2>기구 형식 — SCARA형 3-DoF 권장</h2>
+      <p class="sec-sub">회전축을 연직으로 세워 중력을 조인트 마찰에서 분리</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="tw">
+      <table>
+        <thead><tr><th>안</th><th>구성</th><th>마찰</th><th class="num">비용</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>A.</strong> 관절형 6축 (FARO 클론)</td>
+            <td>6 인코더 + 카운터웨이트</td>
+            <td>수 N (중력이 조인트에 실림)</td>
+            <td class="num">₩500만~</td>
+            <td><span class="tag no">✗ 시연 왜곡</span></td>
+          </tr>
+          <tr class="pick">
+            <td><strong>B.</strong> SCARA형 3-DoF</td>
+            <td>수직축 회전 ×2 + 수직 직동 ×1</td>
+            <td>0.1~0.2 N</td>
+            <td class="num">₩70~200만</td>
+            <td><span class="tag yes">★ 채택</span></td>
+          </tr>
+          <tr>
+            <td><strong>C.</strong> 드로우와이어 4개 다변측량</td>
+            <td>와이어 인코더 ×4</td>
+            <td>와이어 장력 5~15 N ×4</td>
+            <td class="num">₩60~100만</td>
+            <td><span class="tag no">✗ 손에 힘</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="note">
+        <span class="note-k">B를 고르는 결정적 이유</span>
+        <p>회전축이 수직이라 <strong>중력이 조인트 마찰에 전혀 실리지 않습니다.</strong>
+          수직(Z) 축만 카운터웨이트로 잡아주면 되고, 위빙은 주로 수평면 운동이라 Z축 마찰의 영향이 작습니다.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAwIiBoZWlnaHQ9IjExNjkiIHZpZXdCb3g9Ii0xOC4wIC0xOC4wIDkzNi4wIDQ1Ni4wIj48c3R5bGU+Ci5sbntmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjEuNX0KLmxuLWJ7ZmlsbDpub25lO3N0cm9rZTojMTQxQTFCO3N0cm9rZS13aWR0aDoyLjR9Ci5sbi10e2ZpbGw6bm9uZTtzdHJva2U6I0MyQ0RDRTtzdHJva2Utd2lkdGg6MX0KLmxuLWN7ZmlsbDpub25lO3N0cm9rZTojNUM2QTZDO3N0cm9rZS13aWR0aDoxO3N0cm9rZS1kYXNoYXJyYXk6MTUgNCAzIDR9Ci5sbi1oe2ZpbGw6bm9uZTtzdHJva2U6IzVDNkE2QztzdHJva2Utd2lkdGg6MS4yO3N0cm9rZS1kYXNoYXJyYXk6OCA1fQoubG4tZHtmaWxsOm5vbmU7c3Ryb2tlOiM1QzZBNkM7c3Ryb2tlLXdpZHRoOjF9Ci5hY2N7ZmlsbDpub25lO3N0cm9rZTojMEM2Qzg0O3N0cm9rZS13aWR0aDoyLjR9Ci5hY2MtdHtmaWxsOm5vbmU7c3Ryb2tlOiMwQzZDODQ7c3Ryb2tlLXdpZHRoOjEuNH0KLmhvdHtmaWxsOm5vbmU7c3Ryb2tlOiNCQzRFMTY7c3Ryb2tlLXdpZHRoOjIuNH0KLmhvdC10e2ZpbGw6bm9uZTtzdHJva2U6I0JDNEUxNjtzdHJva2Utd2lkdGg6MS40fQouaG90LXh7ZmlsbDpub25lO3N0cm9rZTojQkM0RTE2O3N0cm9rZS13aWR0aDozLjQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9Ci5iYXItb3tmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjIyO3N0cm9rZS1saW5lY2FwOnJvdW5kfQouYmFyLWl7ZmlsbDpub25lO3N0cm9rZTojRkZGRkZGO3N0cm9rZS13aWR0aDoxODtzdHJva2UtbGluZWNhcDpyb3VuZH0KLmZwe2ZpbGw6I0ZGRkZGRn0gLmZhe2ZpbGw6I0RDRUNGMH0gLmZoe2ZpbGw6I0Y3RTREOH0gLmZue2ZpbGw6bm9uZX0KLmZte2ZpbGw6IzVDNkE2Q30gLmZpe2ZpbGw6IzE0MUExQn0gLmZob3R7ZmlsbDojQkM0RTE2fQp0ZXh0e2ZvbnQtZmFtaWx5OiJOb3RvIFNhbnMgQ0pLIEtSIiwiTm90byBTYW5zIixzYW5zLXNlcmlmfQp0ZXh0LnR7ZmlsbDojMTQxQTFCO2ZvbnQtc2l6ZToxM3B4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YntmaWxsOiMxNDFBMUI7Zm9udC1zaXplOjE0LjVweDtmb250LXdlaWdodDo2MDB9CnRleHQudG17ZmlsbDojNUM2QTZDO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMS41cHh9CnRleHQudG57ZmlsbDojMTQxQTFCO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YXtmaWxsOiMwQzZDODQ7Zm9udC1zaXplOjEzcHg7Zm9udC13ZWlnaHQ6NjAwfQp0ZXh0LnRoe2ZpbGw6I0JDNEUxNjtmb250LXNpemU6MTNweDtmb250LXdlaWdodDo2MDB9Cjwvc3R5bGU+PGRlZnM+CjxtYXJrZXIgaWQ9ImFpIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMxNDFBMUIiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAuNSwxIEwxMCw1IEwwLjUsOSBaIiBmaWxsPSIjNUM2QTZDIi8+PC9tYXJrZXI+CjxtYXJrZXIgaWQ9ImFhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMwQzZDODQiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYWgiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNi41IiBtYXJrZXJIZWlnaHQ9IjYuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLjUsMSBMMTAsNSBMMC41LDkgWiIgZmlsbD0iI0JDNEUxNiIvPjwvbWFya2VyPgo8cGF0dGVybiBpZD0iaHgiIHdpZHRoPSI3IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxsaW5lIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSI3IiBzdHJva2U9IiNCNEMwQzEiIHN0cm9rZS13aWR0aD0iMS4xIi8+PC9wYXR0ZXJuPgo8cGF0dGVybiBpZD0iaHhoIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTQ1KSI+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjYiIHN0cm9rZT0iI0JDNEUxNiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz48L3BhdHRlcm4+CjwvZGVmcz48cmVjdCB4PSItMTguMCIgeT0iLTE4LjAiIHdpZHRoPSI5MzYuMCIgaGVpZ2h0PSI0NTYuMCIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9Ii0xNC4wIiB5PSItMTQuMCIgd2lkdGg9IjkyOC4wIiBoZWlnaHQ9IjQ0OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMkNEQ0UiIHN0cm9rZS13aWR0aD0iMSIvPgoKICAgIDxsaW5lIGNsYXNzPSJsbi10IiB4MT0iNDUwIiB5MT0iMTgiIHgyPSI0NTAiIHkyPSI0MDQiLz4KCiAgICA8IS0tIOKUgOKUgCBMRUZUIDogYXJ0aWN1bGF0ZWQg4pSA4pSAIC0tPgogICAgPHRleHQgY2xhc3M9InRoIiB4PSI0NCIgeT0iMzgiPuKclSAg6rSA7KCI7ZiVIDbstpUg4oCUIO2ajOyghOy2leydtCDsiJjtj4k8L3RleHQ+CgogICAgPHJlY3QgY2xhc3M9ImxuLWIiIHg9IjU0IiB5PSIyNTAiIHdpZHRoPSI1NiIgaGVpZ2h0PSIxOCIgc3R5bGU9ImZpbGw6dXJsKCNoeCkiLz4KICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSI3MCIgeT0iMTY4IiB3aWR0aD0iMjQiIGhlaWdodD0iODQiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1jIiB4MT0iNTQiIHkxPSIxNjgiIHgyPSIxMTIiIHkyPSIxNjgiLz4KICAgIDxsaW5lIGNsYXNzPSJiYXItbyIgeDE9IjgyIiB5MT0iMTY4IiB4Mj0iMTg2IiB5Mj0iMTMwIi8+CiAgICA8bGluZSBjbGFzcz0iYmFyLWkiIHgxPSI4MiIgeTE9IjE2OCIgeDI9IjE4NiIgeTI9IjEzMCIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWMiIHgxPSIxNjAiIHkxPSIxMzAiIHgyPSIyMTQiIHkyPSIxMzAiLz4KICAgIDxsaW5lIGNsYXNzPSJiYXItbyIgeDE9IjE4NiIgeTE9IjEzMCIgeDI9IjI5MCIgeTI9IjE4NiIvPgogICAgPGxpbmUgY2xhc3M9ImJhci1pIiB4MT0iMTg2IiB5MT0iMTMwIiB4Mj0iMjkwIiB5Mj0iMTg2Ii8+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi1iIGZwIiBjeD0iODIiIGN5PSIxNjgiIHI9IjEyIi8+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi1iIGZwIiBjeD0iMTg2IiBjeT0iMTMwIiByPSIxMSIvPgogICAgPGNpcmNsZSBjbGFzcz0iaG90IGZoIiBjeD0iMjkwIiBjeT0iMTg2IiByPSIxMCIvPgoKICAgIDwhLS0gZ3Jhdml0eSBsb2FkIGF0IGVhY2ggbGluayAtLT4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iMTM0IiB5MT0iMTUwIiB4Mj0iMTM0IiB5Mj0iMTg0IiBtYXJrZXItZW5kPSJ1cmwoI2FpKSIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWQiIHgxPSIyMzgiIHkxPSIxNTgiIHgyPSIyMzgiIHkyPSIxOTIiIG1hcmtlci1lbmQ9InVybCgjYWkpIi8+CiAgICA8bGluZSBjbGFzcz0ibG4tZCIgeDE9IjI5MCIgeTE9IjIwMCIgeDI9IjI5MCIgeTI9IjIzNCIgbWFya2VyLWVuZD0idXJsKCNhaSkiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0bSIgeD0iMzAwIiB5PSIyMjgiPm3Ct2c8L3RleHQ+CgogICAgPCEtLSB0b3JxdWUgYXJjcyAtLT4KICAgIDxwYXRoIGNsYXNzPSJob3QtdCIgZD0iTSAxMTIgMTUyIEEgMzQgMzQgMCAwIDEgMTA2IDE5NCIgbWFya2VyLWVuZD0idXJsKCNhaCkiLz4KICAgIDxwYXRoIGNsYXNzPSJob3QtdCIgZD0iTSAyMTQgMTE4IEEgMzAgMzAgMCAwIDEgMjEwIDE1OCIgbWFya2VyLWVuZD0idXJsKCNhaCkiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0aCIgeD0iMTIyIiB5PSIxMjAiPs+EID0gbcK3Z8K3TDwvdGV4dD4KCiAgICA8dGV4dCBjbGFzcz0idGgiIHg9IjE1MCIgeT0iMjQwIiBzdHlsZT0iZm9udC1zaXplOjE0LjVweCI+VENQIO2ZmOyCsCDrp4jssLAgIDIgfiA1IE48L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0idG0iIHg9IjE1MCIgeT0iMjU5Ij7spJHroKUg7Yag7YGs6rCAIOq3uOuMgOuhnCDsobDsnbjtirgg66eI7LCw66GcIOyghOydtDwvdGV4dD4KCiAgICA8IS0tIOKUgOKUgCBSSUdIVCA6IFNDQVJBIOKUgOKUgCAtLT4KICAgIDx0ZXh0IGNsYXNzPSJ0YSIgeD0iNTA0IiB5PSIzOCI+4pyTICBTQ0FSQSAz7LaVIOKAlCDtmozsoITstpXsnbQg7Jew7KeBPC90ZXh0PgoKICAgIDxyZWN0IGNsYXNzPSJsbi1iIiB4PSI1MDYiIHk9IjI1MCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjE4IiBzdHlsZT0iZmlsbDp1cmwoI2h4KSIvPgogICAgPHJlY3QgY2xhc3M9ImxuLWIgZnAiIHg9IjUyMiIgeT0iMTEyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTQwIi8+CiAgICA8bGluZSBjbGFzcz0ibG4tYyIgeDE9IjUzOCIgeTE9Ijg4IiB4Mj0iNTM4IiB5Mj0iMTUyIi8+CiAgICA8bGluZSBjbGFzcz0iYmFyLW8iIHgxPSI1MzgiIHkxPSIxMTIiIHgyPSI2NzYiIHkyPSIxMTIiLz4KICAgIDxsaW5lIGNsYXNzPSJiYXItaSIgeDE9IjUzOCIgeTE9IjExMiIgeDI9IjY3NiIgeTI9IjExMiIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWMiIHgxPSI2NzYiIHkxPSI5MCIgeDI9IjY3NiIgeTI9IjE2MCIvPgogICAgPGxpbmUgY2xhc3M9ImJhci1vIiB4MT0iNjc2IiB5MT0iMTMwIiB4Mj0iNzk2IiB5Mj0iMTMwIi8+CiAgICA8bGluZSBjbGFzcz0iYmFyLWkiIHgxPSI2NzYiIHkxPSIxMzAiIHgyPSI3OTYiIHkyPSIxMzAiLz4KICAgIDxjaXJjbGUgY2xhc3M9ImFjYyBmcCIgY3g9IjUzOCIgY3k9IjExMiIgcj0iMTIiLz4KICAgIDxjaXJjbGUgY2xhc3M9ImFjYyBmcCIgY3g9IjY3NiIgY3k9IjExMiIgcj0iMTEiLz4KICAgIDxjaXJjbGUgY2xhc3M9ImhvdCBmaCIgY3g9Ijc5NiIgY3k9IjEzMCIgcj0iMTAiLz4KCiAgICA8IS0tIGxvYWQgcGF0aCBkb3duIHRoZSBjb2x1bW4gLS0+CiAgICA8cG9seWxpbmUgY2xhc3M9ImFjYyIgcG9pbnRzPSI3MTIsMTI2IDUzOCwxMjYgNTM4LDI0MiIgbWFya2VyLWVuZD0idXJsKCNhYSkiIHN0eWxlPSJzdHJva2Utd2lkdGg6My40Ii8+CiAgICA8dGV4dCBjbGFzcz0idGEiIHg9IjU2NiIgeT0iMjA0Ij7spJHroKUg4oaSIOy7rOufvCDihpIg67Kg7J207IqkPC90ZXh0PgogICAgPHRleHQgY2xhc3M9InRhIiB4PSI2MDAiIHk9Ijg0Ij7PhF9nID0gMCAgKOyWkSDstpUg66qo65GQKTwvdGV4dD4KCiAgICA8dGV4dCBjbGFzcz0idGEiIHg9IjYwNiIgeT0iMjQwIiBzdHlsZT0iZm9udC1zaXplOjE0LjVweCI+VENQIO2ZmOyCsCDrp4jssLAgIDAuMSB+IDAuMiBOPC90ZXh0PgogICAgPHRleHQgY2xhc3M9InRtIiB4PSI2MDYiIHk9IjI1OSI+7JyE67mZIOq0gOyEseugpSAwLjQgTiDrjIDruYQgNDAgJSDsnbTtlZg8L3RleHQ+CgogICAgPCEtLSDilIDilIAgd2F2ZWZvcm0gc3RyaXAg4pSA4pSAIC0tPgogICAgPGxpbmUgY2xhc3M9ImxuLXQiIHgxPSIyMCIgeTE9IjI4NCIgeDI9Ijg4MCIgeTI9IjI4NCIvPgogICAgPHRleHQgY2xhc3M9InRtIiB4PSI0NCIgeT0iMzA2Ij7rs7Xsm5Ag7JyE67mZIO2MjO2YlTwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJ0bSIgeD0iNTA0IiB5PSIzMDYiPuuzteybkCDsnITruZkg7YyM7ZiVPC90ZXh0PgoKICAgIDxwYXRoIGNsYXNzPSJsbi1oIiBkPSJNIDQ0IDM0OCBDIDYyIDMxNCA4MSAzMTQgOTkgMzQ4IEMgMTE3IDM4MiAxMzYgMzgyIDE1NCAzNDggQyAxNzIgMzE0IDE5MSAzMTQgMjA5IDM0OCBDIDIyNyAzODIgMjQ2IDM4MiAyNjQgMzQ4IEMgMjgyIDMxNCAzMDEgMzE0IDMxOSAzNDggQyAzMzcgMzgyIDM1NiAzODIgMzc0IDM0OCIvPgogICAgPHBhdGggY2xhc3M9ImhvdCIgZD0iTSA1MiAzNDggQyA3NCAzMzAgODIgMzMwIDEwNyAzNDggQyAxMzIgMzY2IDE0MCAzNjYgMTYyIDM0OCBDIDE4NCAzMzAgMTkyIDMzMCAyMTcgMzQ4IEMgMjQyIDM2NiAyNTAgMzY2IDI3MiAzNDggQyAyOTQgMzMwIDMwMiAzMzAgMzI3IDM0OCBDIDM1MiAzNjYgMzYwIDM2NiAzODIgMzQ4Ii8+CiAgICA8dGV4dCBjbGFzcz0idGgiIHg9IjQ0IiB5PSI0MDAiPuynhO2PrSDshpDsi6Qgwrcg7ZS87YGsIOutieqwnOynkCDCtyDsnITsg4Eg7KeA7JewPC90ZXh0PgoKICAgIDxwYXRoIGNsYXNzPSJsbi1oIiBkPSJNIDUwNCAzNDggQyA1MjIgMzE0IDU0MSAzMTQgNTU5IDM0OCBDIDU3NyAzODIgNTk2IDM4MiA2MTQgMzQ4IEMgNjMyIDMxNCA2NTEgMzE0IDY2OSAzNDggQyA2ODcgMzgyIDcwNiAzODIgNzI0IDM0OCBDIDc0MiAzMTQgNzYxIDMxNCA3NzkgMzQ4IEMgNzk3IDM4MiA4MTYgMzgyIDgzNCAzNDgiLz4KICAgIDxwYXRoIGNsYXNzPSJob3QiIGQ9Ik0gNTA2IDM0OCBDIDUyNCAzMTUgNTQzIDMxNSA1NjEgMzQ4IEMgNTc5IDM4MSA1OTggMzgxIDYxNiAzNDggQyA2MzQgMzE1IDY1MyAzMTUgNjcxIDM0OCBDIDY4OSAzODEgNzA4IDM4MSA3MjYgMzQ4IEMgNzQ0IDMxNSA3NjMgMzE1IDc4MSAzNDggQyA3OTkgMzgxIDgxOCAzODEgODM2IDM0OCIvPgogICAgPHRleHQgY2xhc3M9InRhIiB4PSI1MDQiIHk9IjQwMCI+7JuQ7ZiVIOycoOyngCDigJQg7KeE7Y+tIOyYpOywqCDiiYggMSAlPC90ZXh0PgogICA8L3N2Zz4=" alt="관절형 6축과 SCARA 3축의 중력 하중 경로 및 복원 위빙 파형 비교도">
+      <figcaption><b>도면 C · 비교도</b><span>중력 하중 경로와 파형 손실 · 관절형 6축 τ = m·g·L vs SCARA τ_g = 0</span></figcaption>
+    </figure>
+
+    <pre class="schem">    [베이스 컬럼]  ── Z 직동축 (리니어 스케일, 카운터웨이트)
+          │
+     J1 ──┴── L1 300mm ── J2 ── L2 250mm ── [볼조인트 3-DoF, 무계측]
+    (수직축)              (수직축)                    │
+                                                [토치 + IMU]</pre>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAwIiBoZWlnaHQ9IjE1NTQiIHZpZXdCb3g9Ii0xOC4wIC0xOC4wIDkzNi4wIDYwNi4wIj48c3R5bGU+Ci5sbntmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjEuNX0KLmxuLWJ7ZmlsbDpub25lO3N0cm9rZTojMTQxQTFCO3N0cm9rZS13aWR0aDoyLjR9Ci5sbi10e2ZpbGw6bm9uZTtzdHJva2U6I0MyQ0RDRTtzdHJva2Utd2lkdGg6MX0KLmxuLWN7ZmlsbDpub25lO3N0cm9rZTojNUM2QTZDO3N0cm9rZS13aWR0aDoxO3N0cm9rZS1kYXNoYXJyYXk6MTUgNCAzIDR9Ci5sbi1oe2ZpbGw6bm9uZTtzdHJva2U6IzVDNkE2QztzdHJva2Utd2lkdGg6MS4yO3N0cm9rZS1kYXNoYXJyYXk6OCA1fQoubG4tZHtmaWxsOm5vbmU7c3Ryb2tlOiM1QzZBNkM7c3Ryb2tlLXdpZHRoOjF9Ci5hY2N7ZmlsbDpub25lO3N0cm9rZTojMEM2Qzg0O3N0cm9rZS13aWR0aDoyLjR9Ci5hY2MtdHtmaWxsOm5vbmU7c3Ryb2tlOiMwQzZDODQ7c3Ryb2tlLXdpZHRoOjEuNH0KLmhvdHtmaWxsOm5vbmU7c3Ryb2tlOiNCQzRFMTY7c3Ryb2tlLXdpZHRoOjIuNH0KLmhvdC10e2ZpbGw6bm9uZTtzdHJva2U6I0JDNEUxNjtzdHJva2Utd2lkdGg6MS40fQouaG90LXh7ZmlsbDpub25lO3N0cm9rZTojQkM0RTE2O3N0cm9rZS13aWR0aDozLjQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9Ci5iYXItb3tmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjIyO3N0cm9rZS1saW5lY2FwOnJvdW5kfQouYmFyLWl7ZmlsbDpub25lO3N0cm9rZTojRkZGRkZGO3N0cm9rZS13aWR0aDoxODtzdHJva2UtbGluZWNhcDpyb3VuZH0KLmZwe2ZpbGw6I0ZGRkZGRn0gLmZhe2ZpbGw6I0RDRUNGMH0gLmZoe2ZpbGw6I0Y3RTREOH0gLmZue2ZpbGw6bm9uZX0KLmZte2ZpbGw6IzVDNkE2Q30gLmZpe2ZpbGw6IzE0MUExQn0gLmZob3R7ZmlsbDojQkM0RTE2fQp0ZXh0e2ZvbnQtZmFtaWx5OiJOb3RvIFNhbnMgQ0pLIEtSIiwiTm90byBTYW5zIixzYW5zLXNlcmlmfQp0ZXh0LnR7ZmlsbDojMTQxQTFCO2ZvbnQtc2l6ZToxM3B4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YntmaWxsOiMxNDFBMUI7Zm9udC1zaXplOjE0LjVweDtmb250LXdlaWdodDo2MDB9CnRleHQudG17ZmlsbDojNUM2QTZDO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMS41cHh9CnRleHQudG57ZmlsbDojMTQxQTFCO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YXtmaWxsOiMwQzZDODQ7Zm9udC1zaXplOjEzcHg7Zm9udC13ZWlnaHQ6NjAwfQp0ZXh0LnRoe2ZpbGw6I0JDNEUxNjtmb250LXNpemU6MTNweDtmb250LXdlaWdodDo2MDB9Cjwvc3R5bGU+PGRlZnM+CjxtYXJrZXIgaWQ9ImFpIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMxNDFBMUIiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAuNSwxIEwxMCw1IEwwLjUsOSBaIiBmaWxsPSIjNUM2QTZDIi8+PC9tYXJrZXI+CjxtYXJrZXIgaWQ9ImFhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMwQzZDODQiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYWgiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNi41IiBtYXJrZXJIZWlnaHQ9IjYuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLjUsMSBMMTAsNSBMMC41LDkgWiIgZmlsbD0iI0JDNEUxNiIvPjwvbWFya2VyPgo8cGF0dGVybiBpZD0iaHgiIHdpZHRoPSI3IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxsaW5lIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSI3IiBzdHJva2U9IiNCNEMwQzEiIHN0cm9rZS13aWR0aD0iMS4xIi8+PC9wYXR0ZXJuPgo8cGF0dGVybiBpZD0iaHhoIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTQ1KSI+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjYiIHN0cm9rZT0iI0JDNEUxNiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz48L3BhdHRlcm4+CjwvZGVmcz48cmVjdCB4PSItMTguMCIgeT0iLTE4LjAiIHdpZHRoPSI5MzYuMCIgaGVpZ2h0PSI2MDYuMCIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9Ii0xNC4wIiB5PSItMTQuMCIgd2lkdGg9IjkyOC4wIiBoZWlnaHQ9IjU5OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMkNEQ0UiIHN0cm9rZS13aWR0aD0iMSIvPgoKICAgIDwhLS0gbm90ZXMgLS0+CiAgICA8dGV4dCBjbGFzcz0idG4iIHg9IjQ0IiB5PSI0MCI+4oqXICBKMSDCtyBKMiDtmozsoITstpUg4oCUIOyngOuptOyXkCDsiJjsp4Eo7Jew7KeBKTwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJ0bSIgeD0iNDQiIHk9IjYwIj7spJHroKXsnbQg65GQIO2ajOyghOy2leyXkCDthqDtgazrpbwg66eM65Ok7KeAIOyViuydjDwvdGV4dD4KCiAgICA8IS0tIHdvcmtwaWVjZSAobm8gZmlsbDog7LmY7IiY7ISg7J20IOychOuhnCDsp4DrgpjqsIDrj4Qg7J297Z6YKSAtLT4KICAgIDxyZWN0IGNsYXNzPSJsbiBmbiIgeD0iMzUwIiB5PSIzMTgiIHdpZHRoPSIzMDAiIGhlaWdodD0iMTMyIi8+CiAgICA8dGV4dCBjbGFzcz0idG0iIHg9IjM1OCIgeT0iMzM2Ij7rqqjsnqw8L3RleHQ+CgogICAgPCEtLSByZWFjaCBsaW1pdCBhcmMgLS0+CiAgICA8cGF0aCBjbGFzcz0ibG4taCIgZD0iTSA1NjEgODAgQSA0NDAgNDQwIDAgMCAxIDU3OSA0ODYiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iNTg4IiB5MT0iNzAiIHgyPSI1NjYiIHkyPSI4NCIvPgogICAgPHRleHQgY2xhc3M9InRtIiB4PSI1OTQiIHk9IjY2Ij5SNTUwIOuPhOuLrCDtlZzqs4Q8L3RleHQ+CgogICAgPCEtLSBzZWFtOiB3ZWxkZWQgKHdlYXZlKSBiZWhpbmQgVENQLCByZW1haW5pbmcgYWhlYWQgLS0+CiAgICA8cG9seWxpbmUgY2xhc3M9ImhvdCIgcG9pbnRzPSIzNzIsMzU2IDM4MCwzMzggMzk5LDM3NCA0MTgsMzM4IDQzNywzNzQgNDU2LDMzOCA0NzUsMzc0IDQ5NCwzMzggNTEzLDM3NCA1MzIsMzM4IDU1MSwzNzQgNTYwLDM1NiIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWgiIHgxPSI1NjAiIHkxPSIzNTYiIHgyPSI2MTIiIHkyPSIzNTYiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iNDcwIiB5MT0iMzk4IiB4Mj0iNDc5IiB5Mj0iMzc2Ii8+CiAgICA8dGV4dCBjbGFzcz0idGgiIHg9IjM5NiIgeT0iNDE0Ij7snITruZkg6rak7KCBICjsp4Ttj60g7ZmV64yAIO2RnOyLnCk8L3RleHQ+CgogICAgPCEtLSBzZWFtIGRpbWVuc2lvbiAtLT4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iMzcyIiB5MT0iMzYwIiB4Mj0iMzcyIiB5Mj0iNDgyIi8+CiAgICA8bGluZSBjbGFzcz0ibG4tZCIgeDE9IjYxMiIgeTE9IjM2MCIgeDI9IjYxMiIgeTI9IjQ4MiIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWQiIHgxPSIzNzIiIHkxPSI0NzQiIHgyPSI2MTIiIHkyPSI0NzQiIG1hcmtlci1zdGFydD0idXJsKCNhbSkiIG1hcmtlci1lbmQ9InVybCgjYW0pIi8+CiAgICA8dGV4dCBjbGFzcz0idG4iIHg9IjQ5MiIgeT0iNDY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7smqnsoJHshKAgMzAwPC90ZXh0PgoKICAgIDwhLS0gbGlua3MgLS0+CiAgICA8bGluZSBjbGFzcz0iYmFyLW8iIHgxPSIxODAiIHkxPSIzMDAiIHgyPSI0MDgiIHkyPSIyMjYiLz4KICAgIDxsaW5lIGNsYXNzPSJiYXItaSIgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjQwOCIgeTI9IjIyNiIvPgogICAgPGxpbmUgY2xhc3M9ImJhci1vIiB4MT0iNDA4IiB5MT0iMjI2IiB4Mj0iNTYwIiB5Mj0iMzU2Ii8+CiAgICA8bGluZSBjbGFzcz0iYmFyLWkiIHgxPSI0MDgiIHkxPSIyMjYiIHgyPSI1NjAiIHkyPSIzNTYiLz4KCiAgICA8IS0tIGJhc2UgLS0+CiAgICA8cmVjdCBjbGFzcz0ibG4tYiIgeD0iMTQ2IiB5PSIyNjYiIHdpZHRoPSI2OCIgaGVpZ2h0PSI2OCIgc3R5bGU9ImZpbGw6dXJsKCNoeCkiLz4KICAgIDxjaXJjbGUgY2xhc3M9ImxuLWIgZnAiIGN4PSIxODAiIGN5PSIzMDAiIHI9IjE3Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4iIHgxPSIxNjgiIHkxPSIyODgiIHgyPSIxOTIiIHkyPSIzMTIiLz4KICAgIDxsaW5lIGNsYXNzPSJsbiIgeDE9IjE5MiIgeTE9IjI4OCIgeDI9IjE2OCIgeTI9IjMxMiIvPgoKICAgIDwhLS0gSjIgLS0+CiAgICA8Y2lyY2xlIGNsYXNzPSJhY2MgZnAiIGN4PSI0MDgiIGN5PSIyMjYiIHI9IjE0Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4iIHgxPSIzOTgiIHkxPSIyMTYiIHgyPSI0MTgiIHkyPSIyMzYiLz4KICAgIDxsaW5lIGNsYXNzPSJsbiIgeDE9IjQxOCIgeTE9IjIxNiIgeDI9IjM5OCIgeTI9IjIzNiIvPgoKICAgIDwhLS0gd3Jpc3QgLyBUQ1AgLS0+CiAgICA8Y2lyY2xlIGNsYXNzPSJob3QgZnAiIGN4PSI1NjAiIGN5PSIzNTYiIHI9IjE1Ii8+CiAgICA8Y2lyY2xlIGNsYXNzPSJmaG90IiBjeD0iNTYwIiBjeT0iMzU2IiByPSI1Ii8+CgogICAgPCEtLSByb3RhdGlvbiBhcnJvd3MgLS0+CiAgICA8cGF0aCBjbGFzcz0iYWNjLXQiIGQ9Ik0gMTMzIDMyNyBBIDU0IDU0IDAgMCAxIDEzNiAyNjkiIG1hcmtlci1lbmQ9InVybCgjYWEpIi8+CiAgICA8dGV4dCBjbGFzcz0idGEiIHg9IjEwNCIgeT0iMzA0IiB0ZXh0LWFuY2hvcj0iZW5kIj7OuOKCgTwvdGV4dD4KICAgIDxwYXRoIGNsYXNzPSJhY2MtdCIgZD0iTSAzNjcgMjE5IEEgNDIgNDIgMCAwIDEgMzk3IDE4NSIgbWFya2VyLWVuZD0idXJsKCNhYSkiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0YSIgeD0iMzUyIiB5PSIxOTYiIHRleHQtYW5jaG9yPSJlbmQiPs644oKCPC90ZXh0PgoKICAgIDwhLS0gTDEgZGltZW5zaW9uIChsb3dlci1yaWdodCBzaWRlKSAtLT4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iMTgwIiB5MT0iMzAwIiB4Mj0iMTk5IiB5Mj0iMzU4Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tZCIgeDE9IjQwOCIgeTE9IjIyNiIgeDI9IjQyNyIgeTI9IjI4NCIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWQiIHgxPSIxOTQiIHkxPSIzNDIiIHgyPSI0MjIiIHkyPSIyNjgiIG1hcmtlci1zdGFydD0idXJsKCNhbSkiIG1hcmtlci1lbmQ9InVybCgjYW0pIi8+CiAgICA8dGV4dCBjbGFzcz0idG4iIHg9IjMwNCIgeT0iMjk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMzA0IDI5OSkiPkwxICAzMDA8L3RleHQ+CgogICAgPCEtLSBMMiBkaW1lbnNpb24gKHVwcGVyLXJpZ2h0IHNpZGUpIC0tPgogICAgPGxpbmUgY2xhc3M9ImxuLWQiIHgxPSI0MDgiIHkxPSIyMjYiIHgyPSI0NDIiIHkyPSIxODYiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iNTYwIiB5MT0iMzU2IiB4Mj0iNTk0IiB5Mj0iMzE2Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tZCIgeDE9IjQzNCIgeTE9IjE5NiIgeDI9IjU4NiIgeTI9IjMyNiIgbWFya2VyLXN0YXJ0PSJ1cmwoI2FtKSIgbWFya2VyLWVuZD0idXJsKCNhbSkiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0biIgeD0iNTEwIiB5PSIyNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKDQwLjUgNTEwIDI1NSkiPkwyICAyNTA8L3RleHQ+CgogICAgPCEtLSBheGlzIGluZGljYXRvciAtLT4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iNzAiIHkxPSI1MTIiIHgyPSIxMjIiIHkyPSI1MTIiIG1hcmtlci1lbmQ9InVybCgjYW0pIi8+CiAgICA8bGluZSBjbGFzcz0ibG4tZCIgeDE9IjcwIiB5MT0iNTEyIiB4Mj0iNzAiIHkyPSI0NjAiIG1hcmtlci1lbmQ9InVybCgjYW0pIi8+CiAgICA8dGV4dCBjbGFzcz0idG0iIHg9IjEyOCIgeT0iNTE2Ij5YPC90ZXh0PgogICAgPHRleHQgY2xhc3M9InRtIiB4PSI2MiIgeT0iNDU2IiB0ZXh0LWFuY2hvcj0iZW5kIj5ZPC90ZXh0PgoKICAgIDwhLS0gdGl0bGUgYmxvY2sgLS0+CiAgICA8cmVjdCBjbGFzcz0ibG4tdCBmcCIgeD0iNjYwIiB5PSI0OTIiIHdpZHRoPSIyMjIiIGhlaWdodD0iNTgiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi10IiB4MT0iNjYwIiB5MT0iNTE4IiB4Mj0iODgyIiB5Mj0iNTE4Ii8+CiAgICA8dGV4dCBjbGFzcz0idG4iIHg9IjY3MiIgeT0iNTEyIj7tj4nrqbTrj4Qg4oCUIOyImO2PiSAy7LaVIOuwsOy5mDwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJ0bSIgeD0iNjcyIiB5PSI1MzgiPkRXRyBBIMK3IFJFViAwIMK3IOychOu5mSBMZkQ8L3RleHQ+CiAgIDwvc3ZnPg==" alt="SCARA 캡처 리그 평면도 — J1·J2 연직 회전축, L1 300 mm, L2 250 mm, 도달 반경 R550 mm">
+      <figcaption><b>도면 A · 평면도 XY</b><span>수평 2축 배치 · L1 300 / L2 250 · R550 · 심 길이 300 mm</span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAwIiBoZWlnaHQ9IjE2NzEiIHZpZXdCb3g9Ii0xOC4wIC0xOC4wIDg1Ni4wIDU5Ni4wIj48c3R5bGU+Ci5sbntmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjEuNX0KLmxuLWJ7ZmlsbDpub25lO3N0cm9rZTojMTQxQTFCO3N0cm9rZS13aWR0aDoyLjR9Ci5sbi10e2ZpbGw6bm9uZTtzdHJva2U6I0MyQ0RDRTtzdHJva2Utd2lkdGg6MX0KLmxuLWN7ZmlsbDpub25lO3N0cm9rZTojNUM2QTZDO3N0cm9rZS13aWR0aDoxO3N0cm9rZS1kYXNoYXJyYXk6MTUgNCAzIDR9Ci5sbi1oe2ZpbGw6bm9uZTtzdHJva2U6IzVDNkE2QztzdHJva2Utd2lkdGg6MS4yO3N0cm9rZS1kYXNoYXJyYXk6OCA1fQoubG4tZHtmaWxsOm5vbmU7c3Ryb2tlOiM1QzZBNkM7c3Ryb2tlLXdpZHRoOjF9Ci5hY2N7ZmlsbDpub25lO3N0cm9rZTojMEM2Qzg0O3N0cm9rZS13aWR0aDoyLjR9Ci5hY2MtdHtmaWxsOm5vbmU7c3Ryb2tlOiMwQzZDODQ7c3Ryb2tlLXdpZHRoOjEuNH0KLmhvdHtmaWxsOm5vbmU7c3Ryb2tlOiNCQzRFMTY7c3Ryb2tlLXdpZHRoOjIuNH0KLmhvdC10e2ZpbGw6bm9uZTtzdHJva2U6I0JDNEUxNjtzdHJva2Utd2lkdGg6MS40fQouaG90LXh7ZmlsbDpub25lO3N0cm9rZTojQkM0RTE2O3N0cm9rZS13aWR0aDozLjQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9Ci5iYXItb3tmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjIyO3N0cm9rZS1saW5lY2FwOnJvdW5kfQouYmFyLWl7ZmlsbDpub25lO3N0cm9rZTojRkZGRkZGO3N0cm9rZS13aWR0aDoxODtzdHJva2UtbGluZWNhcDpyb3VuZH0KLmZwe2ZpbGw6I0ZGRkZGRn0gLmZhe2ZpbGw6I0RDRUNGMH0gLmZoe2ZpbGw6I0Y3RTREOH0gLmZue2ZpbGw6bm9uZX0KLmZte2ZpbGw6IzVDNkE2Q30gLmZpe2ZpbGw6IzE0MUExQn0gLmZob3R7ZmlsbDojQkM0RTE2fQp0ZXh0e2ZvbnQtZmFtaWx5OiJOb3RvIFNhbnMgQ0pLIEtSIiwiTm90byBTYW5zIixzYW5zLXNlcmlmfQp0ZXh0LnR7ZmlsbDojMTQxQTFCO2ZvbnQtc2l6ZToxM3B4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YntmaWxsOiMxNDFBMUI7Zm9udC1zaXplOjE0LjVweDtmb250LXdlaWdodDo2MDB9CnRleHQudG17ZmlsbDojNUM2QTZDO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMS41cHh9CnRleHQudG57ZmlsbDojMTQxQTFCO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YXtmaWxsOiMwQzZDODQ7Zm9udC1zaXplOjEzcHg7Zm9udC13ZWlnaHQ6NjAwfQp0ZXh0LnRoe2ZpbGw6I0JDNEUxNjtmb250LXNpemU6MTNweDtmb250LXdlaWdodDo2MDB9Cjwvc3R5bGU+PGRlZnM+CjxtYXJrZXIgaWQ9ImFpIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMxNDFBMUIiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAuNSwxIEwxMCw1IEwwLjUsOSBaIiBmaWxsPSIjNUM2QTZDIi8+PC9tYXJrZXI+CjxtYXJrZXIgaWQ9ImFhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMwQzZDODQiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYWgiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNi41IiBtYXJrZXJIZWlnaHQ9IjYuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLjUsMSBMMTAsNSBMMC41LDkgWiIgZmlsbD0iI0JDNEUxNiIvPjwvbWFya2VyPgo8cGF0dGVybiBpZD0iaHgiIHdpZHRoPSI3IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxsaW5lIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSI3IiBzdHJva2U9IiNCNEMwQzEiIHN0cm9rZS13aWR0aD0iMS4xIi8+PC9wYXR0ZXJuPgo8cGF0dGVybiBpZD0iaHhoIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTQ1KSI+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjYiIHN0cm9rZT0iI0JDNEUxNiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz48L3BhdHRlcm4+CjwvZGVmcz48cmVjdCB4PSItMTguMCIgeT0iLTE4LjAiIHdpZHRoPSI4NTYuMCIgaGVpZ2h0PSI1OTYuMCIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9Ii0xNC4wIiB5PSItMTQuMCIgd2lkdGg9Ijg0OC4wIiBoZWlnaHQ9IjU4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMkNEQ0UiIHN0cm9rZS13aWR0aD0iMSIvPgoKICAgIDwhLS0ga2V5IGNsYWltIC0tPgogICAgPHRleHQgY2xhc3M9InRhIiB4PSI0MDAiIHk9IjUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHlsZT0iZm9udC1zaXplOjE1cHgiPu2ajOyghOy2lSDiiKUgZyAg4oaSICDspJHroKUg7Yag7YGsID0gMDwvdGV4dD4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iMzQ4IiB5MT0iNjIiIHgyPSIyNDQiIHkyPSIxMTIiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iNDUyIiB5MT0iNjIiIHgyPSI0NTIiIHkyPSIxMjQiLz4KCiAgICA8IS0tIHRhYmxlIC0tPgogICAgPGxpbmUgY2xhc3M9ImxuLWIiIHgxPSI3MCIgeTE9IjQ3MCIgeDI9Ijc5MCIgeTI9IjQ3MCIvPgogICAgPGcgY2xhc3M9ImxuLXQiPgogICAgICA8bGluZSB4MT0iODYiIHkxPSI0NzAiIHgyPSI3NSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSIxMjYiIHkxPSI0NzAiIHgyPSIxMTUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjE2NiIgeTE9IjQ3MCIgeDI9IjE1NSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSIyMDYiIHkxPSI0NzAiIHgyPSIxOTUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjI0NiIgeTE9IjQ3MCIgeDI9IjIzNSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSIyODYiIHkxPSI0NzAiIHgyPSIyNzUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjMyNiIgeTE9IjQ3MCIgeDI9IjMxNSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSIzNjYiIHkxPSI0NzAiIHgyPSIzNTUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjQwNiIgeTE9IjQ3MCIgeDI9IjM5NSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSI0NDYiIHkxPSI0NzAiIHgyPSI0MzUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjQ4NiIgeTE9IjQ3MCIgeDI9IjQ3NSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSI1MjYiIHkxPSI0NzAiIHgyPSI1MTUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjU2NiIgeTE9IjQ3MCIgeDI9IjU1NSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSI2MDYiIHkxPSI0NzAiIHgyPSI1OTUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjY0NiIgeTE9IjQ3MCIgeDI9IjYzNSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSI2ODYiIHkxPSI0NzAiIHgyPSI2NzUiIHkyPSI0ODIiLz4KICAgICAgPGxpbmUgeDE9IjcyNiIgeTE9IjQ3MCIgeDI9IjcxNSIgeTI9IjQ4MiIvPjxsaW5lIHgxPSI3NjYiIHkxPSI0NzAiIHgyPSI3NTUiIHkyPSI0ODIiLz4KICAgIDwvZz4KCiAgICA8IS0tIGNvbHVtbiAtLT4KICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSIxNzAiIHk9Ijg2IiB3aWR0aD0iNDQiIGhlaWdodD0iMzg0Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tYyIgeDE9IjE5MiIgeTE9IjcwIiB4Mj0iMTkyIiB5Mj0iNDkwIi8+CiAgICA8bGluZSBjbGFzcz0ibG4tdCIgeDE9IjE3OCIgeTE9IjEwMCIgeDI9IjE3OCIgeTI9IjQ1MiIvPgogICAgPGxpbmUgY2xhc3M9ImxuLXQiIHgxPSIyMDYiIHkxPSIxMDAiIHgyPSIyMDYiIHkyPSI0NTIiLz4KICAgIDxyZWN0IGNsYXNzPSJsbi1iIiB4PSIxMzYiIHk9IjQ1MiIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxOCIgc3R5bGU9ImZpbGw6dXJsKCNoeCkiLz4KCiAgICA8IS0tIGxpbmVhciBzY2FsZSAtLT4KICAgIDxyZWN0IGNsYXNzPSJhY2MtdCBmbiIgeD0iMjE2IiB5PSIxMTIiIHdpZHRoPSI5IiBoZWlnaHQ9IjMzMCIvPgogICAgPGcgY2xhc3M9ImFjYy10Ij4KICAgICAgPGxpbmUgeDE9IjIxNiIgeTE9IjEzMCIgeDI9IjIyNSIgeTI9IjEzMCIvPjxsaW5lIHgxPSIyMTYiIHkxPSIxNzAiIHgyPSIyMjUiIHkyPSIxNzAiLz4KICAgICAgPGxpbmUgeDE9IjIxNiIgeTE9IjIxMCIgeDI9IjIyNSIgeTI9IjIxMCIvPjxsaW5lIHgxPSIyMTYiIHkxPSIyNTAiIHgyPSIyMjUiIHkyPSIyNTAiLz4KICAgICAgPGxpbmUgeDE9IjIxNiIgeTE9IjI5MCIgeDI9IjIyNSIgeTI9IjI5MCIvPjxsaW5lIHgxPSIyMTYiIHkxPSIzMzAiIHgyPSIyMjUiIHkyPSIzMzAiLz4KICAgICAgPGxpbmUgeDE9IjIxNiIgeTE9IjM3MCIgeDI9IjIyNSIgeTI9IjM3MCIvPjxsaW5lIHgxPSIyMTYiIHkxPSI0MTAiIHgyPSIyMjUiIHkyPSI0MTAiLz4KICAgIDwvZz4KCiAgICA8IS0tIFogY2FycmlhZ2UgLS0+CiAgICA8cmVjdCBjbGFzcz0iYWNjIGZhIiB4PSIxNTAiIHk9IjE1MCIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjY2Ii8+CgogICAgPCEtLSBnYXMgc3ByaW5nIC0tPgogICAgPGxpbmUgY2xhc3M9ImxuLWIiIHgxPSIyMzQiIHkxPSIyMTYiIHgyPSIyNDgiIHkyPSIyMTYiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1iIiB4MT0iMjQ4IiB5MT0iMjE2IiB4Mj0iMjQ4IiB5Mj0iMzA2Ii8+CiAgICA8cmVjdCBjbGFzcz0ibG4gZnAiIHg9IjIzOCIgeT0iMzA2IiB3aWR0aD0iMjAiIGhlaWdodD0iMTE2Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tYiIgeDE9IjI0OCIgeTE9IjQyMiIgeDI9IjI0OCIgeTI9IjQ1MCIvPgogICAgPGxpbmUgY2xhc3M9ImxuLWIiIHgxPSIyMTQiIHkxPSI0NTAiIHgyPSIyNTIiIHkyPSI0NTAiLz4KCiAgICA8IS0tIFogZGltZW5zaW9uIC0tPgogICAgPGxpbmUgY2xhc3M9ImxuLWQiIHgxPSIxNTAiIHkxPSIxNTIiIHgyPSIxMDYiIHkyPSIxNTIiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1kIiB4MT0iMTUwIiB5MT0iMzg2IiB4Mj0iMTA2IiB5Mj0iMzg2Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tZCIgeDE9IjExOCIgeTE9IjE1MiIgeDI9IjExOCIgeTI9IjM4NiIgbWFya2VyLXN0YXJ0PSJ1cmwoI2FtKSIgbWFya2VyLWVuZD0idXJsKCNhbSkiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0biIgeD0iMTA4IiB5PSIyNjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC05MCAxMDggMjY5KSI+WiAzMDA8L3RleHQ+CgogICAgPCEtLSBncmF2aXR5IC0tPgogICAgPGxpbmUgY2xhc3M9ImxuLWIiIHgxPSI3MiIgeTE9IjE5NiIgeDI9IjcyIiB5Mj0iMzAwIiBtYXJrZXItZW5kPSJ1cmwoI2FpKSIgc3R5bGU9InN0cm9rZS13aWR0aDozIi8+CiAgICA8dGV4dCBjbGFzcz0idGIiIHg9Ijg0IiB5PSIyNTYiPmc8L3RleHQ+CgogICAgPCEtLSBhcm0gLS0+CiAgICA8bGluZSBjbGFzcz0ibG4tYyIgeDE9IjI0MCIgeTE9IjExNiIgeDI9IjI0MCIgeTI9IjIwNiIvPgogICAgPHJlY3QgY2xhc3M9ImxuLWIgZnAiIHg9IjIzMiIgeT0iMTM4IiB3aWR0aD0iMjM0IiBoZWlnaHQ9IjI2Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tYyIgeDE9IjQ1MiIgeTE9IjEyNCIgeDI9IjQ1MiIgeTI9IjIzNCIvPgogICAgPHJlY3QgY2xhc3M9ImxuLWIgZnAiIHg9IjQ0MCIgeT0iMTY0IiB3aWR0aD0iMTk4IiBoZWlnaHQ9IjI0Ii8+CgogICAgPCEtLSB3cmlzdCArIHRvcmNoIGFzc2VtYmx5IC0tPgogICAgPGNpcmNsZSBjbGFzcz0iaG90IGZoIiBjeD0iNjIyIiBjeT0iMjAwIiByPSIxNyIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjIyLDIwNikgcm90YXRlKC0yMS41KSI+CiAgICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSItOSIgeT0iMCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjIwMCIvPgogICAgICA8cmVjdCBjbGFzcz0iaG90IiB4PSItMTMiIHk9IjI2IiB3aWR0aD0iMjYiIGhlaWdodD0iMjQiIHN0eWxlPSJmaWxsOnVybCgjaHhoKSIvPgogICAgICA8cmVjdCBjbGFzcz0iYWNjIGZhIiB4PSI5IiB5PSIxMTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOCIvPgogICAgICA8cG9seWdvbiBjbGFzcz0ibG4tYiBmcCIgcG9pbnRzPSItOSwyMDAgOSwyMDAgNiwyMjQgLTYsMjI0Ii8+CiAgICA8L2c+CgogICAgPCEtLSB3b3JrcGllY2UgKyBhcmMgLS0+CiAgICA8cmVjdCBjbGFzcz0ibG4tYiBmcCIgeD0iNjEyIiB5PSI0MTQiIHdpZHRoPSIxNzYiIGhlaWdodD0iMTgiLz4KICAgIDxyZWN0IGNsYXNzPSJsbiIgeD0iNjMyIiB5PSI0MzIiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzOCIgc3R5bGU9ImZpbGw6dXJsKCNoeCkiLz4KICAgIDxyZWN0IGNsYXNzPSJsbiIgeD0iNzUyIiB5PSI0MzIiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzOCIgc3R5bGU9ImZpbGw6dXJsKCNoeCkiLz4KICAgIDxjaXJjbGUgY2xhc3M9ImZob3QiIGN4PSI3MDQiIGN5PSI0MTIiIHI9IjYiLz4KICAgIDxnIGNsYXNzPSJob3QtdCI+CiAgICAgIDxsaW5lIHgxPSI3MDQiIHkxPSIzOTgiIHgyPSI3MDQiIHkyPSIzOTAiLz48bGluZSB4MT0iNjkwIiB5MT0iNDA0IiB4Mj0iNjgyIiB5Mj0iNDAwIi8+CiAgICAgIDxsaW5lIHgxPSI3MTgiIHkxPSI0MDQiIHgyPSI3MjYiIHkyPSI0MDAiLz48bGluZSB4MT0iNjk0IiB5MT0iMzk2IiB4Mj0iNjg4IiB5Mj0iMzg4Ii8+CiAgICAgIDxsaW5lIHgxPSI3MTQiIHkxPSIzOTYiIHgyPSI3MjAiIHkyPSIzODgiLz4KICAgIDwvZz4KCiAgICA8IS0tIGJhbGxvb25zIC0tPgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSIxMjIiIHkxPSIxMjIiIHgyPSIxNjYiIHkyPSIxMzIiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iMTEwIiBjeT0iMTE4IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iMTEwIiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSIyODYiIHkxPSI0NTIiIHgyPSIyMzAiIHkyPSI0MjQiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iMjk4IiBjeT0iNDU4IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iMjk4IiB5PSI0NjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+CgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSIzMjIiIHkxPSIzNTgiIHgyPSIyNjIiIHkyPSIzNTgiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iMzM0IiBjeT0iMzU4IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iMzM0IiB5PSIzNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+CgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSI0OTQiIHkxPSIyMzgiIHgyPSI0NTYiIHkyPSIyMDYiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iNTA0IiBjeT0iMjQ2IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iNTA0IiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+CgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSI1NjYiIHkxPSIyNTYiIHgyPSI2MTAiIHkyPSIyMTIiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iNTU2IiBjeT0iMjY0IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iNTU2IiB5PSIyNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU8L3RleHQ+CgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSI2OTAiIHkxPSIxODgiIHgyPSI2NDYiIHkyPSIyMzgiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iNzAwIiBjeT0iMTgwIiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iNzAwIiB5PSIxODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+CgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSI1NzYiIHkxPSIzMzYiIHgyPSI2NTgiIHkyPSIzMjIiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iNTY0IiBjeT0iMzM4IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iNTY0IiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjc8L3RleHQ+CgogICAgPCEtLSB0aXRsZSBibG9jayAtLT4KICAgIDxyZWN0IGNsYXNzPSJsbi10IGZwIiB4PSI1ODYiIHk9IjQ5NiIgd2lkdGg9IjIxMiIgaGVpZ2h0PSI1MiIvPgogICAgPGxpbmUgY2xhc3M9ImxuLXQiIHgxPSI1ODYiIHkxPSI1MjIiIHgyPSI3OTgiIHkyPSI1MjIiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0biIgeD0iNTk4IiB5PSI1MTYiPuygleuptOuPhCDigJQg7KSR66ClIO2VmOykkSDqsr3roZw8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0idG0iIHg9IjU5OCIgeT0iNTQyIj5EV0cgQiDCtyBSRVYgMCDCtyDsnITruZkgTGZEPC90ZXh0PgogICA8L3N2Zz4=" alt="SCARA 캡처 리그 정면도 — 컬럼, Z 직동축, 가스 스프링, 볼조인트, IMU 구성">
+      <figcaption><b>도면 B · 정면도 XZ</b><span>중력 하중 경로 — 중력 → 컬럼 → 베이스 · Z 이동 300 mm</span></figcaption>
+    </figure>
+
+    <div class="col">
+      <p><strong>말단 볼조인트는 계측하지 않습니다.</strong> 용접사가 토치 각도(작업각·진행각)를 자유롭게 바꿔도
+        저항이 거의 없고, 그 3축은 IMU가 <span class="mono">0.3°</span> 정확도로 읽습니다.
+        도달 반경 <span class="mono">550 mm</span>, 심 길이 <span class="mono">300 mm</span> 시연에 충분합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">03</span>
+    <div>
+      <h2>오차 예산</h2>
+      <p class="sec-sub">reach 550 mm 기준 · TCP 오차 ≈ Σ (관절 각오차 × 그 관절에서 TCP까지 거리)</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>항목</th><th class="num">절대 정확도 기여</th><th class="num">위빙 대역(0.5~10 Hz) 기여</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>J1 인코더 (광학 20000 CPR, ±30″)</td><td class="num">0.077 mm</td><td class="num">0.02 mm</td></tr>
+          <tr><td>J2 인코더 (동일)</td><td class="num">0.035 mm</td><td class="num">0.01 mm</td></tr>
+          <tr><td>Z 리니어 스케일 (5 µm)</td><td class="num">0.005 mm</td><td class="num">~0</td></tr>
+          <tr><td>예압 베어링 유격 (&lt;5 µm)</td><td class="num">0.01 mm</td><td class="num">0.01 mm</td></tr>
+          <tr><td>CF 링크 동적 처짐 (0.4 N 하중)</td><td class="num">—</td><td class="num">0.005 mm</td></tr>
+          <tr><td>기구학 캘리브레이션 잔차</td><td class="num">0.2~0.3 mm</td><td class="num">~0 (저주파 계통오차)</td></tr>
+          <tr><td>열팽창 (CF 링크, ΔT 10°C)</td><td class="num">0.01 mm</td><td class="num">~0</td></tr>
+          <tr class="total"><td>합계 (RSS)</td><td class="num">≈ 0.3 mm</td><td class="num">≈ 0.03 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col stack">
+      <div class="note">
+        <span class="note-k">핵심</span>
+        <p>위빙 진폭 <span class="mono">3 mm</span> 대비 재현 오차 <strong>1% 수준</strong>. 절대 <span class="mono">0.3 mm</span>는
+          LfD에 과분합니다 — DMP는 궤적 형상을 학습하고, 절대 좌표계는 재생 시 모재 기준으로 재정합되니까요.</p>
+      </div>
+
+      <h3>그래서 싼 인코더로도 됩니다</h3>
+      <p>자성 인코더(AS5047P, <span class="mono">₩5천</span>)의 <span class="mono">±0.3°</span> 스펙에 겁먹을 필요 없습니다.
+        그 오차는 샤프트 각도의 함수인 <strong>계통오차</strong>이고, 위빙 중 관절은 좁은 각도를 반복 왕복하므로
+        한 주기 안에서 거의 일정합니다 → 위빙 진폭에 안 실립니다.</p>
+      <ul>
+        <li>조인트별 INL 보정 테이블 적용 시 → 절대 <span class="mono">±0.05°</span>, 위빙 대역 <span class="mono">±0.01°</span></li>
+        <li>노이즈는 <span class="mono">1 kHz</span> 샘플 → <span class="mono">10 Hz</span> 밴드로 필터링하면 <span class="mono">√100 = 10배</span> 감소</li>
+        <li>절대 정확도만 <span class="mono">±1~1.5 mm</span>로 나빠지고, 위빙 재현율은 광학 인코더와 거의 동급</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">04</span>
+    <div>
+      <h2>용접 환경 대응 — 전기 절연이 1순위</h2>
+      <p class="sec-sub">정확도가 아니라 안전·화재 항목</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="col">
+      <div class="note warn">
+        <span class="note-k">⚠ 절연</span>
+        <p>토치 마운트에 <strong>세라믹/G10 절연 블록 필수.</strong> 용접 전류 <span class="mono">100~300 A</span>가
+          팔 베어링을 타고 흐르면 볼-레이스 간 아크로 베어링이 즉시 파괴되고 인코더가 죽습니다.
+          접지 클램프는 반드시 모재에, 아크 지점 가까이. 베이스 절연 패드, 케이블 실드 단일점 접지.</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAwIiBoZWlnaHQ9IjE0MDUiIHZpZXdCb3g9Ii0xOC4wIC0xOC4wIDc5Ni4wIDQ2Ni4wIj48c3R5bGU+Ci5sbntmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjEuNX0KLmxuLWJ7ZmlsbDpub25lO3N0cm9rZTojMTQxQTFCO3N0cm9rZS13aWR0aDoyLjR9Ci5sbi10e2ZpbGw6bm9uZTtzdHJva2U6I0MyQ0RDRTtzdHJva2Utd2lkdGg6MX0KLmxuLWN7ZmlsbDpub25lO3N0cm9rZTojNUM2QTZDO3N0cm9rZS13aWR0aDoxO3N0cm9rZS1kYXNoYXJyYXk6MTUgNCAzIDR9Ci5sbi1oe2ZpbGw6bm9uZTtzdHJva2U6IzVDNkE2QztzdHJva2Utd2lkdGg6MS4yO3N0cm9rZS1kYXNoYXJyYXk6OCA1fQoubG4tZHtmaWxsOm5vbmU7c3Ryb2tlOiM1QzZBNkM7c3Ryb2tlLXdpZHRoOjF9Ci5hY2N7ZmlsbDpub25lO3N0cm9rZTojMEM2Qzg0O3N0cm9rZS13aWR0aDoyLjR9Ci5hY2MtdHtmaWxsOm5vbmU7c3Ryb2tlOiMwQzZDODQ7c3Ryb2tlLXdpZHRoOjEuNH0KLmhvdHtmaWxsOm5vbmU7c3Ryb2tlOiNCQzRFMTY7c3Ryb2tlLXdpZHRoOjIuNH0KLmhvdC10e2ZpbGw6bm9uZTtzdHJva2U6I0JDNEUxNjtzdHJva2Utd2lkdGg6MS40fQouaG90LXh7ZmlsbDpub25lO3N0cm9rZTojQkM0RTE2O3N0cm9rZS13aWR0aDozLjQ7c3Ryb2tlLWxpbmVjYXA6cm91bmR9Ci5iYXItb3tmaWxsOm5vbmU7c3Ryb2tlOiMxNDFBMUI7c3Ryb2tlLXdpZHRoOjIyO3N0cm9rZS1saW5lY2FwOnJvdW5kfQouYmFyLWl7ZmlsbDpub25lO3N0cm9rZTojRkZGRkZGO3N0cm9rZS13aWR0aDoxODtzdHJva2UtbGluZWNhcDpyb3VuZH0KLmZwe2ZpbGw6I0ZGRkZGRn0gLmZhe2ZpbGw6I0RDRUNGMH0gLmZoe2ZpbGw6I0Y3RTREOH0gLmZue2ZpbGw6bm9uZX0KLmZte2ZpbGw6IzVDNkE2Q30gLmZpe2ZpbGw6IzE0MUExQn0gLmZob3R7ZmlsbDojQkM0RTE2fQp0ZXh0e2ZvbnQtZmFtaWx5OiJOb3RvIFNhbnMgQ0pLIEtSIiwiTm90byBTYW5zIixzYW5zLXNlcmlmfQp0ZXh0LnR7ZmlsbDojMTQxQTFCO2ZvbnQtc2l6ZToxM3B4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YntmaWxsOiMxNDFBMUI7Zm9udC1zaXplOjE0LjVweDtmb250LXdlaWdodDo2MDB9CnRleHQudG17ZmlsbDojNUM2QTZDO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMS41cHh9CnRleHQudG57ZmlsbDojMTQxQTFCO2ZvbnQtZmFtaWx5OiJEZWphVnUgU2FucyBNb25vIiwiTm90byBTYW5zIENKSyBLUiIsbW9ub3NwYWNlO2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OjUwMH0KdGV4dC50YXtmaWxsOiMwQzZDODQ7Zm9udC1zaXplOjEzcHg7Zm9udC13ZWlnaHQ6NjAwfQp0ZXh0LnRoe2ZpbGw6I0JDNEUxNjtmb250LXNpemU6MTNweDtmb250LXdlaWdodDo2MDB9Cjwvc3R5bGU+PGRlZnM+CjxtYXJrZXIgaWQ9ImFpIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMxNDFBMUIiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYW0iIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAuNSwxIEwxMCw1IEwwLjUsOSBaIiBmaWxsPSIjNUM2QTZDIi8+PC9tYXJrZXI+CjxtYXJrZXIgaWQ9ImFhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkuMiIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYuNSIgbWFya2VySGVpZ2h0PSI2LjUiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBkPSJNMC41LDEgTDEwLDUgTDAuNSw5IFoiIGZpbGw9IiMwQzZDODQiLz48L21hcmtlcj4KPG1hcmtlciBpZD0iYWgiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOS4yIiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNi41IiBtYXJrZXJIZWlnaHQ9IjYuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLjUsMSBMMTAsNSBMMC41LDkgWiIgZmlsbD0iI0JDNEUxNiIvPjwvbWFya2VyPgo8cGF0dGVybiBpZD0iaHgiIHdpZHRoPSI3IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxsaW5lIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSI3IiBzdHJva2U9IiNCNEMwQzEiIHN0cm9rZS13aWR0aD0iMS4xIi8+PC9wYXR0ZXJuPgo8cGF0dGVybiBpZD0iaHhoIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTQ1KSI+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjYiIHN0cm9rZT0iI0JDNEUxNiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz48L3BhdHRlcm4+CjwvZGVmcz48cmVjdCB4PSItMTguMCIgeT0iLTE4LjAiIHdpZHRoPSI3OTYuMCIgaGVpZ2h0PSI0NjYuMCIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9Ii0xNC4wIiB5PSItMTQuMCIgd2lkdGg9Ijc4OC4wIiBoZWlnaHQ9IjQ1OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNDMkNEQ0UiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHJlY3QgY2xhc3M9ImxuLWIgZnAiIHg9IjM0IiB5PSIxMzIiIHdpZHRoPSIxNzAiIGhlaWdodD0iMjgiLz4KICAgIDx0ZXh0IGNsYXNzPSJ0bSIgeD0iNDYiIHk9IjEyNCI+TDIg66eB7YGsPC90ZXh0PgoKICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSIxOTgiIHk9IjExOCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjYwIi8+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi1iIGZwIiBjeD0iMjIxIiBjeT0iMTQ4IiByPSIyNCIvPgogICAgPGNpcmNsZSBjbGFzcz0ibG4tdCBmcCIgY3g9IjIyMSIgY3k9IjE0OCIgcj0iOCIvPgogICAgPHBhdGggY2xhc3M9ImxuLXQiIGQ9Ik0gMTk5IDEwNyBBIDQ2IDQ2IDAgMCAxIDIzNCAxMDQiIG1hcmtlci1lbmQ9InVybCgjYW0pIi8+CiAgICA8cGF0aCBjbGFzcz0ibG4tdCIgZD0iTSAyNTEgMTEzIEEgNDYgNDYgMCAwIDEgMjY3IDE0MiIgbWFya2VyLWVuZD0idXJsKCNhbSkiLz4KCiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjEsMTQ4KSByb3RhdGUoLTI4KSI+CiAgICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSItMTEiIHk9IjAiIHdpZHRoPSIyMiIgaGVpZ2h0PSI0NCIvPgogICAgICA8cmVjdCBjbGFzcz0iaG90IiB4PSItMTkiIHk9IjQ0IiB3aWR0aD0iMzgiIGhlaWdodD0iMzIiIHN0eWxlPSJmaWxsOnVybCgjaHhoKTtzdHJva2Utd2lkdGg6Mi42Ii8+CiAgICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSItMTMiIHk9Ijc2IiB3aWR0aD0iMjYiIGhlaWdodD0iMTcwIi8+CiAgICAgIDxyZWN0IGNsYXNzPSJhY2MgZmEiIHg9IjEzIiB5PSIxMTIiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMCIvPgogICAgICA8cG9seWdvbiBjbGFzcz0ibG4tYiBmcCIgcG9pbnRzPSItMTMsMjQ2IDEzLDI0NiA5LDI3MiAtOSwyNzIiLz4KICAgIDwvZz4KCiAgICA8cGF0aCBjbGFzcz0iaG90LXQiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIgZD0iTSAzNDkgMzg0IEwgMjc2IDI1MCIgbWFya2VyLWVuZD0idXJsKCNhaCkiLz4KICAgIDxsaW5lIGNsYXNzPSJob3QteCIgeDE9IjI1MCIgeTE9IjIxNyIgeDI9IjI4MiIgeTI9IjI0OSIvPgogICAgPGxpbmUgY2xhc3M9ImhvdC14IiB4MT0iMjgyIiB5MT0iMjE3IiB4Mj0iMjUwIiB5Mj0iMjQ5Ii8+CiAgICA8dGV4dCBjbGFzcz0idGgiIHg9IjMwMiIgeT0iMTc4Ij7soITrpZgg6rK966GcIOywqOuLqDwvdGV4dD4KICAgIDx0ZXh0IGNsYXNzPSJ0bSIgeD0iMzAyIiB5PSIxOTciPjEwMCB+IDMwMCBBPC90ZXh0PgoKICAgIDxyZWN0IGNsYXNzPSJsbi1iIGZwIiB4PSIyMTAiIHk9IjM5MCIgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMCIvPgogICAgPGNpcmNsZSBjbGFzcz0iZmhvdCIgY3g9IjM0OSIgY3k9IjM4OCIgcj0iNyIvPgogICAgPGcgY2xhc3M9ImhvdC10Ij4KICAgICAgPGxpbmUgeDE9IjM0OSIgeTE9IjM3NCIgeDI9IjM0OSIgeTI9IjM2NSIvPjxsaW5lIHgxPSIzMzQiIHkxPSIzODAiIHgyPSIzMjUiIHkyPSIzNzYiLz4KICAgICAgPGxpbmUgeDE9IjM2NCIgeTE9IjM4MCIgeDI9IjM3MyIgeTI9IjM3NiIvPjxsaW5lIHgxPSIzMzgiIHkxPSIzNzIiIHgyPSIzMzIiIHkyPSIzNjMiLz4KICAgICAgPGxpbmUgeDE9IjM2MCIgeTE9IjM3MiIgeDI9IjM2NiIgeTI9IjM2MyIvPgogICAgPC9nPgogICAgPHJlY3QgY2xhc3M9ImxuLWIgZnAiIHg9IjQwNiIgeT0iMzgyIiB3aWR0aD0iMjYiIGhlaWdodD0iMjgiLz4KICAgIDxsaW5lIGNsYXNzPSJsbi1iIiB4MT0iNDMyIiB5MT0iMzk2IiB4Mj0iNDkyIiB5Mj0iMzk2Ii8+CiAgICA8bGluZSBjbGFzcz0ibG4tYiIgeDE9IjQ5MiIgeTE9IjM5NiIgeDI9IjQ5MiIgeTI9IjQwNCIvPgogICAgPGcgY2xhc3M9ImxuLWIiPgogICAgICA8bGluZSB4MT0iNDc4IiB5MT0iNDA0IiB4Mj0iNTA2IiB5Mj0iNDA0Ii8+CiAgICAgIDxsaW5lIHgxPSI0ODMiIHkxPSI0MTEiIHgyPSI1MDEiIHkyPSI0MTEiLz4KICAgICAgPGxpbmUgeDE9IjQ4OCIgeTE9IjQxOCIgeDI9IjQ5NiIgeTI9IjQxOCIvPgogICAgPC9nPgoKICAgIDxnIGNsYXNzPSJsbi10Ij48bGluZSB4MT0iMTA2IiB5MT0iMTg4IiB4Mj0iMTI2IiB5Mj0iMTY0Ii8+PC9nPgogICAgPGNpcmNsZSBjbGFzcz0ibG4tdCBmcCIgY3g9Ijk2IiBjeT0iMTk2IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iOTYiIHk9IjIwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KICAgIDxnIGNsYXNzPSJsbi10Ij48bGluZSB4MT0iMTU4IiB5MT0iOTYiIHgyPSIxOTYiIHkyPSIxMjAiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iMTQ4IiBjeT0iODgiIHI9IjEzIi8+PHRleHQgY2xhc3M9InRuIiB4PSIxNDgiIHk9IjkyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSIxODAiIHkxPSIyMjgiIHgyPSIyMzAiIHkyPSIyMDgiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iMTY4IiBjeT0iMjMyIiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iMTY4IiB5PSIyMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+CiAgICA8ZyBjbGFzcz0ibG4tdCI+PGxpbmUgeDE9IjQwMCIgeTE9IjIyOCIgeDI9IjMyOCIgeTI9IjIzNiIvPjwvZz4KICAgIDxjaXJjbGUgY2xhc3M9ImxuLXQgZnAiIGN4PSI0MTIiIGN5PSIyMjQiIHI9IjEzIi8+PHRleHQgY2xhc3M9InRuIiB4PSI0MTIiIHk9IjIyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD4KICAgIDxnIGNsYXNzPSJsbi10Ij48bGluZSB4MT0iMzk4IiB5MT0iMzE4IiB4Mj0iMzIyIiB5Mj0iMzEyIi8+PC9nPgogICAgPGNpcmNsZSBjbGFzcz0ibG4tdCBmcCIgY3g9IjQxMCIgY3k9IjMyMCIgcj0iMTMiLz48dGV4dCBjbGFzcz0idG4iIHg9IjQxMCIgeT0iMzI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PgogICAgPGcgY2xhc3M9ImxuLXQiPjxsaW5lIHgxPSI1MjAiIHkxPSIzNDIiIHgyPSI0MjgiIHkyPSIzODAiLz48L2c+CiAgICA8Y2lyY2xlIGNsYXNzPSJsbi10IGZwIiBjeD0iNTMyIiBjeT0iMzM4IiByPSIxMyIvPjx0ZXh0IGNsYXNzPSJ0biIgeD0iNTMyIiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+CgogICAgPHJlY3QgY2xhc3M9ImxuLXQgZnAiIHg9IjU2MCIgeT0iMzUyIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUyIi8+CiAgICA8bGluZSBjbGFzcz0ibG4tdCIgeDE9IjU2MCIgeTE9IjM3OCIgeDI9Ijc0MCIgeTI9IjM3OCIvPgogICAgPHRleHQgY2xhc3M9InRuIiB4PSI1NzIiIHk9IjM3MiI+66eQ64uoIMK3IOygiOyXsCDsg4HshLg8L3RleHQ+CiAgICA8dGV4dCBjbGFzcz0idG0iIHg9IjU3MiIgeT0iMzk4Ij5EV0cgRCDCtyBSRVYgMDwvdGV4dD4KICAgPC9zdmc+" alt="말단 절연 상세도 — L2 링크와 토치 사이 절연 블록이 100~300 A 전류 경로를 차단">
+      <figcaption><b>도면 D · 말단 절연 상세</b><span>L2 링크 ↔ 토치 전류 경로 차단 · 100~300 A</span></figcaption>
+    </figure>
+
+    <div class="col stack">
+      <h3>EMI</h3>
+      <p>TIG HF 아크 스타트는 광대역 RF 폭탄입니다. 인코더는 <strong>RS-422 차동 전송</strong>, 페라이트 코어,
+        옵토 아이솔레이션. 심하면 배터리 구동 로거 + 오프라인 회수.</p>
+
+      <h3>열</h3>
+      <p>아크에서 <span class="mono">≥300 mm</span> 이격. 링크는 카본파이버(열팽창 ≈ <span class="mono">0 ppm/°C</span>).
+        알루미늄 <span class="mono">600 mm</span>는 <span class="mono">10°C</span> 상승에
+        <span class="mono">0.14 mm</span> 드리프트합니다.</p>
+
+      <h3>스패터</h3>
+      <p>조인트에 가죽/실리콘 부트 + 희생 커버, 흄 대응 실링 및 컨포멀 코팅.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ─────────────────────────────────────── -->
+<section>
+  <div class="sec-head">
+    <span class="sec-no">05</span>
+    <div>
+      <h2>BOM</h2>
+      <p class="sec-sub">저예산안 ₩71만 · 권장안 ₩205만</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="tw">
+      <table>
+        <thead><tr><th>항목</th><th>저예산안</th><th>권장안</th></tr></thead>
+        <tbody>
+          <tr><td>회전 인코더 ×2</td>
+              <td>AS5047P + 보정테이블<span class="won">₩1만</span></td>
+              <td>광학 인크리멘탈 20000 CPR<span class="won">₩40만</span></td></tr>
+          <tr><td>Z축 스케일</td>
+              <td>드로우와이어<span class="won">₩10만</span></td>
+              <td>자성 리니어 스케일 (RLS LM10)<span class="won">₩20만</span></td></tr>
+          <tr><td>예압 앵귤러컨택트 베어링 세트</td>
+              <td><span class="won">₩10만</span></td>
+              <td><span class="won">₩25만</span></td></tr>
+          <tr><td>CF 튜브 + 가공 어댑터</td>
+              <td><span class="won">₩15만</span></td>
+              <td><span class="won">₩40만</span></td></tr>
+          <tr><td>볼조인트 손목 + 토치 클램프</td>
+              <td><span class="won">₩5만</span></td>
+              <td><span class="won">₩20만</span></td></tr>
+          <tr><td>IMU: ICM-42688-P + Teensy 4.0</td>
+              <td><span class="won">₩10만</span></td>
+              <td><span class="won">₩10만</span></td></tr>
+          <tr><td>베이스 컬럼 + 카운터웨이트</td>
+              <td><span class="won">₩10만</span></td>
+              <td><span class="won">₩30만</span></td></tr>
+          <tr><td>절연·보호·케이블</td>
+              <td><span class="won">₩10만</span></td>
+              <td><span class="won">₩20만</span></td></tr>
+          <tr class="total"><td>합계</td>
+              <td><span class="won">₩71만</span></td>
+              <td><span class="won">₩205만</span></td></tr>
+        </tbody>
+        <caption>참고 — FARO Quantum 중고 ₩3,000만~, 신품 ₩8,000만~</caption>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="note">
+        <span class="note-k">IMU</span>
+        <p>지난 결론 그대로 소비자급 <strong>ICM-42688-P</strong>가 정답입니다.
+          기계식이 DC를 잡아주므로 비싼 IMU를 살 이유가 더 없어졌습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>위빙 LfD · 캡처 리그 형식 B · REV 0 · 도면 A~D 출처 docs/figures/</footer>
+
+</div>
