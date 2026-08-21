@@ -45,13 +45,17 @@ DEFS = '''<svg aria-hidden="true" focusable="false" style="position:absolute;wid
 </defs></svg>'''
 
 
-def fig(key, dwg, name, meta, aria, cap):
+def fig(key, dwg, name, meta, aria, cap, legend=None):
     d = B[key]
+    leg = ""
+    if legend:
+        items = "".join(f'<li><b>{k+1}</b><span>{t}</span></li>' for k, t in enumerate(legend))
+        leg = f'\n  <ol class="legend">{items}</ol>'
     return f'''<figure class="sheet"><div class="sheet-inner">
   <div class="sheet-head"><span class="dwg-id">도면 {dwg}</span><span class="dwg-name">{name}</span><span class="dwg-meta">{meta}</span></div>
   <div class="dwg-wrap"><svg class="dwg" viewBox="{d['vb']}" role="img" aria-label="{aria}">
 {d['body']}
-  </svg></div>
+  </svg></div>{leg}
   <figcaption>{cap}</figcaption>
 </div></figure>'''
 
@@ -84,12 +88,12 @@ A(f'''<title>두 번째 기둥과 진행축</title>
 A('''<header>
   <p class="eyebrow">위빙 LfD 캡처 리그 · 설계 결정 근거</p>
   <h1>두 번째 기둥과 진행축</h1>
-  <p class="lede">캡처 리그에서 구조를 더 줄일 수 있는지 다섯 번 검토하고 다섯 번 기각한 기록이다. 기둥을 하나로 줄이려는 시도와, Z 마스트를 고정해 진행축 리니어를 없애려는 시도가 각각 어디서 무너지는지 계산으로 남긴다.</p>
+  <p class="lede">캡처 리그에서 구조를 더 줄일 수 있는지 다섯 번 검토하고 다섯 번 기각한 기록이다. 기둥을 하나로 줄이려는 시도와, Z 마스트를 고정해 진행축 리니어를 없애려는 시도가 각각 어디서 무너지는지 계산으로 남긴다. 마지막 §7에서는 목표에 제품화가 들어왔을 때 <strong>자체 강구조 자체를 상용 관절형 암으로 대체하는 안</strong>을 검토하고, 그 과정에서 앞의 판정 하나를 정정한다.</p>
   <dl class="specs">
-    <div><dt>검토한 대안</dt><dd>5 <small>개 · 전부 기각</small></dd></div>
+    <div><dt>검토한 매크로 위상</dt><dd>6 <small>개</small></dd></div>
     <div><dt>수용 기준</dt><dd>30 <small>Hz · 역산값</small></dd></div>
-    <div><dt>토치 이동질량</dt><dd>1.8 <small>kg · 실물 CO2</small></dd></div>
-    <div><dt>채택안</dt><dd>34.4 <small>Hz · 1.3 µm</small></dd></div>
+    <div><dt>자체 문형</dt><dd>146 <small>µm · 300 kg</small></dd></div>
+    <div><dt>상용 관절암</dt><dd>34 <small>µm · 8.6 kg</small></dd></div>
   </dl>
 </header>''')
 
@@ -434,6 +438,137 @@ A(table(["항목", "기존", "수정"],
         minw=560))
 A('</section>')
 
+
+# ══ §7 제품화 재검토 ══
+A('<hr class="rule">')
+A("""<section class="blk">
+  <h2>전제가 바뀌면 — 제품화 관점의 재검토</h2>
+  <div class="prose">
+    <p>여기까지는 <strong>“연구용 한 대를 어떻게 정확하게 만드는가”</strong>의 답이다. 목표에 <strong>제품화</strong>가 들어오면 판정 기준에 질량·부피·설치가 추가되고, 그러면 결론이 바뀐다. 용접 부스는 현장마다 다르고, 데모하러 갈 때마다 300&nbsp;kg짜리 강구조를 바닥에 앵커할 수는 없다.</p>
+    <p>그리고 그 관점에서 다시 보니 <strong>앞에서 내가 쓴 판정 하나가 틀렸다.</strong></p>
+  </div>
+
+  <h3>정정 — “관절형은 정확도가 아니라 접근성” 은 비교 대상을 잘못 잡은 말이었다</h3>""")
+A(table(["", "볼류메트릭", "반복도", "질량"],
+        [[l("FARO Quantum X 1.5 m"), n("20 µm"), n("14 µm"), n("8.2 kg")],
+         [l("<strong>FARO Quantum X 2.5 m</strong>"), n("<strong>34 µm</strong>"), n("24 µm"), n("<strong>8.6 kg</strong>")],
+         [l("FARO Quantum X 3.5 m"), n("64 µm"), n("45 µm"), n("9.4 kg")],
+         [l("<strong>이 문서가 설계한 문형 리그</strong>"), n("<strong>146 µm</strong>"), n("50 µm"), n("<strong>~300 kg</strong>")]],
+        minw=560))
+A("""  <p class="note"><strong>4.3배 더 정확하고 35배 가볍다.</strong> 각도 증폭 논리(§3, 도면 Q) 자체는 맞지만, 그것으로 관절형 매크로를 통째로 기각한 것이 틀렸다. 내가 갠트리 CMM(1~3&nbsp;µm)과 비교해 “관절형은 정확도용이 아니다”라고 썼는데, <strong>비교했어야 할 대상은 내가 설계한 146&nbsp;µm였다.</strong> 위상이 아니라 실행 품질이 지배한다 — 잘 만든 관절형이 어설픈 직교형을 이긴다. (수치는 데이터시트로 확인 필요.)</p>
+  <pre class="calc"><span class="c">FARO 가 34 µm 를 내려면 관절 하나가 얼마나 정확해야 하나</span>
+  작업 반경 1250 mm, 7 관절이 RSS 로 기여
+    관절당 허용 기여        34/√7        = <span class="ok">12.9 µm</span>
+    최외곽 관절 환산 각도    12.9/1250    = <span class="ok">2.1″</span>
+
+  이 문서의 4축 암 사양 ±30″ 는 레버 350 mm 에서도  <span class="no">51 µm</span>
+  <span class="c">→ 같은 '관절형' 위상이지만 부품 등급이 다른 물건이다.</span>
+  <span class="c">  아크초급 광학 인코더 + 예압 정밀 베어링 + 카본 링크 + 링크별 온도 보상</span>
+  <span class="c">  + B89.4.22 인증 체적 캘리브레이션(수천 파라미터).</span></pre>
+
+  <h3>제품화 관점에서는 논쟁의 여지가 없다</h3>""")
+A(table(["", "질량", "점유면적", "설치", "이동"],
+        [[l("자체 문형 리그"), n("~300 kg"), n("1900 × 900"), d("바닥 앵커"), d("불가")],
+         [l("<strong>상용 암 2.5 m + 삼각대</strong>"), n("<strong>~25 kg</strong>"), n("<strong>φ700</strong>"), d("<strong>무앵커</strong>"), d("<strong>케이스 1개</strong>")]],
+        minw=540))
+A(fig("S_상용암구성", "S", "상용 암 기반 구성", "무엇을 사고 무엇을 만드는가",
+      "상용 7축 관절형 계측 암을 삼각대에 세우고 팁에 마이크로 스테이지와 절연 블록을 거쳐 CO2 토치를 단다. 파워케이블은 암이 아니라 별도 밸런서가 지지한다. 어깨와 팔꿈치 관절에 1.8 kg 토치용 무영장력 중력 보상을 넣는다.",
+      "<b>계측은 사고 인터페이스는 만든다.</b> 회색은 상용품 그대로, 청록은 우리가 만드는 것이다. 앞의 여섯 위상 검토에서 세운 판정 기준 — <b>“계측되지 않는 변형을 만들지 않는다”</b> — 이 그대로 적용되어 ④ 마이크로 스테이지와 ⑥ 케이블 외부 지지가 필수 조건으로 나온다.",
+      ["<strong>7축 계측 암</strong> — 상용품. 진행·자세의 DC 담당",
+       "<strong>J2 중력 보상</strong> — 1.8 kg 토치용 재설계. 무영장력 기하",
+       "<strong>J4 중력 보상</strong> — 동일",
+       "<strong>마이크로 스테이지 2축</strong> — 위빙 AC 전담. 위상과 무관하게 필요",
+       "<strong>G10 절연 블록</strong> — 용접 전류 차단. 기존 설계 그대로",
+       "<strong>케이블 밸런서</strong> — 파워케이블을 암에서 분리. 필수 조건"]))
+
+A("""  <h3>그래도 검증되지 않은 것 셋</h3>
+  <div class="prose">
+    <p><strong>FARO의 34&nbsp;µm는 정적 점 측정 스펙이다.</strong> B89.4.22는 인증 아티팩트를 천천히 터치하는 시험이고, <strong>1.5~10&nbsp;Hz 추종에 대한 스펙은 없다.</strong> 다음 셋은 가정할 것이 아니라 실측해야 한다.</p>
+  </div>
+  <pre class="calc"><span class="c">(1) 케이블 드래그 — 인코더는 관절 각도를 읽지 '링크 휨' 을 못 읽는다</span>
+  카본 링크 φ60×t2.5, 자유장 700 mm  →  k ≈ 114 N/mm
+    측력  5 N  →  링크 한 단만으로   <span class="no"> 44 µm</span>
+    측력 10 N  →                 <span class="no"> 87 µm</span>
+    측력 20 N  →                 <span class="no">175 µm</span>   <span class="c">(관절 연쇄라 실제는 더 크다)</span>
+  <span class="c">→ CO2 파워케이블을 암에 매다는 순간 34 µm 스펙이 무의미해진다. 별도 지지가 필수 조건.</span>
+
+<span class="c">(2) 위빙 관성 — 마이크로 스테이지를 빼면 암 팁 등가질량이 그대로 실린다 (±3 mm)</span>
+                                    1.5 Hz    3 Hz    5 Hz
+  마이크로 없음 (팁 등가질량 3 kg)        0.80 N  3.20 N  <span class="no">8.88 N</span>
+  마이크로 스테이지 (1.8 kg)            0.48 N  1.92 N  5.33 N
+  마이크로 + 경량 토치넥 (0.35 kg)       0.09 N  0.37 N  <span class="ok">1.04 N</span>
+  <span class="c">→ 8.9 N 이 카본 링크에 78 µm 를 만든다. 마이크로 스테이지 없이는 34 µm 가 살아남지 못한다.</span>
+
+<span class="c">(3) 용접 환경</span>
+  스패터 · 복사열 · 300 A 아크의 EMI · 용접전류 접지.
+  <span class="c">정밀 계측기를 용접 부스에 넣는 문제다. G10 절연은 이 문서의 설계를 그대로 가져간다.</span></pre>
+
+  <h3>중력 보상으로 해결되는가 — 절반만</h3>
+  <p class="prose">토치가 1.8&nbsp;kg뿐이니 어깨·팔꿈치에 커스텀 스프링을 넣으면 되지 않느냐는 접근은 <strong>관절 선정이 정확하다</strong>. 7축 중 중력 토크가 걸리는 것은 J2·J4뿐이고(나머지는 롤 축), 토크 증가폭도 감당 못 할 크기가 아니다.</p>""")
+A(table(["", "표준 프로브", "CO2 토치 1.8 kg", "증가"],
+        [[l("J2 어깨 (링크 수평)"), n("36.5 N·m"), n("<strong>52.5 N·m</strong>"), n("+44 %")],
+         [l("J4 팔꿈치 (링크 수평)"), n("11.5 N·m"), n("<strong>19.2 N·m</strong>"), n("+66 %")]],
+        minw=520))
+A("""  <p class="prose">다만 <strong>스프링의 형태</strong>가 문제다. 중력 토크는 <code>m·g·L·sin&nbsp;φ</code>인데 선형 토션 스프링은 직선이라 한 점에서만 맞는다. 어깨 52.5&nbsp;N·m, 작업 범위 φ = 30°~150°에서의 잔여 불균형이다.</p>""")
+A(table(["보상 방식", "최대 잔여", "팁 환산력"],
+        [[l("보상 없음"), n("52.5 N·m"), n("42.0 N")],
+         [l("선형 토션 스프링"), n("17.7 N·m"), n("14.2 N")],
+         [l("정력 (constant torque)"), n("13.1 N·m"), n("10.5 N")],
+         [l("<strong>무영장력 스프링</strong>"), n("<strong>0.0 N·m</strong>"), n("<strong>0.0 N</strong>")]],
+        minw=460))
+A("""  <p class="note">넓은 범위에서는 <strong>선형 토션 스프링이 정력 장치보다도 못하다</strong>. 피벗 바로 위에 고정점을 두는 <strong>무영장력 스프링 기하</strong>는 sin을 정확히 낸다 — 앵글포이즈 램프, LaCoste 중력계, 정밀 관절암이 모두 이 방식이고 §3에서 진자 힌지를 검토할 때 쓴 것과 같은 원리다.</p>
+  <p class="prose">더 중요한 것은 <strong>스프링이 푸는 문제가 무엇인가</strong>이다.</p>""")
+A(table(["원인", "크기", "성질", "스프링", "비고"],
+        [[l("<strong>용접사 지지 피로</strong>"), n("52 N·m"), d("결정론적"), d('<span class="chip ok">해결</span>'), d("<strong>이것이 스프링의 진짜 값이다</strong>")],
+         [l("페이로드 자중 링크 휨"), n("12.8 N → 111 µm"), d("자세의 함수"), d('<span class="chip no">못함</span>'), d("스프링은 <em>관절</em>에, 휨은 <em>링크</em>에 있다. <strong>토치를 단 상태로 재캘리브레이션</strong>하면 모델에 흡수된다")],
+         [l("케이블 드래그"), n("5~20 N → 44~175 µm"), d("비결정론적"), d('<span class="chip no">못함</span>'), d("캘리브레이션으로도 못 지운다. 외부 지지 필수")],
+         [l("위빙 관성"), n("1.8 kg × ω²A"), d("동적"), d('<span class="chip no">못함</span>'), d("<strong>중력 보상은 무게를 없애지 질량을 없애지 못한다</strong> — 상세설계 문서 원칙 1과 같은 얘기")],
+         [l("관절 마찰 · 히스테리시스"), n("—"), d("—"), d('<span class="chip no">악화</span>'), d("스프링 앵커가 스틱슬립을 더한다. FARO의 24 µm 반복도는 관절 마찰이 낮고 일정해서 나오는 값이다")]],
+        minw=860))
+A("""  <p class="note">그리고 실무 제약 하나 — <strong>FARO를 사서 어깨를 열면 B89.4.22 인증과 보증이 날아간다.</strong> 그러니 이 아이디어는 사실상 아래 <strong>C안(자체 암 개발)</strong>에 속한다. 거기서는 완전히 표준적인 설계 요소이고 오히려 필수다.</p>
+
+  <h3>정정 — 위빙 대역 ±5 µm 는 요구사항이 아니었다</h3>
+  <pre class="calc"><span class="c">이 문서와 상세설계 문서가 써 온 ±5 µm 는 마이크로 스테이지가 '우연히 낸 값' 이다.</span>
+<span class="c">실제 요구는 수용 시험 4번 :  weave_params.extract() 진폭 오차 ≤ 2 %</span>
+
+  진폭 ±2 mm 의 2 %  =  <span class="ok"> 40 µm</span>
+  진폭 ±3 mm 의 2 %  =  <span class="ok"> 60 µm</span>
+  진폭 ±5 mm 의 2 %  =  <span class="ok">100 µm</span>
+  재생 대상 myCobot 280 의 반복도  =  ±500 µm
+
+  <span class="c">→ 위빙 대역 허용치는 5 µm 이 아니라 40~100 µm 로 보는 것이 맞다.</span>
+  <span class="c">  §1 에서 역산한 30 Hz 기준도 이 값을 다시 넣어 재도출해야 한다.</span>
+  <span class="c">  다만 f_n 이 위빙 분석 대역(0.5~10 Hz) 밖이어야 필터로 분리된다는 조건은 그대로다.</span></pre>
+
+  <h3>“완전 벤치마킹” 의 세 가지 해석</h3>""")
+A(table(["", "내용", "비용", "기간", "평가"],
+        [[l("A. 사서 쓴다"), d("상용 암 + 토치 어댑터 + 마이크로 + SW"), n("₩7,000만~1.2억"), n("즉시"), d("연구 단계 최선")],
+         [l("<strong>B. SW 제품</strong>"), d("고객이 암을 보유, 우리는 어댑터 키트 + SW"), n("<strong>개발비만</strong>"), n("6~12개월"), d("<strong>제품화 최단 경로</strong>")],
+         [l("C. 암을 직접 만든다"), d("설계를 벤치마킹해 자체 개발"), n("₩5,000만+"), n("1~2년+"), d("해자가 기구가 아니라 캘리브레이션에 있다")]],
+        minw=740))
+A("""  <p class="note"><strong>C안의 함정을 짚어야 한다.</strong> 34&nbsp;µm는 기구 설계에서 나오는 것이 아니라 <strong>개체별 체적 캘리브레이션</strong>에서 나온다. 기구를 똑같이 만들어도 캘리브레이션 체계가 없으면 100~200&nbsp;µm에서 멈춘다. 자체 암을 하려면 <em>암 설계</em>가 아니라 <strong>캘리브레이션 인프라</strong>(인증 아티팩트, 다자세 동정, 온도 모델)에 투자해야 한다. B안이 제품화 관점에서 가장 현실적이다 — 차별화가 기구가 아니라 “용접 위빙을 LfD로 학습·재생한다”는 소프트웨어에 있고, 계측은 검증된 상용품에 얹는 구조다.</p>
+
+  <h3>이 문서의 작업 중 살아남는 것</h3>""")
+A(table(["살아남음", "버려짐"],
+        [[d("궤적 스키마 v1 — 캡처↔학습↔재생의 유일한 계약"), d("문형 · 기둥 · 빔 · 가새")],
+         [d("<strong>마이크로 스테이지 2축</strong> — 매크로 위상과 무관하게 필요"), d("트롤리 · r 리니어 · Z 마스트 · 에어 밸런서")],
+         [d("케이블을 고정부에 클램프 · 외부 지지"), d("자체 4축 계측 관절 암")],
+         [d("G10 절연 · EMI 대책 · 양압 퍼지"), d("바닥 앵커 · 설치 캘리브레이션")],
+         [d("오차 예산 방법론 · 수용 시험 6항목"), d("BOM 대부분 (₩771만 → ~₩150만 어댑터)")],
+         [d("IMU 투트랙 검증"), d("—")],
+         [d("<strong>“계측되지 않는 변형을 만들지 않는다”는 판정 기준</strong>"), d("—")]],
+        minw=620))
+A("""  <p class="note">여섯 위상을 계산으로 걸러 온 판정 기준이 그대로 상용 암 평가에 적용됐고, <strong>케이블 드래그와 위빙 관성이라는 두 실격 요인을 바로 짚어낸 것이 그 기준</strong>이다. 구조 검토가 폐기되는 것이 아니라 판정 도구로 남는다.</p>
+
+  <h3>다음 단계 — 가정하지 말고 잰다</h3>
+  <p class="prose">이 결정을 가르는 데이터는 하나다. <strong>상용 암에 토치 질량을 달고 위빙 대역에서 흔들었을 때 실제로 몇 µm가 나오는가.</strong> 데이터시트에 없는 숫자다. 데모나 렌탈로 아래 셋을 재면 판정이 끝난다.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><div class="b"><h3>동적 추종</h3><p>토치 더미 1.8 kg 부착 후 1·3·5 Hz × ±3 mm 가진, <code>weave_params.extract()</code>로 진폭 재현율을 되뽑는다. 상세설계 문서의 수용 시험 4번을 그대로 쓴다.</p></div><span class="crit">진폭 오차 ≤ 2 %</span></li>
+    <li><span class="n">2</span><div class="b"><h3>링크 휨</h3><p>팁에 5·10·20 N 측력을 걸고 다이얼 게이지로 실측한다. 케이블 외부 지지의 필요성이 여기서 정량화된다.</p></div><span class="crit">k ≥ ? N/mm</span></li>
+    <li><span class="n">3</span><div class="b"><h3>아크 EMI</h3><p>아크를 켠 상태에서 인코더 카운트 드롭·노이즈를 본다. 절연과 차동 전송으로 충분한지, 추가 차폐가 필요한지가 갈린다.</p></div><span class="crit">카운트 드롭 0</span></li>
+  </ol>
+</section>""")
+
 # ══ §6 정정 ══
 A('<hr class="rule">')
 A('''<section class="blk">
@@ -448,6 +583,10 @@ A('''<section class="blk">
       <p>마스트도 직렬 항인데 빠져 있었다. Z 완전 신장 시 <strong>34.4 Hz</strong>다. 기준은 통과하지만 공표값을 고치고, 수용 시험 3번에 <strong>“Z 완전 신장 상태에서 측정”</strong>이라는 조건을 붙여야 한다.</p></li>
     <li><h3>가새 강성 식에서 부착 높이비를 빠뜨렸다</h3>
       <p><code>4·EA/L·(a/L)²</code> 로 계산해 89.1 Hz가 나왔으나 <code>(h/H)²</code> 항이 없었다. 정정하면 <strong>79.6 Hz</strong>다. 여전히 외팔의 4.6배라 결론은 안 바뀐다.</p></li>
+    <li><h3>“관절형은 정확도가 아니라 접근성” 은 비교 대상을 잘못 잡았다</h3>
+      <p>갠트리 CMM(1~3&nbsp;µm)과의 비교로는 맞지만, <strong>비교했어야 할 대상은 내가 설계한 146&nbsp;µm였다.</strong> FARO급 2.5&nbsp;m 암은 34&nbsp;µm로 <span class="was">4.3배 더 정확하고 35배 가볍다</span>. 각도 증폭 논리 자체는 맞으나 그것으로 관절형 매크로를 통째로 기각한 것이 틀렸다 — <strong>위상이 아니라 실행 품질이 지배한다.</strong> §7 참조.</p></li>
+    <li><h3>위빙 대역 ±5&nbsp;µm 를 요구사항인 것처럼 써 왔다</h3>
+      <p>그 값은 마이크로 스테이지가 <em>우연히 낸 값</em>이지 요구사항이 아니다. 실제 요구는 수용 시험 4번의 “진폭 오차 ≤ 2 %”이고, 진폭 ±3&nbsp;mm에서 <strong>60&nbsp;µm</strong>다. 재생 대상 myCobot 280의 반복도는 ±500&nbsp;µm다. <span class="was">§1에서 역산한 30&nbsp;Hz 기준도 이 값을 다시 넣어 재도출해야 한다.</span></p></li>
     <li><h3>“위빙 고조파는 진폭이 작다”는 논거가 틀렸다</h3>
       <p><span class="was">기존 논거</span> — “삼각 위빙 3고조파는 진폭의 11 %, 5고조파는 4 %”. 구조에 걸리는 것은 변위가 아니라 <strong>가속도</strong>이고, 삼각파의 가속도 스펙트럼은 <strong>고조파에 걸쳐 평평</strong>하다. 6차(9 Hz)가 1차와 똑같은 힘을 낸다. 실제 결정타는 진폭이 아니라 <strong>f<sub>n</sub> 에 얹히는 고조파의 Q 배 증폭</strong>이다.</p></li>
     <li><h3>이동질량 150 g 은 더미 토치를 가정한 값이었다</h3>

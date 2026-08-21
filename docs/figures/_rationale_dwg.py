@@ -231,3 +231,83 @@ B["R_20Hz벽"] = {"vb": f"0 0 1100 {y+144}", "body": R.strip()}
 
 json.dump(B, open(os.path.join(HERE, "_bodies2.json"), "w"), ensure_ascii=False)
 print("P, T, Q, R 작도 완료 ->", os.path.join(HERE, "_bodies2.json"))
+
+
+# ══════════ S — 상용 관절형 암 기반 구성 ══════════
+def joint(x, y, r=13):
+    return (f'<circle class="ln-b fp" cx="{x}" cy="{y}" r="{r}"/>'
+            f'<circle class="acc fa" cx="{x}" cy="{y}" r="{r-7}"/>')
+
+
+def balloon(bx, by, tx, ty, n):
+    return (f'<line class="ln-t" x1="{bx+(13 if tx>bx else -13)}" y1="{by}" x2="{tx}" y2="{ty}"/>'
+            f'<circle class="ln-t fp" cx="{bx}" cy="{by}" r="13"/>'
+            f'<text class="tn" x="{bx}" y="{by+4}" text-anchor="middle">{n}</text>')
+
+
+def spring(x1, y1, x2, y2, n=6, amp=7):
+    dx, dy = x2-x1, y2-y1
+    L = math.hypot(dx, dy) or 1
+    ux, uy = dx/L, dy/L
+    px, py = -uy, ux
+    pts = [(x1, y1)]
+    for i in range(1, 2*n):
+        t = i/(2*n)
+        s = amp if i % 2 else -amp
+        pts.append((x1+dx*t+px*s, y1+dy*t+py*s))
+    pts.append((x2, y2))
+    return '<polyline class="acc-t" points="%s"/>' % " ".join(f"{a:.0f},{b:.0f}" for a, b in pts)
+
+
+J1, J2, J4, J5, J7 = (150, 352), (150, 330), (330, 190), (560, 250), (620, 300)
+S = f'''
+  <text class="tb" x="40" y="34">상용 관절형 암 기반 구성 — 무엇을 사고 무엇을 만드는가</text>
+  <text class="tm" x="40" y="56">청록 = 계측 · 우리가 만드는 것,  회색 = 상용품 그대로,  주황 = 용접 전류·위빙</text>
+
+  {ground(60,880,470)}
+  <rect class="ln-b fp" x="100" y="440" width="100" height="18"/>
+  <rect class="ln-b fp" x="132" y="352" width="36" height="90"/>
+  <line class="ln-c" x1="150" y1="300" x2="150" y2="466"/>
+  <text class="tm" x="214" y="454">삼각대 · 마그넷 베이스</text>
+
+  {bar(*J2,*J4)}{bar(*J4,*J5)}{bar(*J5,*J7)}
+  {joint(*J1,12)}{joint(*J2,14)}{joint(*J4,14)}{joint(*J5,12)}{joint(*J7,11)}
+  {spring(176,314,206,286,5,6)}
+  {spring(356,206,386,226,5,6)}
+  <line class="ln-t" x1="248" y1="392" x2="192" y2="304"/>
+  <line class="ln-t" x1="330" y1="386" x2="368" y2="222"/>
+  <text class="ta" x="246" y="410">무영장력 중력 보상</text>
+  <text class="tm" x="246" y="427">J2 · J4 — 1.8 kg 토치용 재설계</text>
+
+  <rect class="ln-b fp" x="596" y="306" width="80" height="22"/>
+  <rect class="acc fa" x="606" y="328" width="60" height="20"/>
+  <text class="ta" x="692" y="322">마이크로 2축</text>
+  <text class="tm" x="692" y="339">위빙 AC 전담</text>
+  <rect class="hot" x="618" y="348" width="36" height="20" style="fill:url(#hxh);stroke-width:2.4"/>
+  <rect class="ln-b fp" x="626" y="368" width="20" height="54"/>
+  <polygon class="ln-b fp" points="626,422 646,422 643,444 629,444"/>
+  <circle class="fhot" cx="636" cy="450" r="5"/>
+  <rect class="ln-b" x="560" y="458" width="200" height="12" style="fill:url(#hx)"/>
+  <text class="tm" x="772" y="468">모재</text>
+
+  <line class="ln-h" x1="838" y1="96" x2="838" y2="466"/>
+  <line class="ln-h" x1="762" y1="96" x2="838" y2="96"/>
+  <rect class="ln-b fp" x="736" y="86" width="30" height="30"/>
+  <text class="tm" x="726" y="80" text-anchor="end">케이블 밸런서 (별도 지지)</text>
+  <path class="hot-t" d="M 751 118 C 766 210 738 296 716 336 C 700 366 672 382 652 386"/>
+  <text class="th" x="702" y="424">파워케이블</text>
+  <text class="tm" x="702" y="441">암에 하중을 주지 않는다</text>
+
+  {balloon(70,330,136,330,1)}
+  {balloon(268,120,320,176,2)}
+  {balloon(500,146,556,238,3)}
+  {balloon(760,300,684,306,4)}
+  {balloon(560,382,660,358,5)}
+  {balloon(700,140,748,116,6)}
+
+  <rect class="ln-t fp" x="640" y="500" width="262" height="20"/>
+  <text class="tn" x="652" y="515">DWG S · 상용 암 기반 구성</text>
+'''
+B["S_상용암구성"] = {"vb": "0 0 940 536", "body": S.strip()}
+json.dump(B, open(os.path.join(HERE, "_bodies2.json"), "w"), ensure_ascii=False)
+print("도면 S 추가")
