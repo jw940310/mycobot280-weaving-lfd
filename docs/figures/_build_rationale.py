@@ -93,7 +93,7 @@ A('''<header>
   <p class="lede">캡처 리그에서 구조를 더 줄일 수 있는지 다섯 번 검토하고 다섯 번 기각한 기록이다. 기둥을 하나로 줄이려는 시도와, Z 마스트를 고정해 진행축 리니어를 없애려는 시도가 각각 어디서 무너지는지 계산으로 남긴다. 마지막 §6에서는 목표에 제품화가 들어왔을 때 <strong>자체 강구조 자체를 상용 관절형 암으로 대체하는 안</strong>을 검토하고, 그 과정에서 앞의 판정들을 정정한다. 수용 기준을 <code>weave_params.extract()</code>에서 다시 도출한 결과 기각 근거가 하나의 기준에서 여러 기준으로 흩어진다는 점도 §4에 명시했다.</p>
   <dl class="specs">
     <div><dt>검토한 매크로 위상</dt><dd>6 <small>개</small></dd></div>
-    <div><dt>수용 기준</dt><dd>21~28 <small>Hz · 위빙 3~5 Hz</small></dd></div>
+    <div><dt>수용 기준</dt><dd>21 <small>Hz · 위빙 3 Hz 확정</small></dd></div>
     <div><dt>자체 문형</dt><dd>146 <small>µm · 300 kg</small></dd></div>
     <div><dt>상용 관절암</dt><dd>34 <small>µm · 8.6 kg</small></dd></div>
   </dl>
@@ -197,7 +197,37 @@ A(table(["위빙 f<sub>w</sub>", "진폭 경로 (b)", "주파수 경로 (c)", "<
          [l("4 Hz"), n("f_n ≥ 18.7 Hz"), n("f_n ≥ 25.9 Hz"), n("<strong>25.9 Hz</strong>")],
          [l("<strong>5 Hz</strong> — 이 문서가 주장해 온 상한"), n("f_n ≥ 23.4 Hz"), n("f_n ≥ 27.9 Hz"), n("<strong>27.9 Hz</strong>")]],
         minw=640))
-A('''  <p class="note"><strong>기준은 단일 숫자가 아니라 “위빙을 몇 Hz까지 지원할 것인가”의 함수다.</strong> 수용 시험 4번이 실제로 시험하는 범위는 1·2·3&nbsp;Hz이므로 <strong>f<sub>n</sub> ≥ 21&nbsp;Hz</strong>가 그 사양에 대응하는 기준이고, 0.5~5&nbsp;Hz 전 범위를 덮으려면 <strong>28&nbsp;Hz</strong>다. 진자 모드 0.39&nbsp;Hz는 인코더가 정확히 읽는 <em>강체 운동</em>이라 이 판정과 무관하다 — 그래서 자유 힌지 안은 구조가 아니라 계측에서 기각됐다.</p>
+A('''  <p class="note"><strong>기준이 “위빙을 몇 Hz까지 지원할 것인가”의 함수가 되므로, 그 사양을 먼저 확정해야 한다.</strong></p>
+
+  <h3>위빙 사양 확정 — 0.5 ~ 3 Hz</h3>
+  <p class="prose">문헌을 서로 독립인 두 경로로 교차 검증했고, 둘 다 같은 범위로 수렴한다.</p>
+  <pre class="calc"><span class="c">[A] 운봉 피치 × 용접속도 로부터  —  f = 용접속도 / 위빙 피치</span>
+                             피치 4mm   5mm    6mm    7mm
+  용접속도 30 cm/min (5.0 mm/s)   1.25   1.00   0.83   0.71 Hz
+  용접속도 40 cm/min (6.7 mm/s)   1.67   1.33   1.11   0.95 Hz
+  용접속도 50 cm/min (8.3 mm/s)   2.08   1.67   1.39   1.19 Hz
+  용접속도 60 cm/min (10  mm/s)   2.50   2.00   1.67   1.43 Hz
+
+  반달형 운봉 피치 <span class="ok">5~6 mm</span>, CO2 반자동 30~50 cm/min  →  <span class="ok">0.83 ~ 1.67 Hz</span>
+  60 cm/min 극단에서도 2.0 Hz
+
+<span class="c">[B] 로봇 용접 실무 파라미터 (수동 관행을 모사한 값)</span>
+  f = 2.0 Hz · 진폭 6.5 mm (±3.25)     f = 3.0 Hz · 진폭 6.0 mm (±3.0)
+  dual-weave 1차 경로 0.9 ~ 2.0 Hz     →  <span class="ok">0.9 ~ 3.0 Hz,  진폭 ±2.5 ~ ±3.5 mm</span>
+
+<span class="c">[C] 문헌의 4~20 Hz 는 수동 운봉이 아니다</span>
+  dual-weave 의 <span class="no">2차 경로(고주파 디더)</span> 이거나 자동 오실레이터다.
+  5 Hz 위빙 = 용접속도 10 mm/s 에 피치 2 mm  →  <span class="no">비드가 겹치지 않아 실제로 쓰지 않는다</span>.
+
+<span class="c">확정</span>
+  위빙 주파수  <span class="ok">0.5 ~ 3 Hz</span>        진폭  <span class="ok">±2 ~ ±5 mm</span>
+  → 수용 기준  <span class="ok">f_n ≥ 21 Hz</span>        정적 강성  <span class="ok">k ≥ 250 N/mm</span>  <span class="c">(케이블 10 N 에서 40 µm)</span>
+  <span class="c">수용 시험 4번이 이미 1·2·3 Hz 를 시험한다 — 사양과 시험이 일치한다.</span></pre>''')
+A(table(["채택안", "f<sub>n</sub>", "기준 21 Hz 대비", "위빙 3 Hz", "4 Hz", "5 Hz"],
+        [[l("면외 — 위빙이 실리는 방향"), n("34.4 Hz"), n("<strong>+65 %</strong>"), n("<strong>0.65 %</strong>"), n("0.86 %"), n("1.08 %")],
+         [l("면내 — 진행 방향"), n("28.5 Hz"), n("<strong>+36 %</strong>"), n("<strong>1.14 %</strong>"), n("1.52 %"), n("1.90 %")]],
+        minw=640))
+A('''  <p class="note"><strong>사양은 3&nbsp;Hz로 확정하되 채택안은 실제로 5&nbsp;Hz까지 여유가 있다</strong> — 시연 중 예상보다 빠른 운봉이 나와도 데이터가 무효가 되지 않는다. 진자 모드 0.39&nbsp;Hz는 인코더가 정확히 읽는 <em>강체 운동</em>이라 이 판정과 무관하다 — 그래서 자유 힌지 안은 구조가 아니라 계측에서 기각됐다.</p>
   <p class="note"><strong>앞서 이 문서가 쓴 30&nbsp;Hz는 두 오류가 서로를 상쇄한 값이었다.</strong> 허용치를 ±5&nbsp;µm으로 지나치게 좁게 잡았고(실제 요구는 2&nbsp;% = ±3&nbsp;mm에서 60&nbsp;µm), 반대로 구동 주파수를 1.5&nbsp;Hz로 낮게 잡았다(F<sub>h</sub>는 ω²에 비례하므로 5&nbsp;Hz에서 11배가 된다). 결과값 30은 21~28의 바깥이지만 크게 빗나가지는 않았고, <strong>도출 근거는 전부 교체됐다.</strong> §7의 정정 이력을 함께 볼 것.</p>
 </section>''')
 
@@ -415,7 +445,7 @@ A(table(["안", "실제로 무너지는 항", "f<sub>n</sub>",
           n('<span class="chip ok">0.65 %</span>'), n('<span class="chip ok">1.08 %</span>'), n("<strong>4.3 µm</strong>"),
           d("<strong>유일하게 세 기준을 모두, 여유를 두고 통과한다.</strong> 하중선이 기둥선 위에 있고 매크로 전 축이 직선이다.")]],
         minw=1040))
-A('''  <p class="note"><strong>이 재도출로 문서의 논지가 바뀐다.</strong> 원래는 “다섯 안이 전부 20&nbsp;Hz 벽에 걸렸다”였는데, 실제로는 <strong>위빙 공진에 걸리는 것은 붐 외팔 φ150 한 안뿐</strong>이고 나머지는 각도 증폭·진자 복원력·클램프 재현성·비용·4G 도달 같은 <em>서로 다른 항</em>에서 걸린다. 결론(채택안)은 유지되지만 <strong>근거가 하나의 기준에서 여러 기준으로 흩어졌다</strong>는 점을 명시해 둔다 — 나중에 위빙 사양이 3&nbsp;Hz로 확정되면 이 표의 3&nbsp;Hz 열이 판정이 되고, 5&nbsp;Hz로 확정되면 5&nbsp;Hz 열이 판정이 된다.</p>
+A('''  <p class="note"><strong>이 재도출로 문서의 논지가 바뀐다.</strong> 원래는 “다섯 안이 전부 20&nbsp;Hz 벽에 걸렸다”였는데, 실제로는 <strong>위빙 공진에 걸리는 것은 붐 외팔 φ150 한 안뿐</strong>이고 나머지는 각도 증폭·진자 복원력·클램프 재현성·비용·4G 도달 같은 <em>서로 다른 항</em>에서 걸린다. 결론(채택안)은 유지되지만 <strong>근거가 하나의 기준에서 여러 기준으로 흩어졌다</strong>는 점을 명시해 둔다 — §1에서 위빙 사양이 0.5~3&nbsp;Hz로 확정됐으므로 이 표의 3&nbsp;Hz 열이 판정이고, 5&nbsp;Hz 열은 사양을 넘긴 운봉이 나왔을 때의 여유를 보는 값이다.</p>
   <p class="note">두 번째 기둥이 사는 것은 <strong>비틀림 레버암의 제거</strong>이고, 진행축 리니어가 사는 것은 <strong>각도 증폭의 제거</strong>다. 이 둘은 여전히 다른 부품으로 대체되지 않는다 — 강성이나 정확도를 <em>더 비싸게 사는</em> 문제가 아니라 그 항이 <em>존재하느냐 마느냐</em>의 문제이기 때문이다.</p>
 </section>''')
 

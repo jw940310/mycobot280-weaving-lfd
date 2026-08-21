@@ -221,17 +221,17 @@ R = f'''
   <text class="tm" x="{XE5}" y="{y+14}" text-anchor="end">허용 2.00</text>
   {ticks}
   <line class="hot" x1="{X0+20.9*PXHZ:.0f}" y1="106" x2="{X0+20.9*PXHZ:.0f}" y2="{y-4}" stroke-dasharray="7 5"/>
-  <text class="th" x="{X0+20.9*PXHZ:.0f}" y="100" text-anchor="middle">20.9</text>
+  <text class="th" x="{X0+20.9*PXHZ:.0f}" y="100" text-anchor="middle">수용 기준 21</text>
   <text class="tm" x="{X0+20.9*PXHZ:.0f}" y="{y+14}" text-anchor="middle">21</text>
   <line class="hot-t" x1="{X0+27.9*PXHZ:.0f}" y1="106" x2="{X0+27.9*PXHZ:.0f}" y2="{y-4}" stroke-dasharray="4 5"/>
-  <text class="th" x="{X0+27.9*PXHZ:.0f}" y="100" text-anchor="middle">27.9</text>
+  <text class="tm" x="{X0+27.9*PXHZ:.0f}" y="100" text-anchor="middle">5 Hz 여유선 28</text>
   <text class="tm" x="{X0+27.9*PXHZ:.0f}" y="{y+14}" text-anchor="middle">28</text>
   <text class="tm" x="{X0+40*PXHZ+30:.0f}" y="{y+14}">Hz</text>
   {"".join(rows)}
   <line class="ln-b" x1="{X0}" y1="{y-4}" x2="{X0+40*PXHZ:.0f}" y2="{y-4}"/>
-  <text class="th" x="{X0-12}" y="100" text-anchor="end">기준선 —</text>
-  <text class="tm" x="40" y="{y+54}">기준선은 임의값이 아니라 2 % 에서 역산한 값이다 — 위빙 3 Hz 까지 지원하면 f_n ≥ 20.9 Hz, 5 Hz 까지면 27.9 Hz.</text>
-  <text class="tm" x="40" y="{y+71}">회색 빗금 넷은 <tspan style="font-weight:600">위빙 기준만 보면 3 Hz 까지 통과한다.</tspan> 이들이 기각된 근거는 위빙 공진이 아니라 각각</text>
+  
+  <text class="tm" x="40" y="{y+54}">위빙 사양은 0.5~3 Hz 로 확정했다 (운봉 피치 5~6 mm × 용접속도 30~50 cm/min, 로봇 실무값 0.9~3.0 Hz 로 교차 검증).</text>
+  <text class="tm" x="40" y="{y+71}">그래서 <tspan style="font-weight:600">3 Hz 열이 판정</tspan>이고 5 Hz 열은 사양을 넘긴 운봉이 나왔을 때의 여유다. 회색 빗금 넷은 3 Hz 까지 통과하며, 기각 근거는 위빙 공진이 아니라 각각</text>
   <text class="tm" x="40" y="{y+88}">비틀림 사이징 비효율 · 각도 증폭 233 µm · 진자 복원력 23 N · 클램프 재현성 부활 · 정적 강성(케이블 드래그)이다.</text>
 
   <rect class="ln-t fp" x="800" y="{y+112}" width="278" height="20"/>

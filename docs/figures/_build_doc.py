@@ -136,7 +136,7 @@ A('''<section>
   양단 지지  →  전도 모멘트 <span class="ok">0</span>  (카운터웨이트 불필요)
   앵커는 전도 방지가 아니라 <span class="c">기둥 고정단 확보</span>를 위해 넣는다.
   핀 접합이면 3,177 → 794 N/mm 로 4배 떨어진다.</pre>
-  <p class="note" style="margin-top:18px">면외(위빙 방향)가 약축이라는 점이 이 구조의 유일한 주의 사항이다. 마이크로 스테이지가 위빙을 흡수하지만 <strong>반력이 0이 되지는 않는다</strong> — 스테이지 마찰 0.05&nbsp;N에 이동질량 1.8&nbsp;kg의 <strong>관성 반력 0.58&nbsp;N</strong>(1.5&nbsp;Hz·±3&nbsp;mm)이 더해지고, 삼각 위빙은 가속도 스펙트럼이 고조파에 걸쳐 평평해 <strong>f_n에 얹히는 고조파가 Q≈15배로 증폭</strong>된다. 무가새 22.4&nbsp;Hz는 위빙 3&nbsp;Hz 기준(21&nbsp;Hz)은 겨우 넘지만 5&nbsp;Hz 기준(28&nbsp;Hz)에 미달한다. <strong>면외 대각 가새는 선택이 아니라 필수</strong>이며, 수용 시험 3번에서 실측으로 확인한다.</p>
+  <p class="note" style="margin-top:18px">면외(위빙 방향)가 약축이라는 점이 이 구조의 유일한 주의 사항이다. 마이크로 스테이지가 위빙을 흡수하지만 <strong>반력이 0이 되지는 않는다</strong> — 스테이지 마찰 0.05&nbsp;N에 이동질량 1.8&nbsp;kg의 <strong>관성 반력 0.58&nbsp;N</strong>(1.5&nbsp;Hz·±3&nbsp;mm)이 더해지고, 삼각 위빙은 가속도 스펙트럼이 고조파에 걸쳐 평평해 <strong>f_n에 얹히는 고조파가 Q≈15배로 증폭</strong>된다. 무가새 22.4&nbsp;Hz는 확정 사양 기준(21&nbsp;Hz)을 겨우 넘을 뿐이고 마스트를 직렬로 넣으면 미달한다. <strong>면외 대각 가새는 선택이 아니라 필수</strong>이며, 수용 시험 3번에서 실측으로 확인한다.</p>
 </section>''')
 
 # ── 도면 H ──
@@ -245,7 +245,7 @@ A('''<section>
       <tfoot><tr><td>RSS 합계</td><td class="num">≈ 0.15 mm</td><td>공표값 ±0.20 mm</td></tr></tfoot>
     </table>
   </div>
-  <p class="note" style="margin-top:18px"><strong>관절 암 항이 예산의 지배항</strong>이고, 그 안에서도 조인트 유격(96&nbsp;µm)이 인코더(70&nbsp;µm)보다 크다 — <strong>유격은 캘리브레이션으로 지울 수 없으므로 예압 베어링이 필수</strong>다. 인덱싱 마운트가 사라지면서 재현성 20&nbsp;µm 항도 함께 없어졌다. 매크로 축은 모두 직선이라 각도 증폭이 없다. 빔 처짐과 마스트 틸트는 r·Z 위치의 함수인 저주파 계통오차라 위빙 대역을 오염시키지 않고 LUT로 보정한다. 위빙 대역(0.5~10&nbsp;Hz) 오차는 마이크로 스케일 ±3&nbsp;µm에 스테이지 변형 2&nbsp;µm를 더한 <strong>±5&nbsp;µm</strong>인데, <strong>매크로와 완전히 무관하지는 않다</strong> — 마이크로가 걸러 낸 뒤에도 남는 관성 반력 0.58&nbsp;N이 구조 공진에서 Q배 증폭되므로, 이 예산은 <strong>수용 시험 3번이 지켜 주는 전제</strong> 위에 성립한다. 다만 <strong>±5&nbsp;µm은 요구사항이 아니라 마이크로 스테이지가 낸 값</strong>이다 — 실제 요구는 수용 시험 4번의 진폭 오차 ≤ 2&nbsp;%이고, 그것으로 역산한 기준은 위빙 3&nbsp;Hz까지 f_n ≥ 21&nbsp;Hz, 5&nbsp;Hz까지 28&nbsp;Hz다. 계산상 면외 33.3&nbsp;Hz · 면내 28.5&nbsp;Hz로 통과한다.</p>
+  <p class="note" style="margin-top:18px"><strong>관절 암 항이 예산의 지배항</strong>이고, 그 안에서도 조인트 유격(96&nbsp;µm)이 인코더(70&nbsp;µm)보다 크다 — <strong>유격은 캘리브레이션으로 지울 수 없으므로 예압 베어링이 필수</strong>다. 인덱싱 마운트가 사라지면서 재현성 20&nbsp;µm 항도 함께 없어졌다. 매크로 축은 모두 직선이라 각도 증폭이 없다. 빔 처짐과 마스트 틸트는 r·Z 위치의 함수인 저주파 계통오차라 위빙 대역을 오염시키지 않고 LUT로 보정한다. 위빙 대역(사양 0.5~3&nbsp;Hz) 오차는 마이크로 스케일 ±3&nbsp;µm에 스테이지 변형 2&nbsp;µm를 더한 <strong>±5&nbsp;µm</strong>인데, <strong>매크로와 완전히 무관하지는 않다</strong> — 마이크로가 걸러 낸 뒤에도 남는 관성 반력 0.58&nbsp;N이 구조 공진에서 Q배 증폭되므로, 이 예산은 <strong>수용 시험 3번이 지켜 주는 전제</strong> 위에 성립한다. 다만 <strong>±5&nbsp;µm은 요구사항이 아니라 마이크로 스테이지가 낸 값</strong>이다 — 실제 요구는 수용 시험 4번의 진폭 오차 ≤ 2&nbsp;%이고, 그것으로 역산한 기준은 <strong>확정 사양 0.5~3&nbsp;Hz에서 f_n ≥ 21&nbsp;Hz</strong>다. 계산상 면외 33.3&nbsp;Hz(+59&nbsp;%) · 면내 28.5&nbsp;Hz(+36&nbsp;%)로 통과하고, 사양을 넘긴 5&nbsp;Hz 운봉이 나와도 여유가 있다.</p>
 </section>''')
 
 # ── 도면 L, M ──
@@ -297,7 +297,7 @@ A(f'<section><h2>캘리브레이션 절차</h2><ol class="steps">{steps}</ol></s
 # ── 수용 시험 ──
 TEST = [("1", "반복도", "고정 기준점 20회 터치", "σ ≤ 0.05 mm"),
         ("2", "절대 정확도", "기준 스케일 바 2점 거리", "오차 ≤ 0.20 mm"),
-        ("3", "1차 공진 · 정적 강성", "임팩트 해머 가진 + 토치 IMU 가속도 FFT로 f_n과 Q를, 푸시풀 게이지 + 다이얼로 k를 잰다. <strong>면내·면외 두 방향 모두, Z를 완전히 신장한 상태에서</strong>. 기준 f_n은 지원할 위빙 상한에서 역산한다 — <code>weave_params.extract()</code> 기준", "위빙 3 Hz까지 → f_n ≥ 21 Hz<br>위빙 5 Hz까지 → f_n ≥ 28 Hz<br>k ≥ 250 N/mm (케이블 10 N)<br>(계산 33.3 / 28.5 Hz)"),
+        ("3", "1차 공진 · 정적 강성", "임팩트 해머 가진 + 토치 IMU 가속도 FFT로 f_n과 Q를, 푸시풀 게이지 + 다이얼로 k를 잰다. <strong>면내·면외 두 방향 모두, Z를 완전히 신장한 상태에서</strong>. 기준 f_n은 확정한 위빙 사양(0.5~3 Hz)에서 역산했다 — <code>weave_params.extract()</code> 기준", "f_n ≥ 21 Hz<br>k ≥ 250 N/mm (케이블 10 N)<br>(계산 33.3 / 28.5 Hz)"),
         ("4", "위빙 재현", "리니어 스테이지로 1·2·3 Hz × 진폭 2·3·5 mm 주입 후 <code>weave_params.extract()</code>로 되뽑기", "진폭 오차 ≤ 2 %"),
         ("4b", "위빙 평면 자동 정렬", "2G·3G 세팅에서 <strong>수직 성분을 포함한 삼각 위빙</strong>을 주입해 되뽑기. 관절 암이 평면을 따라 도는지 확인", "수직 성분 누락 0"),
         ("4d", "특이점 회피", "1G(하향) → 2G·3G(수평) → 4G(상향)로 자세를 연속 전환하며 관절 암 야코비안 조건수 기록", "조건수 ≤ 20<br>전 구간 연속"),
@@ -416,7 +416,7 @@ A('''<section>
   <h3 style="margin-top:30px">재검토 트리거</h3>
   <ul style="font-size:14.5px; line-height:1.7; padding-left:20px">
     <li>심이 곡선이거나 ±30&nbsp;mm를 넘는 횡이동이 필요 → <strong>XY 크로스 레일</strong> (+₩80만)</li>
-    <li>공진 실측이 기준 미달 → 수용 시험 3번의 대응 순서 (이동질량 → 가새 → 앵커 → 접합). 또는 <strong>지원할 위빙 상한을 낮춰</strong> 기준 자체를 내린다 — 3&nbsp;Hz면 21&nbsp;Hz, 5&nbsp;Hz면 28&nbsp;Hz다</li>
+    <li>공진 실측이 기준 미달 → 수용 시험 3번의 대응 순서 (이동질량 → 가새 → 앵커 → 접합). 또는 <strong>지원할 위빙 상한을 낮춰</strong> 기준 자체를 내린다 — 사양 3&nbsp;Hz에서 21&nbsp;Hz, 2&nbsp;Hz로 낮추면 14&nbsp;Hz다</li>
     <li>수용 시험 6번에서 <strong>마찰 1&nbsp;N이 실제로 시연을 왜곡한다는 결과</strong>가 나오면 → 체인을 1G·2G·4G 한정으로 재검토 (3G는 여전히 마스트)</li>
     <li>오차 예산의 지배항을 더 줄이려면 → 관절 암 조인트 유격 축소(예압 강화) 또는 인코더 등급 상향</li>
   </ul>
