@@ -1,0 +1,643 @@
+<title>두 번째 기둥과 진행축</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>:root{
+  --ground:#F1F4F4; --panel:#FFFFFF; --panel-2:#F8FAFA;
+  --ink:#141A1B; --muted:#5C6A6C;
+  --rule:#C2CDCE; --rule-soft:#E2E8E8;
+  --accent:#0C6C84; --accent-soft:#DCECF0;
+  --hot:#BC4E16; --hot-soft:#F7E4D8;
+  --hatch:#B4C0C1;
+  --sans:"IBM Plex Sans KR",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1213; --panel:#151C1E; --panel-2:#111819;
+    --ink:#DEE7E7; --muted:#8A9799;
+    --rule:#2B3638; --rule-soft:#1F2829;
+    --accent:#57BFD6; --accent-soft:#10313A;
+    --hot:#E98A4C; --hot-soft:#3A2211;
+    --hatch:#32403F;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1213; --panel:#151C1E; --panel-2:#111819;
+  --ink:#DEE7E7; --muted:#8A9799;
+  --rule:#2B3638; --rule-soft:#1F2829;
+  --accent:#57BFD6; --accent-soft:#10313A;
+  --hot:#E98A4C; --hot-soft:#3A2211;
+  --hatch:#32403F;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.68; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px; margin:0 auto; padding:56px 24px 96px; display:flex; flex-direction:column; gap:52px}
+.prose{max-width:66ch}
+p{margin:0 0 1em} p:last-child{margin-bottom:0}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.eyebrow{font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 14px}
+h1{font-size:clamp(34px,5.4vw,52px); font-weight:700; letter-spacing:-.022em;
+  line-height:1.08; margin:0 0 18px; text-wrap:balance}
+.lede{font-size:18px; color:var(--muted); max-width:60ch; margin:0}
+h2{font-size:26px; font-weight:600; letter-spacing:-.015em; margin:0 0 14px; text-wrap:balance}
+h3{font-size:17px; font-weight:600; margin:0 0 8px}
+.specs{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule); margin-top:34px}
+.specs div{background:var(--panel); padding:16px 18px}
+.specs dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+.specs dd{margin:0; font-family:var(--mono); font-size:21px; font-weight:500;
+  letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.specs dd small{font-size:12px; font-weight:400; color:var(--muted); letter-spacing:0}
+.sheet{position:relative; margin:0; background:var(--panel); border:1px solid var(--rule); padding:7px}
+.sheet-inner{border:1px solid var(--rule-soft)}
+.sheet-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px;
+  padding:11px 16px; border-bottom:1px solid var(--rule-soft);
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase}
+.dwg-id{color:var(--accent); font-weight:600}
+.dwg-name{color:var(--ink); font-weight:500; letter-spacing:.06em}
+.dwg-meta{margin-left:auto; color:var(--muted); font-size:10.5px}
+.dwg-wrap{overflow-x:auto; padding:10px 12px 4px}
+svg.dwg{display:block; width:100%; min-width:600px; height:auto}
+.legend{list-style:none; margin:0; padding:14px 18px 18px; border-top:1px solid var(--rule-soft);
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:7px 26px; font-size:13.5px; line-height:1.5}
+.legend li{display:flex; gap:9px; align-items:baseline}
+.legend b{flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:600;
+  color:var(--accent); border:1px solid var(--rule); border-radius:50%;
+  width:19px; height:19px; display:grid; place-items:center; line-height:1; transform:translateY(2px)}
+.legend span{color:var(--muted)}
+.legend strong{font-weight:500; color:var(--ink)}
+figcaption{padding:13px 18px 15px; border-top:1px solid var(--rule-soft);
+  font-size:13.5px; color:var(--muted); line-height:1.6}
+figcaption b{color:var(--ink); font-weight:600}
+.ln{fill:none; stroke:var(--ink); stroke-width:1.5}
+.ln-b{fill:none; stroke:var(--ink); stroke-width:2.4}
+.ln-t{fill:none; stroke:var(--rule); stroke-width:1}
+.ln-c{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:15 4 3 4}
+.ln-h{fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:8 5}
+.ln-d{fill:none; stroke:var(--muted); stroke-width:1}
+.acc{fill:none; stroke:var(--accent); stroke-width:2.4}
+.acc-t{fill:none; stroke:var(--accent); stroke-width:1.4}
+.hot{fill:none; stroke:var(--hot); stroke-width:2.4}
+.hot-t{fill:none; stroke:var(--hot); stroke-width:1.4}
+.hot-x{fill:none; stroke:var(--hot); stroke-width:3.4; stroke-linecap:round}
+.bar-o{fill:none; stroke:var(--ink); stroke-width:20; stroke-linecap:round}
+.bar-i{fill:none; stroke:var(--panel); stroke-width:16; stroke-linecap:round}
+.fp{fill:var(--panel)} .fa{fill:var(--accent-soft)} .fh{fill:var(--hot-soft)}
+.facc{fill:var(--accent)}
+.fn{fill:none} .fm{fill:var(--muted)} .fi{fill:var(--ink)} .fhot{fill:var(--hot)}
+text{font-family:var(--sans)}
+text.t{fill:var(--ink); font-size:13px; font-weight:500}
+text.tb{fill:var(--ink); font-size:14.5px; font-weight:600}
+text.tm{fill:var(--muted); font-family:var(--mono); font-size:11.5px}
+text.tn{fill:var(--ink); font-family:var(--mono); font-size:12px; font-weight:500}
+text.ta{fill:var(--accent); font-size:13px; font-weight:600}
+text.th{fill:var(--hot); font-size:13px; font-weight:600}
+.tbl-wrap{overflow-x:auto; border:1px solid var(--rule); background:var(--panel)}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:14px}
+th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--rule-soft); vertical-align:top}
+thead th{font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; background:var(--panel-2); border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600; background:var(--panel-2); border-top:1px solid var(--rule)}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.rowlab{font-weight:600; white-space:nowrap}
+pre.calc{margin:0; overflow-x:auto; background:var(--panel); border:1px solid var(--rule);
+  padding:20px 22px; font-family:var(--mono); font-size:13px; line-height:1.75; color:var(--ink)}
+pre.calc .c{color:var(--muted)}
+pre.calc .ok{color:var(--accent); font-weight:600}
+pre.calc .no{color:var(--hot); font-weight:600}
+.note{font-size:13.5px; color:var(--muted); border-left:2px solid var(--rule); padding-left:16px}
+.warn{border:1px solid var(--hot); background:var(--hot-soft); padding:20px 22px;
+  display:flex; flex-direction:column; gap:10px}
+.warn .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--hot); font-weight:600}
+.warn h2{margin:0; font-size:20px}
+.warn p{margin:0; font-size:14.5px}
+.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;
+  gap:1px; background:var(--rule); border:1px solid var(--rule)}
+.steps li{background:var(--panel); padding:15px 20px; display:flex; gap:16px; align-items:flex-start}
+.steps .n{flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:600; color:var(--accent);
+  border:1px solid var(--accent); width:24px; height:24px; display:grid; place-items:center; line-height:1}
+.steps .b{flex:1}
+.steps h3{margin:0 0 3px; font-size:15.5px}
+.steps p{margin:0; font-size:13.5px; color:var(--muted)}
+.steps .crit{font-family:var(--mono); font-size:12px; color:var(--accent); white-space:nowrap; padding-top:3px}
+.foot{border-top:1px solid var(--rule); padding-top:20px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  display:flex; flex-wrap:wrap; gap:6px 22px}
+
+.answers{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule)}
+.answers section{background:var(--panel); padding:22px 24px; display:flex;
+  flex-direction:column; gap:10px}
+.answers .q{font-family:var(--mono); font-size:11px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted)}
+.answers .a{font-size:19px; font-weight:600; line-height:1.4; letter-spacing:-.012em}
+.answers .a em{font-style:normal; color:var(--accent)}
+.answers p{margin:0; font-size:14px; color:var(--muted); line-height:1.62}
+.chip{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em;
+  padding:2px 7px; border:1px solid currentColor; white-space:nowrap; line-height:1.5}
+.chip.no{color:var(--hot)} .chip.ok{color:var(--accent)} .chip.mid{color:var(--muted)}
+.stack{display:flex; flex-direction:column; gap:20px}
+section.blk{display:flex; flex-direction:column; gap:20px}
+.rule{border:0; border-top:1px solid var(--rule); margin:0}
+.corr{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;
+  gap:1px; background:var(--rule); border:1px solid var(--rule)}
+.corr li{background:var(--panel); padding:16px 20px}
+.corr h3{margin:0 0 5px; font-size:15px}
+.corr p{margin:0; font-size:13.5px; color:var(--muted)}
+.corr .was{color:var(--hot)}
+</style>
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--ink)"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--muted)"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--accent)"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="var(--hot)"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--hatch)" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--hot)" stroke-width="1.1"/></pattern>
+</defs></svg>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">위빙 LfD 캡처 리그 · 설계 결정 근거</p>
+  <h1>두 번째 기둥과 진행축</h1>
+  <p class="lede">캡처 리그에서 구조를 더 줄일 수 있는지 다섯 번 검토하고 다섯 번 기각한 기록이다. 기둥을 하나로 줄이려는 시도와, Z 마스트를 고정해 진행축 리니어를 없애려는 시도가 각각 어디서 무너지는지 계산으로 남긴다.</p>
+  <dl class="specs">
+    <div><dt>검토한 대안</dt><dd>5 <small>개 · 전부 기각</small></dd></div>
+    <div><dt>수용 기준</dt><dd>30 <small>Hz · 역산값</small></dd></div>
+    <div><dt>토치 이동질량</dt><dd>1.8 <small>kg · 실물 CO2</small></dd></div>
+    <div><dt>채택안</dt><dd>34.4 <small>Hz · 1.3 µm</small></dd></div>
+  </dl>
+</header>
+
+<section class="blk">
+  <div class="answers">
+    <section>
+      <span class="q">Q1 — 왜 외팔보를 하면 안 되는가</span>
+      <p class="a">외팔은 위빙 하중을 <em>기둥 축 밖</em>에 놓는다. 그 순간 <em>T = F·L</em> 이라는 비틀림 항이 생기고, 이건 부재를 키워 없앨 수 없다.</p>
+      <p>φ318 강관(기둥만 167 kg)까지 키워도 28 Hz다. 두 번째 기둥은 하중선을 두 기둥을 잇는 선 위로 올려 레버암을 0으로 만든다. 위상의 문제이지 사이징의 문제가 아니다.</p>
+    </section>
+    <section>
+      <span class="q">Q2 — 왜 진행축 리니어가 필요한가</span>
+      <p class="a">Z 마스트를 고정하는 세 방법이 각각 <em>도달·증폭·굽힘</em>에서 무너진다.</p>
+      <p>4축 암이 진행을 겸하면 4G에서 여유가 15 mm다. 자유 힌지는 같은 인코더의 오차를 4.6배로 증폭하고 심 끝에서 23 N을 되민다. 인덱싱 힌지는 마스트를 인장재에서 굽힘재로 바꿔 17 Hz로 떨어뜨린다.</p>
+    </section>
+  </div>
+  <p class="note">이 문서는 <strong>기구 상세설계 문서의 부속</strong>이다. 채택안의 사양·BOM·캘리브레이션은 상세설계 문서에 있고, 여기에는 그 형태가 왜 그 형태인지만 담는다.</p>
+</section>
+
+<section class="blk">
+  <h2>판정 기준 — 마이크로 스테이지가 막는 것과 못 막는 것</h2>
+  <div class="prose">
+    <p>이 리그의 계측은 <strong>구조가 움직이지 않는다는 가정</strong> 위에 서 있다. 리니어 스케일은 트롤리가 레일의 어디에 있는지를 읽지 <strong>레일 자체가 휘었는지는 읽지 못한다</strong>. 4축 관절 암의 인코더도 관절 각도를 읽지 링크의 휨은 읽지 못한다. 그래서 구조 변형은 <strong>계측되지 않는 오차</strong>로 남고 후처리로 지울 수 없다.</p>
+    <p>그런데 위빙은 마이크로 스테이지가 전담한다. 그러면 위빙 하중이 애초에 기둥까지 올라오지 않으니 구조 강성은 무관한 것 아닌가 — <strong>절반은 맞다.</strong> 어디까지 맞는지를 숫자로 끊어야 기준값이 임의값이 아니게 된다.</p>
+  </div>
+
+  <h3>먼저, 이동질량이 얼마인가</h3>
+  <p class="prose">이 리그는 <strong>실물 CO2 반자동 용접</strong>의 위빙을 잰다. 더미 토치가 아니므로 마이크로 이동측에는 토치 전체가 실린다.</p>
+
+<div class="tbl-wrap"><table style="min-width:520px"><thead><tr><th>마이크로 이동측 구성품</th><th>질량</th></tr></thead><tbody><tr><td class="rowlab">CO2 반자동 토치 헤드 (공랭 350 A 급 · 구스넥 · 노즐 · 핸들)</td><td class="num">0.85 ~ 1.10 kg</td></tr><tr><td class="rowlab">토치 클램프 + G10 절연 블록</td><td class="num">0.30 ~ 0.45 kg</td></tr><tr><td class="rowlab">IMU + 배선</td><td class="num">0.04 ~ 0.06 kg</td></tr><tr><td class="rowlab">마이크로 상부 테이블 (크로스롤러 이동측)</td><td class="num">0.35 ~ 0.55 kg</td></tr><tr><td class="rowlab"><em>파워케이블 유효 참여분 — 이동측에 클램프할 경우</em></td><td class="num"><em>0.60 ~ 0.85 kg</em></td></tr></tbody><tfoot><tr><td><strong>케이블을 고정부에 클램프 (설계값)</strong></td><td class="num"><strong>1.8 kg</strong></td></tr></tfoot></table></div>
+
+  <p class="note"><strong>케이블을 마이크로의 고정부에 클램프하고 토치까지 서비스 루프를 두는 것</strong>이 이 설계에서 가장 값싼 개선이다. 이동질량이 2.6 → 1.8 kg으로 줄고, 케이블 드래그가 위빙축에서 통째로 빠진다. 비용은 클램프 하나다.</p>
+
+  <h3>차단되는 것 — 질량비만큼</h3>
+  <p class="prose">마이크로가 위빙을 흡수하면 구조에 걸리는 반력은 <code>m<sub>이동</sub>·ω²A + 마찰 + 스프링</code> 으로 줄어든다. 진폭 ±3 mm 기준이다.</p>
+
+<div class="tbl-wrap"><table style="min-width:520px"><thead><tr><th>이동질량</th><th>1.5 Hz</th><th>3 Hz</th><th>5 Hz</th></tr></thead><tbody><tr><td class="rowlab">마이크로 없음 — 매크로가 위빙 (25 kg)</td><td class="num">6.66 N</td><td class="num">26.65 N</td><td class="num">74.02 N</td></tr><tr><td class="rowlab">케이블 미분리 (2.6 kg)</td><td class="num">0.79 N</td><td class="num">2.87 N</td><td class="num">7.80 N</td></tr><tr><td class="rowlab"><strong>케이블 분리 (1.8 kg)</strong></td><td class="num"><strong>0.58 N</strong></td><td class="num">2.02 N</td><td class="num">5.43 N</td></tr></tbody></table></div>
+
+  <p class="note">차단비는 곧 질량비다 — <strong>25 kg ÷ 1.8 kg = 14배.</strong> 정적 변형으로 보면 채택안(k = 2,319 N/mm)에서 0.58 N은 0.25 µm에 불과하다. 여기까지는 “위빙 하중은 기둥에 도달하지 않는다”가 맞다.</p>
+
+  <h3>남는 것 — 진폭이 아니라 공진 증폭이 문제다</h3>
+  <div class="prose">
+    <p>남은 0.58 N을 무시할 수 없는 이유는 <strong>삼각 위빙의 힘 스펙트럼이 고조파에 걸쳐 평평</strong>하기 때문이다. 흔히 “3고조파는 진폭의 11 %뿐”이라고 안심하지만, 구조에 걸리는 것은 변위가 아니라 <strong>가속도</strong>다.</p>
+  </div>
+  <pre class="calc"><span class="c">삼각파</span>
+  n 차 고조파 진폭        A_n = A₁/n²
+  n 차 고조파 가속도      (nω)²·A₁/n² = ω²·A₁        <span class="no">← n 과 무관, 평평</span>
+
+  <span class="c">즉 6차 고조파(9 Hz)가 1차(1.5 Hz)와 똑같은 크기의 힘을 낸다.</span>
+  이동질량 1.8 kg, 1.5 Hz, ±3 mm  →  <span class="no">고조파당 0.389 N</span>
+
+<span class="c">그리고 f_n 에 얹히는 고조파는 Q 배로 증폭된다 (ζ ≈ 0.033 → Q ≈ 15)</span>
+  응답 = Q · F_h · roll(f_n) / k
+  roll  = 손 동작의 모서리 둥글기가 만드는 2차 롤오프, 컷오프 ≈ 25 Hz</pre>
+
+  <h3>마이크로가 전혀 막지 못하는 하중</h3>
+  <p class="prose">마이크로는 <strong>위빙 평면 2축만</strong> 자유롭다. 그 평면 밖이거나 마이크로를 통과하는 하중은 그대로 기둥에 도달하고, 이쪽은 공진이 아니라 <strong>정적 강성 k</strong>가 정한다.</p>
+
+<div class="tbl-wrap"><table style="min-width:680px"><thead><tr><th>하중</th><th>크기</th><th>k = 141</th><th>k = 722</th><th>k = 1069</th><th><strong>k = 2319</strong></th></tr></thead><tbody><tr><td class="rowlab">용접 케이블 드래그</td><td class="num">10 N</td><td class="num">70.9 µm</td><td class="num">13.9</td><td class="num">9.4</td><td class="num"><strong>4.3 µm</strong></td></tr><tr><td class="rowlab">진행 견인 (매크로 20~25 kg)</td><td class="num">2 N</td><td class="num">14.2 µm</td><td class="num">2.8</td><td class="num">1.9</td><td class="num"><strong>0.9 µm</strong></td></tr><tr><td class="rowlab">기댐 · 부딪힘</td><td class="num">20 N</td><td class="num">141.8 µm</td><td class="num">27.7</td><td class="num">18.7</td><td class="num"><strong>8.6 µm</strong></td></tr></tbody></table></div>
+
+  <p class="note">케이블 드래그 하나만으로 외팔안은 71 µm — 절대 정확도 예산 146 µm의 절반이다. 이 항은 수용 시험 5번(TCP 마찰, 푸시풀 게이지)이 실측한다.</p>
+
+  <h3>그래서 기준은 30 Hz다</h3>
+  <pre class="calc"><span class="c">k 와 f_n 은 등가질량으로 묶인다:  k[N/mm] = m_eff·(2πf_n)²/1000,  m_eff ≈ 50 kg</span>
+<span class="c">요구:  Q · F_h · roll(f_n) / k  ≤  5 µm   (위빙 대역 오차 예산)</span>
+
+  이동질량 0.15 kg <span class="c">(더미 토치를 가정한 옛 스펙)</span>   →   f_n ≥  8.0 Hz
+  이동질량 1.8 kg  <span class="c">(케이블 분리)</span>              →   f_n ≥ <span class="ok">24.3 Hz</span>
+  이동질량 2.6 kg  <span class="c">(케이블 미분리)</span>             →   f_n ≥ <span class="ok">27.1 Hz</span>
+                                            <span class="c">여유를 둬 공표 기준 30 Hz</span>
+
+<span class="c">채택안의 가정 민감도 — k 2319, f_n 34.4, 이동질량 1.8 kg [µm]</span>
+                Q=10    Q=15    Q=20    Q=25
+  컷오프 20 Hz    0.57    0.85    1.13    1.42
+  컷오프 25 Hz    0.88    <span class="ok">1.33</span>    1.77    2.21
+  컷오프 30 Hz    1.27    1.91    2.55    3.19
+  컷오프 40 Hz    1.68    2.51    3.35    <span class="ok">4.19</span>   <span class="c">← 최악 조합에서도 예산 안</span>
+
+  <span class="c">케이블을 이동측에 실으면 같은 최악 조합에서</span> <span class="no">6.05 µm — 예산 초과</span></pre>
+  <p class="note"><strong>기준 30 Hz는 임의값이 아니라 위빙 대역 예산 ±5 µm에서 역산한 값이다.</strong> 그리고 <strong>이 기준은 이동질량에 정비례해 움직인다</strong> — 더미 토치(0.15 kg)라면 8 Hz면 충분했고, 실물 CO2 토치라서 30 Hz가 됐다. 진자 모드 0.39 Hz는 인코더가 정확히 읽는 <em>강체 운동</em>이라 이 판정과 무관하다. 그래서 자유 힌지 안은 구조가 아니라 계측에서 기각됐다.</p>
+</section>
+
+<hr class="rule">
+
+<section class="blk">
+  <h2>Q1 · 외팔보를 하면 안 되는 이유</h2>
+  <p class="prose">외팔 지브는 기둥 하나에 수평 붐을 물려 그 끝에 마스트를 매다는 형태다. 기둥 하나, 가새 없음, 설치 면적 최소 — 매력적으로 보이는 이유는 분명하다. 무너지는 지점은 강도가 아니라 <strong>위빙 방향의 강성</strong>이다.</p>
+
+<figure class="sheet"><div class="sheet-inner">
+  <div class="sheet-head"><span class="dwg-id">도면 P</span><span class="dwg-name">하중선과 레버암</span><span class="dwg-meta">평면도 · 위빙 하중 경로</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 436" role="img" aria-label="왼쪽 외팔은 기둥에서 L 만큼 떨어진 붐 끝에 위빙 하중이 걸려 기둥에 T = F·L 의 토크를 준다. 오른쪽 문형은 하중이 두 기둥을 잇는 빔 위에 있어 레버암이 0이다.">
+<text class="tb" x="40" y="34">위빙 하중이 기둥에 도달하는 경로 — 평면도</text>
+
+  <text class="ta" x="40" y="72">외팔 · 하중선이 기둥 축 밖에 있다</text>
+  <circle class="ln-b fp" cx="110" cy="250" r="24"/><circle class="ln-t" cx="110" cy="250" r="17"/>
+  <line class="bar-o" x1="110" y1="250" x2="360" y2="250"/><line class="bar-i" x1="110" y1="250" x2="360" y2="250"/>
+  <text class="tm" x="200" y="238">붐</text>
+  <circle class="fhot" cx="360" cy="250" r="9"/>
+  <line class="hot" x1="360" y1="242" x2="360" y2="172" marker-end="url(#ah)"/>
+  <text class="th" x="372" y="182">F</text>
+  <text class="tm" x="372" y="199">위빙 하중</text>
+  <path class="hot-t" d="M 74 232 A 40 40 0 1 1 146 232" marker-end="url(#ah)"/>
+  <text class="th" x="40" y="196">T = F·L</text>
+  <line class="ln-d" x1="110" y1="306" x2="360" y2="306" marker-start="url(#am)" marker-end="url(#am)"/><line class="ln-t" x1="110" y1="297" x2="110" y2="315"/><line class="ln-t" x1="360" y1="297" x2="360" y2="315"/><text class="tm" x="235.0" y="298" text-anchor="middle">L</text>
+  <text class="tm" x="110" y="342">기둥이 단면의 GJ 만으로 버틴다.</text>
+  <text class="tm" x="110" y="359">GJ 는 D³·t 로만 커져 사이징 효율이 나쁘다.</text>
+  <text class="tm" x="110" y="376">→ φ318 (167 kg) 로도 28 Hz</text>
+
+  <line class="ln-t" x1="470" y1="52" x2="470" y2="392"/>
+
+  <text class="ta" x="510" y="72">문형 · 하중선이 두 기둥을 잇는 선 위에 있다</text>
+  <circle class="ln-b fp" cx="560" cy="250" r="24"/><circle class="ln-t" cx="560" cy="250" r="17"/><circle class="ln-b fp" cx="880" cy="250" r="24"/><circle class="ln-t" cx="880" cy="250" r="17"/>
+  <line class="bar-o" x1="560" y1="250" x2="880" y2="250"/><line class="bar-i" x1="560" y1="250" x2="880" y2="250"/>
+  <text class="tm" x="600" y="238">빔</text>
+  <circle class="fhot" cx="720" cy="250" r="9"/>
+  <line class="hot" x1="720" y1="242" x2="720" y2="172" marker-end="url(#ah)"/>
+  <text class="th" x="732" y="182">F</text>
+  <text class="tm" x="732" y="199">위빙 하중</text>
+  <line class="ln-c" x1="530" y1="250" x2="912" y2="250"/>
+  <text class="ta" x="510" y="196">레버암 = 0</text>
+  <line class="ln-d" x1="560" y1="306" x2="880" y2="306" marker-start="url(#am)" marker-end="url(#am)"/><line class="ln-t" x1="560" y1="297" x2="560" y2="315"/><line class="ln-t" x1="880" y1="297" x2="880" y2="315"/><text class="tm" x="720.0" y="298" text-anchor="middle">스팬</text>
+  <text class="tm" x="510" y="342">비틀림 항이 존재하지 않는다.</text>
+  <text class="tm" x="510" y="359">면외 저항은 기둥 2본의 굽힘 + 가새 축력뿐이다.</text>
+  <text class="tm" x="510" y="376">→ 같은 강관으로 80 Hz</text>
+
+  <rect class="ln-t fp" x="640" y="404" width="262" height="20"/>
+  <text class="tn" x="652" y="419">DWG P · 하중선과 레버암</text>
+  </svg></div>
+  <figcaption><b>이 한 장이 결론이다.</b> 위빙 하중은 붐에 직각으로 걸리고, 붐이 그대로 레버암이 된다. 기둥은 그 토크를 단면의 비틀림 강성 GJ 만으로 받아야 한다. 문형은 하중선이 두 기둥을 잇는 선 위에 있어 비틀림 항 자체가 생기지 않는다. <b>마이크로 스테이지는 이 힘의 크기를 14배 줄이지만 경로를 없애지는 못한다</b> — §1 참조.</figcaption>
+</div></figure>
+
+  <h3>부재를 키워서는 못 이긴다</h3>
+  <p class="prose">비틀림 강성 GJ 는 단면의 D³·t 로만 커진다. 붐 φ139.8×t6, L 850, 기둥 높이 2200에서 기둥만 키워 봤다.</p>
+
+<div class="tbl-wrap"><table style="min-width:680px"><thead><tr><th>기둥</th><th>기둥 자중</th><th>k 굽힘</th><th>k 비틀림</th><th>k 면외</th><th>면외 f</th></tr></thead><tbody><tr><td class="rowlab">φ200×t8</td><td class="num">83 kg</td><td class="num">1255</td><td class="num">2214</td><td class="num">700</td><td class="num">17.7 Hz</td></tr><tr><td class="rowlab">φ216.3×t8</td><td class="num">90 kg</td><td class="num">1602</td><td class="num">2827</td><td class="num">863</td><td class="num">19.4 Hz</td></tr><tr><td class="rowlab">φ244.5×t9</td><td class="num">115 kg</td><td class="num">2605</td><td class="num">4595</td><td class="num">1278</td><td class="num">22.5 Hz</td></tr><tr><td class="rowlab">φ267.4×t9.3</td><td class="num">130 kg</td><td class="num">3543</td><td class="num">6250</td><td class="num">1604</td><td class="num">24.5 Hz</td></tr><tr><td class="rowlab">φ318.5×t10</td><td class="num">167 kg</td><td class="num">6504</td><td class="num">11473</td><td class="num">2370</td><td class="num">28.1 Hz</td></tr></tbody></table></div>
+
+  <p class="note">기둥 하나가 167 kg이 되도록 키워도 30 Hz를 못 넘는다. 여기서 멈추고 위상을 바꾸는 것이 맞다.</p>
+
+  <h3>하필 면외가 위빙 방향이다</h3>
+  <p class="prose">붐이 심과 나란하므로 진행은 면내, <strong>위빙은 면외</strong>다. 그리고 면외가 비틀림을 타는 방향이다. 두 방향의 차이가 그대로 위빙 충실도의 차이가 된다.</p>
+
+<div class="tbl-wrap"><table style="min-width:700px"><thead><tr><th>기둥</th><th>붐</th><th>L</th><th>면내 f (진행)</th><th>면외 f (위빙)</th><th>판정</th></tr></thead><tbody><tr><td class="rowlab">φ150×t6</td><td>φ100×t5</td><td class="num">1200</td><td class="num">12.9 Hz</td><td class="num"><strong>8.9 Hz</strong></td><td><span class="chip no">미달</span></td></tr><tr><td class="rowlab">φ165×t7</td><td>φ114.3×t6</td><td class="num">850</td><td class="num">17.2 Hz</td><td class="num"><strong>13.5 Hz</strong></td><td><span class="chip no">미달</span></td></tr><tr><td class="rowlab">φ200×t8</td><td>φ114.3×t6</td><td class="num">1000</td><td class="num">21.0 Hz</td><td class="num"><strong>15.2 Hz</strong></td><td><span class="chip no">미달</span></td></tr><tr><td class="rowlab">φ200×t8</td><td>φ114.3×t6</td><td class="num">850</td><td class="num">22.4 Hz</td><td class="num"><strong>17.3 Hz</strong></td><td><span class="chip no">미달</span></td></tr><tr><td class="rowlab">φ200×t8</td><td>φ114.3×t6</td><td class="num">700</td><td class="num">23.8 Hz</td><td class="num"><strong>19.6 Hz</strong></td><td><span class="chip no">미달</span></td></tr><tr><td class="rowlab">φ216.3×t8</td><td>φ139.8×t6</td><td class="num">850</td><td class="num">25.0 Hz</td><td class="num"><strong>19.4 Hz</strong></td><td><span class="chip no">미달</span></td></tr></tbody></table></div>
+
+  <h3>두 번째 급소 — 베이스 회전 강성</h3>
+  <p class="prose">문형은 빔이 두 기둥을 묶어 주므로 베이스가 조금 돌아도 견딘다. 외팔은 베이스 회전이 그대로 팁에서 <code>θ·H</code> 로 증폭된다. φ200×t8 + 붐 850 기준이다.</p>
+
+<div class="tbl-wrap"><table style="min-width:680px"><thead><tr><th>베이스 형식</th><th>k<sub>θ</sub> [N·mm/rad]</th><th>등가 k</th><th>합성 k</th><th>f</th></tr></thead><tbody><tr><td class="rowlab">이상 강접 (참고)</td><td class="num">∞</td><td class="num">—</td><td class="num">629</td><td class="num">17.3 Hz</td></tr><tr><td class="rowlab">700×700 t30 + 거싯 4 + 앵커 + 그라우트</td><td class="num">4.5e10</td><td class="num">9298</td><td class="num">589</td><td class="num">16.7 Hz</td></tr><tr><td class="rowlab">600×600 t25 + 케미컬 앵커 M20×4</td><td class="num">1.9e10</td><td class="num">3926</td><td class="num">542</td><td class="num">16.1 Hz</td></tr><tr><td class="rowlab">앵커 없이 카운터웨이트 자립</td><td class="num">4.0e9</td><td class="num">826</td><td class="num">357</td><td class="num"><strong>13.0 Hz</strong></td></tr><tr><td class="rowlab">앵커 헐거움 / 그라우트 없음</td><td class="num">1.2e9</td><td class="num">248</td><td class="num">178</td><td class="num"><strong>9.2 Hz</strong></td></tr></tbody></table></div>
+
+  <h3>전도와 비용은 문제가 아니다</h3>
+  <p class="prose">외팔보를 기각하는 흔한 이유 두 가지는 이 리그에서는 해당하지 않는다. 정확히 짚어 두어야 진짜 이유가 흐려지지 않는다.</p>
+  <pre class="calc"><span class="c">전도 — 여유가 지나치게 크다</span>
+  붐 850 에서 전도 모멘트                    224 N·m
+  베이스 700×700, 볼트 간격 550, 2본 인장     볼트당 203 N
+  M20 케미컬 앵커 (C25) 허용 인장            12,000 N
+                                          <span class="ok">여유 59 배</span>
+  <span class="c">→ 앵커의 '강도'는 무관하다. 문제는 위의 '회전 강성'이다.</span>
+
+<span class="c">비용 — 절감액이 사실상 0 이다</span>
+  문형 스팬 1800   기둥 φ150 ×2 (94 kg) + 빔 (38 kg) + 베이스 t20 ×2
+  외팔            기둥 φ200   (83 kg) + 붐 (17 kg) + 베이스 700×700 t30 (115 kg) + 거싯
+                                          <span class="no">강재 물량이 오히려 늘어난다</span>
+  <span class="c">→ 두 번째 기둥을 없앤 값을 굵은 기둥과 두꺼운 베이스가 그대로 먹는다.</span></pre>
+
+  <h3>외팔보의 진짜 이점은 접근성이고, 그건 문형 안에서 회수했다</h3>
+  <div class="prose">
+    <p>외팔을 검토한 실제 동기는 강성도 비용도 아니라 <strong>작업자 접근성</strong>이었다. 기존 도면은 대각 가새 4본이 양쪽으로 splay 해서, 용접사가 2G·3G·4G에서 서거나 무릎 꿇는 자리에 가새 발이 정확히 놓였다.</p>
+    <p>그런데 가새는 강관이라 <strong>인장과 압축을 모두 받는다</strong>. 케이블이 아니므로 전부 후방으로만 배치해도 강성이 동일하다. 좌굴만 확인하면 된다.</p>
+  </div>
+  <pre class="calc"><span class="c">후방 전용 가새 — 압축측 좌굴 검토</span>
+  φ60×t4, L 1565, 핀-핀
+    P_cr = π²EI/L²                        = 184 kN
+    위빙 하중이 만드는 가새 축력 (1.5 Hz, ±3 mm, 20 kg)  ≈ 5 N
+                                          <span class="ok">여유 수만 배 — 압축측도 무해</span>
+
+<span class="c">결과</span>
+  면외 강성  변화 없음 (79.6 Hz)
+  전면       완전 개방
+  설치 깊이  1400 → 900 mm</pre>
+  <p class="note"><strong>접근성이 목적이었다면 목적은 이미 달성됐다.</strong> 외팔보는 그 목적을 위해 20 Hz를 지불하는 방법이었고, 가새 재배치는 같은 목적을 0 Hz에 얻는 방법이다.</p>
+</section>
+
+<hr class="rule">
+
+<section class="blk">
+  <h2>Q2 · Z 마스트를 고정하면 안 되는 이유</h2>
+  <p class="prose">심이 300 mm밖에 안 되니 진행축 리니어를 빼고 마스트를 고정하면 되지 않느냐 — 타당한 질문이고, <strong>“고정”에는 서로 다른 세 가지 방법</strong>이 있다. 셋을 각각 계산했고 셋 다 다른 지점에서 무너진다.</p>
+
+  <h3>고정 ① — r 리니어를 없애고 4축 암이 진행을 겸한다</h3>
+  <p class="prose">계측만 놓고 보면 <strong>이 안이 제일 좋다</strong>. 오차 예산에서 r 스케일과 r 레일 진직도 두 항이 통째로 사라진다.</p>
+
+<div class="tbl-wrap"><table style="min-width:700px"><thead><tr><th>구성</th><th>r 스케일</th><th>r 레일 진직도</th><th>오차 RSS</th><th>4G 팔 여유</th><th>세팅 재배치</th></tr></thead><tbody><tr><td class="rowlab">현행 r 2000</td><td class="num">±45 µm</td><td class="num">40 µm</td><td class="num">154 µm</td><td>충분</td><td>자유</td></tr><tr><td class="rowlab">r 600 (채택)</td><td class="num">±25 µm</td><td class="num">25 µm</td><td class="num"><strong>146 µm</strong></td><td>충분</td><td>자유</td></tr><tr><td class="rowlab">r 제거</td><td class="num">—</td><td class="num">—</td><td class="num">142 µm</td><td><span class="chip no">15 mm</span></td><td><span class="chip no">불가</span></td></tr></tbody></table></div>
+
+  <pre class="calc"><span class="c">r 을 없애면 4축 암 350 mm 가 자세 + 4G 오프셋 + 진행을 전부 겸해야 한다</span>
+  4G 모재 밑 오프셋               300 mm
+  진행                          ±150 mm
+  모서리 도달  √(300² + 150²)   =  335 mm
+  팔 한계                          350 mm
+                                <span class="no">여유 15 mm — 팔이 거의 완전 신전 상태로 작동</span>
+
+  <span class="c">계측 정확도는 오히려 무해하다 (∂p/∂θ → 0 이라 그 방향 오차도 0).</span>
+  <span class="c">문제는 가동 특이점이다 — 용접사가 하드 스톱을 느끼고 시연이 부자연스러워진다.</span>
+
+<span class="c">그리고 세팅 재배치 자유를 잃는다</span>
+  r 이 있으면 모재를 둔 채 트롤리만 옮겨 여러 테이크를 뜬다.
+  고정하면 매번 모재를 옮기고 <span class="no">빔·심 정렬(캘리브레이션 1단계)을 다시</span> 해야 한다.</pre>
+  <p class="note">1G·2G·3G만 보면 ±150 mm 스윙이 팔 길이의 43 %라 여유롭다. <strong>4G에서만 빠듯해진다.</strong> 그래서 결론은 “없앤다”가 아니라 <strong>“2000에서 600으로 줄인다”</strong>가 됐다 — 정확도는 제거한 것과 4 µm 차이인데 4G 여유와 재배치 자유를 다 지킨다.</p>
+
+  <h3>고정 ② — 자유 힌지로 마스트를 매단다</h3>
+  <p class="prose">기둥 위 짐벌에 마스트를 매달아 진자처럼 흔들고, 힌지 각도를 인코더로 읽는 방법이다. 구조로는 <strong>검토한 대안 중 가장 좋다</strong> — 하중이 기둥 축 위에 있어 비틀림이 없고, 진자가 기둥 진동을 격리해 팁 질량이 짐벌 10 kg로 줄어 φ200×t8 한 본으로 27.9 Hz가 나온다. 무너지는 곳은 계측이다.</p>
+
+<figure class="sheet"><div class="sheet-inner">
+  <div class="sheet-head"><span class="dwg-id">도면 Q</span><span class="dwg-name">각도 증폭</span><span class="dwg-meta">±30″ 인코더 · 레버암 비교</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 502" role="img" aria-label="같은 ±30초 등급 인코더가 레버 1600 mm 에서는 233 마이크로미터, 레버 350 mm 에서는 51 마이크로미터의 위치 오차를 만든다. 스트로크 600 리니어 스케일은 25 마이크로미터로 레버암과 무관하다.">
+<text class="tb" x="40" y="34">같은 인코더, 다른 레버암</text>
+  <text class="tm" x="40" y="56">±30″ 등급 로터리 인코더 하나를 두 위치에 놓았을 때. 오차는 레버와 다른 스케일로, 서로 간의 비율만 정확하게 그렸다.</text>
+
+  <polygon class="fh" points="120,150 760.0,116.0 760.0,184.0"/>
+  <line class="hot-t" x1="120" y1="150" x2="760.0" y2="116.0"/>
+  <line class="hot-t" x1="120" y1="150" x2="760.0" y2="184.0"/>
+  <line class="ln-b" x1="120" y1="150" x2="760.0" y2="150"/>
+  <circle class="ln-b fp" cx="120" cy="150" r="11"/>
+  <circle class="acc fa" cx="120" cy="150" r="4"/>
+  <line class="hot" x1="780.0" y1="110.0" x2="780.0" y2="190.0"/>
+  <line class="hot-t" x1="774.0" y1="116.0" x2="786.0" y2="116.0"/>
+  <line class="hot-t" x1="774.0" y1="184.0" x2="786.0" y2="184.0"/>
+  <text class="th" x="796.0" y="155">233 µm</text>
+  <text class="ta" x="120" y="118">힌지 매크로 — 레버 1600 mm</text>
+  <text class="tm" x="120" y="135">피벗에서 TCP 까지</text>
+
+  <polygon class="fh" points="120,300 260.0,292.6 260.0,307.4"/>
+  <line class="hot-t" x1="120" y1="300" x2="260.0" y2="292.6"/>
+  <line class="hot-t" x1="120" y1="300" x2="260.0" y2="307.4"/>
+  <line class="ln-b" x1="120" y1="300" x2="260.0" y2="300"/>
+  <circle class="ln-b fp" cx="120" cy="300" r="11"/>
+  <circle class="acc fa" cx="120" cy="300" r="4"/>
+  <line class="hot" x1="280.0" y1="286.6" x2="280.0" y2="313.4"/>
+  <line class="hot-t" x1="274.0" y1="292.6" x2="286.0" y2="292.6"/>
+  <line class="hot-t" x1="274.0" y1="307.4" x2="286.0" y2="307.4"/>
+  <text class="th" x="296.0" y="305">51 µm</text>
+  <text class="ta" x="120" y="268">4축 관절 암 — 레버 350 mm</text>
+  <text class="tm" x="120" y="285">손목에서 토치 팁까지</text>
+
+  <line class="acc" x1="120" y1="392" x2="360" y2="392"/>
+  <line class="acc-t" x1="120" y1="384" x2="120" y2="400"/>
+  <line class="acc-t" x1="360" y1="384" x2="360" y2="400"/>
+  <g class="acc-t"><line x1="140" y1="386" x2="140" y2="398"/><line x1="160" y1="386" x2="160" y2="398"/><line x1="180" y1="386" x2="180" y2="398"/><line x1="200" y1="386" x2="200" y2="398"/><line x1="220" y1="386" x2="220" y2="398"/><line x1="240" y1="386" x2="240" y2="398"/><line x1="260" y1="386" x2="260" y2="398"/><line x1="280" y1="386" x2="280" y2="398"/><line x1="300" y1="386" x2="300" y2="398"/><line x1="320" y1="386" x2="320" y2="398"/><line x1="340" y1="386" x2="340" y2="398"/></g>
+  <line class="acc" x1="380" y1="382.4" x2="380" y2="401.6"/>
+  <line class="acc-t" x1="374" y1="388.4" x2="386" y2="388.4"/>
+  <line class="acc-t" x1="374" y1="395.6" x2="386" y2="395.6"/>
+  <text class="ta" x="396" y="397">25 µm</text>
+  <text class="ta" x="120" y="360">리니어 스케일 — 스트로크 600 mm</text>
+  <text class="tm" x="120" y="377">레버암이라는 개념 자체가 없다</text>
+
+  <text class="tm" x="120" y="432">회전 계측은 오차가 레버암에 비례해 커진다. 직선 계측은 스트로크가 늘어도 정확도가 거의 변하지 않는다.</text>
+  <text class="tm" x="120" y="449">이 문서의 매크로가 전부 직선축인 이유이고, 유일한 회전 연쇄인 4축 암을 짧게(350 mm) 유지하는 이유다.</text>
+
+  <rect class="ln-t fp" x="640" y="470" width="262" height="20"/>
+  <text class="tn" x="652" y="485">DWG Q · 각도 증폭</text>
+  </svg></div>
+  <figcaption>회전 계측의 오차는 레버암에 비례한다. 힌지 매크로는 현행 4축 암과 <b>같은 부품을 4.6배 긴 레버에</b> 놓는 일이다. 직선 계측에는 레버암이라는 개념 자체가 없어 스트로크가 늘어도 정확도가 거의 변하지 않는다.</figcaption>
+</div></figure>
+
+<div class="tbl-wrap"><table style="min-width:700px"><thead><tr><th>인코더 등급</th><th>R=1200</th><th>R=1400</th><th>R=1600</th><th>R=1800</th><th>단가</th></tr></thead><tbody><tr><td class="rowlab">범용 23bit ±30″</td><td class="num">175</td><td class="num">204</td><td class="num"><strong>233 µm</strong></td><td class="num">262</td><td class="num">₩35만</td></tr><tr><td class="rowlab">정밀 ±10″</td><td class="num">58</td><td class="num">68</td><td class="num"><strong>78 µm</strong></td><td class="num">87</td><td class="num">₩120만</td></tr><tr><td class="rowlab">고정밀 ±5″</td><td class="num">29</td><td class="num">34</td><td class="num"><strong>39 µm</strong></td><td class="num">44</td><td class="num">₩320만</td></tr><tr><td class="rowlab">±2″</td><td class="num">12</td><td class="num">14</td><td class="num"><strong>16 µm</strong></td><td class="num">17</td><td class="num">₩700만</td></tr><tr><td class="rowlab"><em>리니어 스케일 600</em></td><td class="num"><em>±25</em></td><td class="num"><em>±25</em></td><td class="num"><strong>±25 µm</strong></td><td class="num"><em>±25</em></td><td class="num"><em>₩10만</em></td></tr></tbody></table></div>
+
+  <pre class="calc"><span class="c">피벗 베어링 틸트 — 유격은 캘리브레이션으로 못 지운다</span>
+  예압 크로스롤러 φ200 (정밀)   런아웃  5 µm →  5.2″ →   40 µm  <span class="ok">유일한 선택지</span>
+  예압 앵귤러컨택트 쌍 span150         8 µm → 11.0″ →   85 µm
+  일반 테이퍼롤러                     25 µm → 34.4″ →  267 µm  <span class="no">불가</span>
+  깊은홈 볼베어링 쌍                  40 µm → 55.0″ →  427 µm  <span class="no">불가</span>
+
+<span class="c">진자 복원력  F = W·x/L  —  핀-링크 체인 안을 죽였던 바로 그 항</span>
+  매단 질량 25 kg, 진행 ±150 mm
+    L 1200    f 0.46 Hz    F@150mm = <span class="no">30.7 N</span>
+    L 1600    f 0.39 Hz    F@150mm = <span class="no">23.0 N</span>
+    L 2200    f 0.34 Hz    F@150mm = <span class="no">16.7 N</span>
+  현행 r 레일                        <span class="ok">≤ 1 N</span>
+
+<span class="c">체인과 달리 상쇄는 가능하다 — 피벗 위에 정력 실린더를 걸면 토크가 sinθ 꼴이 된다</span>
+  잔차는 Z 이동이 모멘트 계수를 바꾸는 데서 온다
+    Z 중앙        22.50 kg·m           잔여 F@150mm = 0.0 N
+    Z ±250 mm     26.25  (+16.7 %)                   3.8 N
+    Z ±550 mm     30.75  (+36.7 %)                   8.4 N
+  <span class="c">자세별로 Z 가 런 중에 거의 안 변하므로 (3G 는 진행이 곧 Z 라 진자 각도가 0)</span>
+  <span class="c">런마다 레귤레이터를 트림하면 잔여 1~2 N 으로 현행과 대등해진다.</span></pre>
+
+<div class="tbl-wrap"><table style="min-width:620px"><thead><tr><th>구성</th><th>오차 RSS</th><th>지배항</th><th>비용</th></tr></thead><tbody><tr><td class="rowlab">현행 문형 + r 리니어 600</td><td class="num"><strong>146 µm</strong></td><td>4축 암 118</td><td class="num"><strong>₩764만</strong></td></tr><tr><td class="rowlab">자유 힌지 ±30″</td><td class="num">275 µm</td><td>힌지 인코더 233</td><td class="num">₩802만</td></tr><tr><td class="rowlab">자유 힌지 ±10″</td><td class="num">165 µm</td><td>4축 암 118</td><td class="num">₩887만</td></tr><tr><td class="rowlab">자유 힌지 ±5″</td><td class="num">151 µm</td><td>4축 암 118</td><td class="num">₩1,087만</td></tr></tbody></table></div>
+
+  <p class="note">±10″ 안이 현실적 최선인데, <strong>₩123만을 더 내고 정확도가 19 µm 나빠진다.</strong> 대가로 얻는 건 설치면적 하나이고 그건 후방 가새가 이미 해결했다. 게다가 진자 보상 트림·피벗 중심 3파라미터 동정·예압과 마찰의 상충이라는 새 실패 모드가 셋 생긴다.</p>
+
+  <h3>고정 ③ — 인덱싱 힌지로 자세마다 각도를 잡고 클램프한다</h3>
+  <p class="prose">힌지를 자세별로 유리한 각도에 놓고 <strong>잠근 뒤</strong> 작업하는 방법이다. 이러면 진자 복원력도 라이브 인코더도 필요 없다 — 인덱스마다 재영점하면 힌지 각도는 계측값이 아니라 캘리브레이션 상수가 된다. <strong>②의 계측 반론이 통째로 무효화된다.</strong> 대신 다른 것이 바뀐다.</p>
+
+<figure class="sheet"><div class="sheet-inner">
+  <div class="sheet-head"><span class="dwg-id">도면 T</span><span class="dwg-name">마스트의 두 상태</span><span class="dwg-meta">현행 · 인덱싱 힌지</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 578" role="img" aria-label="왼쪽 현행안은 마스트가 트롤리 가이드 블록에 매달려 블록 아래로 1100 mm 만 돌출한 짧은 캔틸레버다. 오른쪽 인덱싱 힌지는 피벗 한 점에서 1500 mm 전체가 경사진 외팔이 되고 기둥에 비틀림을 준다.">
+<text class="tb" x="40" y="34">Z 마스트가 받는 하중 — 매다는가, 세우는가</text>
+
+  <text class="ta" x="40" y="72">현행 · 트롤리에 매단 수직 마스트</text>
+  <rect class="ln-b" x="56" y="96" width="360" height="18" style="fill:url(#hx)"/>
+  <text class="tm" x="60" y="90">빔</text>
+  <rect class="ln-b fp" x="196" y="70" width="92" height="26"/>
+  <text class="tm" x="242" y="62" text-anchor="middle">트롤리</text>
+  <rect class="ln-b fp" x="228" y="114" width="28" height="286"/>
+  <rect class="acc fa" x="214" y="118" width="56" height="26"/>
+  <rect class="acc fa" x="214" y="156" width="56" height="26"/>
+  <text class="ta" x="284" y="140">가이드 블록</text>
+  <circle class="fhot" cx="242" cy="400" r="9"/>
+  <text class="th" x="258" y="406">TCP</text>
+  <line class="ln-c" x1="242" y1="60" x2="242" y2="418"/>
+  <line class="ln-d" x1="300" y1="182" x2="300" y2="400" marker-start="url(#am)" marker-end="url(#am)"/>
+  <line class="ln-t" x1="291" y1="182" x2="309" y2="182"/>
+  <line class="ln-t" x1="291" y1="400" x2="309" y2="400"/>
+  <text class="tm" x="310" y="292">돌출 1100</text>
+  <text class="ta" x="56" y="446">하중선이 빔 위 · 경사 없음</text>
+  <text class="tm" x="56" y="466">짧은 캔틸레버 k = 3EI/1100³ = 3,177 N/mm</text>
+  <text class="tm" x="56" y="483">기둥·빔에 비틀림을 주지 않는다</text>
+
+  <line class="ln-t" x1="470" y1="52" x2="470" y2="492"/>
+
+  <text class="ta" x="510" y="72">인덱싱 힌지 · 클램프한 경사 마스트</text>
+  <rect class="ln-b fp" x="600" y="104" width="26" height="326"/>
+  <text class="tm" x="562" y="270" text-anchor="end">기둥</text>
+  <circle class="ln-b fp" cx="613" cy="100" r="17"/>
+  <circle class="hot fn" cx="613" cy="100" r="7"/>
+  
+  <line class="bar-o" x1="613" y1="100" x2="762.0" y2="351.8076211353316"/><line class="bar-i" x1="613" y1="100" x2="762.0" y2="351.8076211353316"/>
+  <circle class="fhot" cx="762" cy="352" r="9"/>
+  <text class="th" x="778" y="358">TCP</text>
+  <line class="ln-d" x1="648" y1="80" x2="797" y2="332" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text class="tm" x="746" y="202">외팔 1500</text>
+  <path class="hot-t" d="M 583 128 A 34 34 0 1 1 643 128" marker-end="url(#ah)"/>
+  <text class="th" x="505" y="150">클램프 힌지</text>
+  <text class="th" x="505" y="178">T = F·L·sinθ</text>
+  <line class="ln-b" x1="500" y1="430" x2="912" y2="430"/><g class="ln-t"><line x1="516" y1="430" x2="505" y2="442"/><line x1="542" y1="430" x2="531" y2="442"/><line x1="568" y1="430" x2="557" y2="442"/><line x1="594" y1="430" x2="583" y2="442"/><line x1="620" y1="430" x2="609" y2="442"/><line x1="646" y1="430" x2="635" y2="442"/><line x1="672" y1="430" x2="661" y2="442"/><line x1="698" y1="430" x2="687" y2="442"/><line x1="724" y1="430" x2="713" y2="442"/><line x1="750" y1="430" x2="739" y2="442"/><line x1="776" y1="430" x2="765" y2="442"/><line x1="802" y1="430" x2="791" y2="442"/><line x1="828" y1="430" x2="817" y2="442"/><line x1="854" y1="430" x2="843" y2="442"/><line x1="880" y1="430" x2="869" y2="442"/><line x1="906" y1="430" x2="895" y2="442"/></g>
+  <line class="ln-d" x1="613" y1="462" x2="762.0" y2="462" marker-start="url(#am)" marker-end="url(#am)"/><line class="ln-t" x1="613" y1="453" x2="613" y2="471"/><line class="ln-t" x1="762.0" y1="453" x2="762.0" y2="471"/><text class="tm" x="687.5" y="454" text-anchor="middle">L·sinθ = 750</text>
+  <text class="ta" x="510" y="490">마스트가 인장재에서 굽힘재로 바뀐다</text>
+  <text class="tm" x="510" y="510">긴 캔틸레버 k = 3EI/1500³ = 3,960 N/mm (φ200)</text>
+  <text class="tm" x="510" y="527">+ 기둥 비틀림 + 클램프 관절 컴플라이언스</text>
+
+  <rect class="ln-t fp" x="640" y="546" width="262" height="20"/>
+  <text class="tn" x="652" y="561">DWG T · 마스트의 두 상태</text>
+  </svg></div>
+  <figcaption><b>클램프하는 순간 마스트가 인장재에서 굽힘재로 바뀐다.</b> 현행안의 마스트는 가이드 블록 바로 아래 1100 mm 만 돌출하고 수직이라 기둥·빔에 비틀림을 주지 않는다. 힌지를 넣으면 자유 길이가 1500으로 늘고(k ∝ 1/L³), 경사각만큼 비틀림 레버가 생기고, 풀었다 잠그는 관절이 주하중 경로 한가운데 들어온다.</figcaption>
+</div></figure>
+
+<div class="tbl-wrap"><table style="min-width:760px"><thead><tr><th>기둥</th><th>마스트</th><th>θ</th><th>k 마스트</th><th>k 기둥</th><th>k 비틀림</th><th>k 힌지</th><th>k 합성</th><th>f</th></tr></thead><tbody><tr><td class="rowlab">φ200×t8</td><td>φ150×t6</td><td class="num">30°</td><td class="num">1253</td><td class="num">967</td><td class="num">2607</td><td class="num">2222</td><td class="num">375</td><td class="num"><strong>13.9 Hz</strong></td></tr><tr><td class="rowlab">φ200×t8</td><td>φ200×t8</td><td class="num">30°</td><td class="num">3960</td><td class="num">967</td><td class="num">2607</td><td class="num">2222</td><td class="num">472</td><td class="num"><strong>14.8 Hz</strong></td></tr><tr><td class="rowlab">φ244.5×t9</td><td>φ200×t8</td><td class="num">20°</td><td class="num">3960</td><td class="num">2006</td><td class="num">11563</td><td class="num">2222</td><td class="num">777</td><td class="num"><strong>17.7 Hz</strong></td></tr><tr><td class="rowlab">φ244.5×t9</td><td>φ200×t8</td><td class="num">45°</td><td class="num">3960</td><td class="num">2006</td><td class="num">2705</td><td class="num">2222</td><td class="num">637</td><td class="num"><strong>16.0 Hz</strong></td></tr></tbody></table></div>
+
+  <p class="prose">클램프 강성을 낮게 잡은 탓이 아닌지 확인했다. 최선 조합에서 힌지만 바꿔 본 결과다.</p>
+  <pre class="calc"><span class="c">클램프 힌지 강성 민감도 — φ244.5 기둥 + φ200 마스트 + 30°</span>
+  k_θ = 2e9      → TCP 환산    889   합성  485   f = 14.0 Hz
+  k_θ = 5e9      → TCP 환산   2222   합성  722   f = 17.0 Hz
+  k_θ = 2e10     → TCP 환산   8889   합성  954   f = 19.6 Hz
+  k_θ = 1e11     → TCP 환산  44444   합성 1044   f = 20.5 Hz
+  k_θ = <span class="no">무한 (용접해 붙임)</span>                  합성 1069   f = <span class="no">20.7 Hz</span>
+
+<span class="c">항별 컴플라이언스 분해 — 원인은 관절이 아니라 형상이다</span>
+  기둥 굽힘 (H2400, 단일)              36.0 %
+  클램프 힌지                          32.5 %
+  경사 마스트 굽힘 (L1500)              18.2 %
+  기둥 비틀림 (lever = L·sin30)         13.3 %
+  <span class="c">→ 기둥 하나가 2400 mm 외팔로 서 있는 것 자체가 최대 항이다.</span>
+  <span class="c">  문형은 이걸 두 기둥 + 강접 빔으로 2×12EI/H³ 로 만든다 (3177 대 2006).</span></pre>
+
+  <p class="prose"><strong>자세 대응은 이미 4축 암이 하고 있다.</strong> 4축 암은 3자유도 자세 과제에 4자유도를 쓰는 여유 기구라 짐벌락이 없고, 레버가 1/4.3이고, 잠그고 푸는 동작이 없다.</p>
+
+<div class="tbl-wrap"><table style="min-width:600px"><thead><tr><th>자세 자유도 제공자</th><th>레버</th><th>±30″ 시 오차</th><th>성격</th></tr></thead><tbody><tr><td class="rowlab">4축 관절 암 (현행)</td><td class="num"><strong>350 mm</strong></td><td class="num"><strong>51 µm</strong></td><td>라이브 계측 · 4자유도 여유</td></tr><tr><td class="rowlab">인덱싱 힌지</td><td class="num">1500 mm</td><td class="num">218 µm</td><td>클램프 → 인덱스마다 재영점</td></tr></tbody></table></div>
+
+  <p class="note">그리고 상세설계에서 인덱싱 마운트를 없앨 때 <strong>클램프 재현성 20 µm 항</strong>도 함께 지웠는데, 힌지를 넣으면 그것이 부활한다. <strong>4G에도 도움이 안 된다</strong> — 모재가 머리 위에 있어 마스트가 판 가장자리를 지나 내려가야 하는데, 안쪽으로 눕히면 판과 간섭하고 바깥으로 눕히면 암의 도달이 더 나빠진다. 기존 해법(모재 프레임 하강)이 여전히 낫다.</p>
+</section>
+
+<hr class="rule">
+
+<section class="blk">
+  <h2>20 Hz 벽 — 세 위상의 공통 뿌리</h2>
+  <p class="prose">붐 외팔, 자유 힌지, 인덱싱 힌지는 서로 다른 형태처럼 보이지만 <strong>“기둥을 하나로 줄인다”는 같은 뿌리</strong>에서 갈라져 나왔고, 각각 다른 항에서 같은 벽에 걸렸다.</p>
+
+<figure class="sheet"><div class="sheet-inner">
+  <div class="sheet-head"><span class="dwg-id">도면 R</span><span class="dwg-name">30 Hz 벽</span><span class="dwg-meta">1차 공진 · 위빙 대역 응답 · 최악 자세</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 1100 490" role="img" aria-label="검토한 대안들의 1차 공진과 그에 따른 위빙 대역 응답. 붐 외팔 8.9 Hz에서 41.4 마이크로미터, 인덱싱 힌지 17.0 Hz에서 8.1, 자유 힌지 27.9 Hz에서 4.8, 채택안 34.4 Hz에서 1.3 마이크로미터.">
+<text class="tb" x="40" y="34">검토한 매크로 위상 — 1차 공진과 위빙 대역 응답</text>
+  <text class="tm" x="40" y="56">실물 CO2 반자동 토치를 직결한 이동질량 1.8 kg 기준. 고조파당 힘 0.389 N, Q = 15, 손 동작 컷오프 25 Hz.</text>
+  <text class="tm" x="40" y="74">구조 변형은 스케일이 읽지 못하므로 후처리로 지울 수 없다.</text>
+  <line class="ln-t" x1="928" y1="94" x2="928" y2="342"/>
+  <text class="tm" x="1078" y="84" text-anchor="end">위빙 대역 응답 [µm]</text>
+  <text class="tm" x="1078" y="360" text-anchor="end">예산 ±5</text>
+  <line class="ln-t" x1="300" y1="94" x2="300" y2="342"/><text class="tm" x="300" y="360" text-anchor="middle">0</text><line class="ln-t" x1="435" y1="94" x2="435" y2="342"/><text class="tm" x="435" y="360" text-anchor="middle">10</text><line class="ln-t" x1="570" y1="94" x2="570" y2="342"/><text class="tm" x="570" y="360" text-anchor="middle">20</text><line class="ln-t" x1="840" y1="94" x2="840" y2="342"/><text class="tm" x="840" y="360" text-anchor="middle">40</text>
+  <line class="hot" x1="705" y1="88" x2="705" y2="342" stroke-dasharray="7 5"/>
+  <text class="th" x="705" y="82" text-anchor="middle">수용 기준 30 Hz</text>
+  <text class="tm" x="705" y="360" text-anchor="middle">30</text>
+  <text class="tm" x="870" y="360">Hz</text>
+  <rect class="fhot" x="300" y="108" width="120" height="22"/><text class="th" x="721" y="124">8.9 Hz</text><text class="t" x="288" y="124" text-anchor="end">붐 외팔 · 기둥 φ150 + 붐 1200</text><text class="th" x="1078" y="124" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">41.4</text><rect class="fhot" x="300" y="142" width="234" height="22"/><text class="th" x="721" y="158">17.3 Hz</text><text class="t" x="288" y="158" text-anchor="end">붐 외팔 · 기둥 φ200 + 붐 850</text><text class="th" x="1078" y="158" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">9.3</text><rect class="fhot" x="300" y="176" width="262" height="22"/><text class="th" x="721" y="192">19.4 Hz</text><text class="t" x="288" y="192" text-anchor="end">붐 외팔 · 기둥 φ216 + 붐 850 (최선)</text><text class="th" x="1078" y="192" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">6.8</text><rect class="fhot" x="300" y="210" width="230" height="22"/><text class="th" x="721" y="226">17.0 Hz</text><text class="t" x="288" y="226" text-anchor="end">인덱싱 힌지 · 최선 조합</text><text class="th" x="1078" y="226" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">8.1</text><rect class="fhot" x="300" y="244" width="279" height="22"/><text class="th" x="721" y="260">20.7 Hz</text><text class="t" x="288" y="260" text-anchor="end">인덱싱 힌지 · 힌지를 강접해도</text><text class="th" x="1078" y="260" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">5.5</text><rect class="fn" x="300" y="278" width="377" height="22" style="fill:url(#hx)"/><rect class="ln-t fn" x="300" y="278" width="377" height="22"/><text class="t" x="721" y="294">27.9 Hz</text><text class="t" x="288" y="294" text-anchor="end">자유 힌지 · 구조만 보면</text><text class="ta" x="1078" y="294" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">4.8</text><rect class="facc" x="300" y="312" width="464" height="22"/><text class="ta" x="778" y="328">34.4 Hz</text><text class="t" x="288" y="328" text-anchor="end">채택 · 문형 스팬 1800</text><text class="ta" x="1078" y="328" text-anchor="end" style="font-family:var(--mono),monospace;font-variant-numeric:tabular-nums">1.3</text>
+  <line class="ln-b" x1="300" y1="342" x2="840" y2="342"/>
+  <text class="tm" x="40" y="400">기준 30 Hz 는 임의값이 아니라 위빙 대역 예산 ±5 µm 에서 역산한 값이다 — 이동질량 1.8 kg 에서 24.3 Hz,</text>
+  <text class="tm" x="40" y="417">케이블을 이동측에 실으면(2.6 kg) 27.1 Hz 가 필요하고, 여유를 둬 30 Hz 로 공표한다.</text>
+  <text class="tm" x="40" y="434">회색 빗금 — 자유 힌지는 케이블 분리 시에만 한계선에 걸치고(4.8 µm), 각도 증폭과 진자 복원력 때문에 계측에서 기각됐다.</text>
+
+  <rect class="ln-t fp" x="800" y="458" width="262" height="20"/>
+  <text class="tn" x="812" y="473">DWG R · 30 Hz 벽</text>
+  </svg></div>
+  <figcaption>오른쪽 열이 실제 판정이다 — 예산 ±5 µm 안에 드는 것은 자유 힌지(한계)와 채택안뿐이고, 자유 힌지는 그마저 케이블을 분리했을 때만이다. <b>기각한 다섯 안은 부재를 키워서는 이 열을 못 고친다</b> — 응답이 k 에 반비례하는데 k 는 위상이 정하기 때문이다.</figcaption>
+</div></figure>
+
+<div class="tbl-wrap"><table style="min-width:880px"><thead><tr><th>안</th><th>무너지는 항</th><th>f<sub>n</sub></th><th>위빙 대역 응답</th><th>왜 대체가 안 되는가</th></tr></thead><tbody><tr><td class="rowlab">붐 외팔</td><td>기둥 비틀림 <code>T = F·L</code></td><td class="num">8.9 ~ 19.4 Hz</td><td class="num"><strong>41.4 ~ 6.8 µm</strong></td><td>GJ 는 D³t 로만 커진다. φ318(167 kg)로도 28 Hz.</td></tr><tr><td class="rowlab">자유 힌지</td><td>각도 증폭 · 진자 복원력</td><td class="num">27.9 Hz</td><td class="num">4.8 µm <span class="chip mid">한계</span></td><td>구조는 통과. 레버 1600 mm 의 각도 증폭은 인코더 등급으로만 살 수 있고, ±10″ = +₩123만에 정확도는 19 µm 악화.</td></tr><tr><td class="rowlab">인덱싱 힌지</td><td>마스트가 굽힘재로</td><td class="num">13.9 ~ 20.7 Hz</td><td class="num"><strong>15.6 ~ 5.5 µm</strong></td><td>힌지를 용접해 붙여도 20.7 Hz. 원인은 관절이 아니라 단일 기둥 외팔이라는 형상.</td></tr><tr><td class="rowlab">r 리니어 제거</td><td>4G 도달 · 재배치</td><td class="num">—</td><td class="num">여유 15 mm</td><td>4축 암 350 mm 가 자세 + 오프셋 300 + 진행 ±150 을 겸할 수 없다.</td></tr><tr><td class="rowlab"><strong>채택 · 문형 + r 리니어</strong></td><td><strong>—</strong></td><td class="num"><strong>34.4 Hz</strong></td><td class="num"><strong>1.3 µm</strong></td><td><strong>하중선이 기둥선 위, 매크로 전 축이 직선.</strong></td></tr></tbody></table></div>
+
+  <p class="note">두 번째 기둥이 사는 것은 <strong>비틀림 레버암의 제거</strong>이고, 진행축 리니어가 사는 것은 <strong>각도 증폭의 제거</strong>다. 둘 다 다른 부품으로 대체되지 않는다 — 강성이나 정확도를 <em>더 비싸게 사는</em> 문제가 아니라, 그 항이 <em>존재하느냐 마느냐</em>의 문제이기 때문이다.</p>
+</section>
+
+<hr class="rule">
+
+<section class="blk">
+  <h2>이 검토가 실제로 바꾼 것</h2>
+  <p class="prose">다섯 안을 전부 기각했지만 검토가 헛되지는 않았다. 구조 쪽 네 가지와 마이크로 스테이지 쪽 네 가지가 상세설계에 반영된다.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><div class="b"><h3>r 스트로크 2000 → 600</h3><p>심이 300 mm이므로 양쪽 150 여유면 충분하다. 스케일 정확도가 ±45 → ±25 µm로 좋아지고 오차 RSS가 154 → 146 µm가 된다.</p></div><span class="crit">−₩33만</span></li>
+    <li><span class="n">2</span><div class="b"><h3>빔 스팬 2400 → 1800</h3><p>r 축소와 함께 1200까지 줄이려다, 1G에서 심 중심~기둥면이 525 mm밖에 안 남는다는 것을 확인하고 되돌렸다. 스팬은 강성과 거의 무관하므로(1200↔1800이 0.6 Hz) 작업 공간 쪽으로 정한다.</p></div><span class="crit">825 mm 확보</span></li>
+    <li><span class="n">3</span><div class="b"><h3>가새를 후방 전용으로</h3><p>강관 가새는 인장·압축을 모두 받으므로 한쪽으로만 몰아도 강성이 같다. 좌굴 여유 수만 배. 전면이 완전히 열리고 설치 깊이가 1400 → 900 mm가 된다.</p></div><span class="crit">0 Hz 손실</span></li>
+    <li><span class="n">4</span><div class="b"><h3>공진 공표값과 수용 기준을 함께 정정</h3><p>기존 79.6 Hz는 프레임만의 값이었다. 마스트를 직렬 항으로 넣으면 Z 완전 신장 시 34.4 Hz다. 동시에 수용 기준도 실물 토치 이동질량 기준으로 20 → 30 Hz로 올라간다. 여유는 15 %로 줄지만 통과한다. 수용 시험 3번에 <strong>“Z 완전 신장 상태에서 측정”</strong> 조건을 붙이고, <strong>정적 강성 k ≥ 1,500 N/mm</strong>를 별도 항목으로 추가한다.</p></div><span class="crit">34.4 Hz / 30 Hz</span></li>
+  </ol>
+
+  <h3>1G 작업 공간 — 스팬이 정하는 유일한 것</h3>
+  <pre class="calc"><span class="c">1G 는 심 300 mm 를 몸으로 훑는 자세다. 필요한 심 방향 여유:</span>
+  어깨 반폭                          ~250 mm
+  토치를 끌 때 후행 팔꿈치 벌어짐        ~200        (누적 450)
+  심 300 을 훑는 몸 중심 이동          ±100        (누적 550)
+  헬멧 · 케이블 · 여유                 ~150        (누적 <span class="ok">700</span>)</pre>
+
+<div class="tbl-wrap"><table style="min-width:720px"><thead><tr><th>스팬</th><th>빔 자중</th><th>심 중심 → 기둥면</th><th>f</th><th>비용 증분</th><th>판정</th></tr></thead><tbody><tr><td class="rowlab">1200</td><td class="num">25.6 kg</td><td class="num"><strong>525 mm</strong></td><td class="num">35.0 Hz</td><td class="num">기준</td><td><span class="chip no">빠듯</span></td></tr><tr><td class="rowlab">1600</td><td class="num">34.1 kg</td><td class="num">725 mm</td><td class="num">34.7 Hz</td><td class="num">+₩2만</td><td><span class="chip ok">충분</span></td></tr><tr><td class="rowlab"><strong>1800 (채택)</strong></td><td class="num">38.4 kg</td><td class="num"><strong>825 mm</strong></td><td class="num">34.4 Hz</td><td class="num">+₩3만</td><td><span class="chip ok">충분</span></td></tr><tr><td class="rowlab">2400 (기존)</td><td class="num">51.1 kg</td><td class="num">1125 mm</td><td class="num">33.3 Hz</td><td class="num">+₩6만</td><td><span class="chip mid">과잉</span></td></tr></tbody></table></div>
+
+  <p class="note">2G도 같은 조건이다(수직판 수평 용접 = 진행이 스팬 방향). 3G는 진행이 Z라 스팬을 거의 안 쓰고, 4G는 웅크린 자세라 폭이 덜 필요하다. <strong>1G·2G가 스팬을 지배하고 그중 1G가 가장 넓게 선다.</strong> 발 간섭은 스팬과 무관하다 — 용접사는 포털 평면 바깥(면외 +600~900)에 서고 베이스 플레이트는 ±225만 점유한다.</p>
+
+  <h3>마이크로 스테이지 사양 — 실물 CO2 토치 반영</h3>
+  <p class="prose">이동질량이 10배 이상 바뀌면 스테이지 사양 세 항목이 함께 움직인다.</p>
+
+<div class="tbl-wrap"><table style="min-width:820px"><thead><tr><th>항목</th><th>기존 (더미 토치 가정)</th><th>수정 (실물 CO2 토치)</th><th>근거</th></tr></thead><tbody><tr><td class="rowlab">이동질량</td><td class="num">≤ 150 g</td><td class="num"><strong>≤ 1.8 kg</strong></td><td>토치 헤드 0.85~1.10 + 클램프·G10 0.30~0.45 + IMU + 상부 테이블. 케이블은 고정부 클램프.</td></tr><tr><td class="rowlab">스테이지 마찰</td><td class="num">≤ 0.05 N</td><td class="num"><strong>≤ 0.10 N</strong></td><td>크로스롤러 구름저항 μ 0.002~0.005 × 1.8 kg = 0.035~0.088 N. 씰 없는 크로스롤러는 그대로 유지.</td></tr><tr><td class="rowlab">센터링 스프링</td><td>k ≤ 16 N/m · 중앙 복귀</td><td><strong>수평 자세 무부하 한정</strong></td><td>2G·3G 에서는 한 축이 수직이 되어 토치 자중 17.7 N 이 걸린다. 스프링으로 지탱하려면 1,100 mm 처짐이거나, 지탱할 만큼 세우면 ±3 mm 위빙에 5.3 N 복원력이 생겨 위빙을 방해한다. <strong>자중은 용접사의 손이 받는다 — 실제 용접과 동일하다.</strong></td></tr><tr><td class="rowlab">케이블 클램프</td><td>규정 없음</td><td><strong>마이크로 고정부에 클램프 + 서비스 루프</strong></td><td>이동질량 2.6 → 1.8 kg, 케이블 드래그가 위빙축에서 제거. 비용은 클램프 하나.</td></tr></tbody></table></div>
+
+<div class="tbl-wrap"><table style="min-width:560px"><thead><tr><th>항목</th><th>기존</th><th>수정</th></tr></thead><tbody><tr><td class="rowlab">빔 스팬</td><td class="num">2400</td><td class="num"><strong>1800</strong></td></tr><tr><td class="rowlab">r 스트로크</td><td class="num">2000</td><td class="num"><strong>600</strong></td></tr><tr><td class="rowlab">가새 배치</td><td>양측 splay 4본</td><td><strong>후방 전용 4본</strong></td></tr><tr><td class="rowlab">베이스 플레이트</td><td class="num">600 각</td><td class="num"><strong>450 각</strong></td></tr><tr><td class="rowlab">r 스케일 정확도</td><td class="num">±45 µm</td><td class="num"><strong>±25 µm</strong></td></tr><tr><td class="rowlab">오차 RSS</td><td class="num">154 µm</td><td class="num"><strong>146 µm</strong></td></tr><tr><td class="rowlab">1차 공진 (Z 완전 신장)</td><td class="num">33.3 Hz</td><td class="num"><strong>34.4 Hz</strong></td></tr><tr><td class="rowlab">설치 면적</td><td class="num">2400 × 1400</td><td class="num"><strong>1900 × 900</strong></td></tr><tr><td class="rowlab">BOM</td><td class="num">₩807만</td><td class="num"><strong>₩771만</strong></td></tr></tbody></table></div>
+
+</section>
+
+<hr class="rule">
+
+<section class="blk">
+  <h2>정정 이력</h2>
+  <p class="prose">이 검토 과정에서 내가 틀렸던 것들이다. 남겨 두지 않으면 같은 오류가 다음 검토에서 반복된다.</p>
+  <ol class="corr">
+    <li><h3>원칙 2 “외팔보를 만들지 않는다”의 근거가 틀렸다</h3>
+      <p><span class="was">기존 근거</span> — 외팔 붐(3EI/L³)과 양단 강접 빔(192EI/L³)의 33배 차이. 이건 <strong>빔</strong> 얘기이고 위상의 결정타가 아니다. 실제 결정타는 <strong>하중선이 기둥선 위에 있어 비틀림 항이 0</strong>이라는 것이다. 원칙의 문장은 유지하되 근거를 교체해야 한다.</p></li>
+    <li><h3>외팔보 첫 계산에서 기둥 비틀림을 빠뜨렸다</h3>
+      <p><span class="was">26~28 Hz</span>로 “외팔도 충분하다”고 먼저 답했으나, 붐이 레버암이라 면외 하중이 기둥을 비튼다는 항이 빠져 있었다. 넣으면 <strong>17~19 Hz</strong>로 결론이 뒤집힌다. 팁 질량도 BOM 재합산으로 15 → 20 kg로 올렸다.</p></li>
+    <li><h3>공진 공표값 79.6 Hz는 프레임만의 값이었다</h3>
+      <p>마스트도 직렬 항인데 빠져 있었다. Z 완전 신장 시 <strong>34.4 Hz</strong>다. 기준은 통과하지만 공표값을 고치고, 수용 시험 3번에 <strong>“Z 완전 신장 상태에서 측정”</strong>이라는 조건을 붙여야 한다.</p></li>
+    <li><h3>가새 강성 식에서 부착 높이비를 빠뜨렸다</h3>
+      <p><code>4·EA/L·(a/L)²</code> 로 계산해 89.1 Hz가 나왔으나 <code>(h/H)²</code> 항이 없었다. 정정하면 <strong>79.6 Hz</strong>다. 여전히 외팔의 4.6배라 결론은 안 바뀐다.</p></li>
+    <li><h3>“위빙 고조파는 진폭이 작다”는 논거가 틀렸다</h3>
+      <p><span class="was">기존 논거</span> — “삼각 위빙 3고조파는 진폭의 11 %, 5고조파는 4 %”. 구조에 걸리는 것은 변위가 아니라 <strong>가속도</strong>이고, 삼각파의 가속도 스펙트럼은 <strong>고조파에 걸쳐 평평</strong>하다. 6차(9 Hz)가 1차와 똑같은 힘을 낸다. 실제 결정타는 진폭이 아니라 <strong>f<sub>n</sub> 에 얹히는 고조파의 Q 배 증폭</strong>이다.</p></li>
+    <li><h3>이동질량 150 g 은 더미 토치를 가정한 값이었다</h3>
+      <p>이 리그는 <strong>실물 CO2 반자동 용접</strong>의 위빙을 잰다. 토치 전체가 마이크로 이동측에 실리므로 <span class="was">0.15 kg</span> 이 아니라 <strong>1.8 kg</strong>(케이블 분리 시)이다. 반력이 질량에 정비례하므로 <strong>수용 기준이 20 → 30 Hz 로 올라간다.</strong> 채택안 34.4 Hz 는 여전히 통과하고 기각한 다섯 안은 더 크게 미달하므로 결론은 바뀌지 않는다.</p></li>
+    <li><h3>스팬과 r 스트로크를 한 덩어리로 줄였다</h3>
+      <p>r을 600으로 줄일 근거(정확도·비용·4G 도달)를 스팬에도 적용해 1200으로 함께 줄였는데, <strong>둘은 독립 결정</strong>이다. 스팬은 강성과 거의 무관하고 1G 작업 공간만 정한다. 1200은 심 중심~기둥면이 525 mm로 필요치 700에 못 미친다.</p></li>
+  </ol>
+</section>
+
+<div class="foot">
+  <span>myCobot 280 위빙 LfD 파이프라인</span>
+  <span>매크로 위상 결정 근거</span>
+  <span>기구 상세설계 부속 문서</span>
+  <span>REV 1</span>
+</div>
+</div>

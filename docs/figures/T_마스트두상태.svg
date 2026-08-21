@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1258" viewBox="-18.0 -18.0 976.0 614.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="976.0" height="614.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="968.0" height="606.0" fill="none" stroke="#C2CDCE" stroke-width="1"/><text class="tb" x="40" y="34">Z 마스트가 받는 하중 — 매다는가, 세우는가</text>
+
+  <text class="ta" x="40" y="72">현행 · 트롤리에 매단 수직 마스트</text>
+  <rect class="ln-b" x="56" y="96" width="360" height="18" style="fill:url(#hx)"/>
+  <text class="tm" x="60" y="90">빔</text>
+  <rect class="ln-b fp" x="196" y="70" width="92" height="26"/>
+  <text class="tm" x="242" y="62" text-anchor="middle">트롤리</text>
+  <rect class="ln-b fp" x="228" y="114" width="28" height="286"/>
+  <rect class="acc fa" x="214" y="118" width="56" height="26"/>
+  <rect class="acc fa" x="214" y="156" width="56" height="26"/>
+  <text class="ta" x="284" y="140">가이드 블록</text>
+  <circle class="fhot" cx="242" cy="400" r="9"/>
+  <text class="th" x="258" y="406">TCP</text>
+  <line class="ln-c" x1="242" y1="60" x2="242" y2="418"/>
+  <line class="ln-d" x1="300" y1="182" x2="300" y2="400" marker-start="url(#am)" marker-end="url(#am)"/>
+  <line class="ln-t" x1="291" y1="182" x2="309" y2="182"/>
+  <line class="ln-t" x1="291" y1="400" x2="309" y2="400"/>
+  <text class="tm" x="310" y="292">돌출 1100</text>
+  <text class="ta" x="56" y="446">하중선이 빔 위 · 경사 없음</text>
+  <text class="tm" x="56" y="466">짧은 캔틸레버 k = 3EI/1100³ = 3,177 N/mm</text>
+  <text class="tm" x="56" y="483">기둥·빔에 비틀림을 주지 않는다</text>
+
+  <line class="ln-t" x1="470" y1="52" x2="470" y2="492"/>
+
+  <text class="ta" x="510" y="72">인덱싱 힌지 · 클램프한 경사 마스트</text>
+  <rect class="ln-b fp" x="600" y="104" width="26" height="326"/>
+  <text class="tm" x="562" y="270" text-anchor="end">기둥</text>
+  <circle class="ln-b fp" cx="613" cy="100" r="17"/>
+  <circle class="hot fn" cx="613" cy="100" r="7"/>
+  
+  <line class="bar-o" x1="613" y1="100" x2="762.0" y2="351.8076211353316"/><line class="bar-i" x1="613" y1="100" x2="762.0" y2="351.8076211353316"/>
+  <circle class="fhot" cx="762" cy="352" r="9"/>
+  <text class="th" x="778" y="358">TCP</text>
+  <line class="ln-d" x1="648" y1="80" x2="797" y2="332" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text class="tm" x="746" y="202">외팔 1500</text>
+  <path class="hot-t" d="M 583 128 A 34 34 0 1 1 643 128" marker-end="url(#ah)"/>
+  <text class="th" x="505" y="150">클램프 힌지</text>
+  <text class="th" x="505" y="178">T = F·L·sinθ</text>
+  <line class="ln-b" x1="500" y1="430" x2="912" y2="430"/><g class="ln-t"><line x1="516" y1="430" x2="505" y2="442"/><line x1="542" y1="430" x2="531" y2="442"/><line x1="568" y1="430" x2="557" y2="442"/><line x1="594" y1="430" x2="583" y2="442"/><line x1="620" y1="430" x2="609" y2="442"/><line x1="646" y1="430" x2="635" y2="442"/><line x1="672" y1="430" x2="661" y2="442"/><line x1="698" y1="430" x2="687" y2="442"/><line x1="724" y1="430" x2="713" y2="442"/><line x1="750" y1="430" x2="739" y2="442"/><line x1="776" y1="430" x2="765" y2="442"/><line x1="802" y1="430" x2="791" y2="442"/><line x1="828" y1="430" x2="817" y2="442"/><line x1="854" y1="430" x2="843" y2="442"/><line x1="880" y1="430" x2="869" y2="442"/><line x1="906" y1="430" x2="895" y2="442"/></g>
+  <line class="ln-d" x1="613" y1="462" x2="762.0" y2="462" marker-start="url(#am)" marker-end="url(#am)"/><line class="ln-t" x1="613" y1="453" x2="613" y2="471"/><line class="ln-t" x1="762.0" y1="453" x2="762.0" y2="471"/><text class="tm" x="687.5" y="454" text-anchor="middle">L·sinθ = 750</text>
+  <text class="ta" x="510" y="490">마스트가 인장재에서 굽힘재로 바뀐다</text>
+  <text class="tm" x="510" y="510">긴 캔틸레버 k = 3EI/1500³ = 3,960 N/mm (φ200)</text>
+  <text class="tm" x="510" y="527">+ 기둥 비틀림 + 클램프 관절 컴플라이언스</text>
+
+  <rect class="ln-t fp" x="640" y="546" width="262" height="20"/>
+  <text class="tn" x="652" y="561">DWG T · 마스트의 두 상태</text></svg>

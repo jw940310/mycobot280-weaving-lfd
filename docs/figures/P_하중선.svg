@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="967" viewBox="-18.0 -18.0 976.0 472.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="976.0" height="472.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="968.0" height="464.0" fill="none" stroke="#C2CDCE" stroke-width="1"/><text class="tb" x="40" y="34">위빙 하중이 기둥에 도달하는 경로 — 평면도</text>
+
+  <text class="ta" x="40" y="72">외팔 · 하중선이 기둥 축 밖에 있다</text>
+  <circle class="ln-b fp" cx="110" cy="250" r="24"/><circle class="ln-t" cx="110" cy="250" r="17"/>
+  <line class="bar-o" x1="110" y1="250" x2="360" y2="250"/><line class="bar-i" x1="110" y1="250" x2="360" y2="250"/>
+  <text class="tm" x="200" y="238">붐</text>
+  <circle class="fhot" cx="360" cy="250" r="9"/>
+  <line class="hot" x1="360" y1="242" x2="360" y2="172" marker-end="url(#ah)"/>
+  <text class="th" x="372" y="182">F</text>
+  <text class="tm" x="372" y="199">위빙 하중</text>
+  <path class="hot-t" d="M 74 232 A 40 40 0 1 1 146 232" marker-end="url(#ah)"/>
+  <text class="th" x="40" y="196">T = F·L</text>
+  <line class="ln-d" x1="110" y1="306" x2="360" y2="306" marker-start="url(#am)" marker-end="url(#am)"/><line class="ln-t" x1="110" y1="297" x2="110" y2="315"/><line class="ln-t" x1="360" y1="297" x2="360" y2="315"/><text class="tm" x="235.0" y="298" text-anchor="middle">L</text>
+  <text class="tm" x="110" y="342">기둥이 단면의 GJ 만으로 버틴다.</text>
+  <text class="tm" x="110" y="359">GJ 는 D³·t 로만 커져 사이징 효율이 나쁘다.</text>
+  <text class="tm" x="110" y="376">→ φ318 (167 kg) 로도 28 Hz</text>
+
+  <line class="ln-t" x1="470" y1="52" x2="470" y2="392"/>
+
+  <text class="ta" x="510" y="72">문형 · 하중선이 두 기둥을 잇는 선 위에 있다</text>
+  <circle class="ln-b fp" cx="560" cy="250" r="24"/><circle class="ln-t" cx="560" cy="250" r="17"/><circle class="ln-b fp" cx="880" cy="250" r="24"/><circle class="ln-t" cx="880" cy="250" r="17"/>
+  <line class="bar-o" x1="560" y1="250" x2="880" y2="250"/><line class="bar-i" x1="560" y1="250" x2="880" y2="250"/>
+  <text class="tm" x="600" y="238">빔</text>
+  <circle class="fhot" cx="720" cy="250" r="9"/>
+  <line class="hot" x1="720" y1="242" x2="720" y2="172" marker-end="url(#ah)"/>
+  <text class="th" x="732" y="182">F</text>
+  <text class="tm" x="732" y="199">위빙 하중</text>
+  <line class="ln-c" x1="530" y1="250" x2="912" y2="250"/>
+  <text class="ta" x="510" y="196">레버암 = 0</text>
+  <line class="ln-d" x1="560" y1="306" x2="880" y2="306" marker-start="url(#am)" marker-end="url(#am)"/><line class="ln-t" x1="560" y1="297" x2="560" y2="315"/><line class="ln-t" x1="880" y1="297" x2="880" y2="315"/><text class="tm" x="720.0" y="298" text-anchor="middle">스팬</text>
+  <text class="tm" x="510" y="342">비틀림 항이 존재하지 않는다.</text>
+  <text class="tm" x="510" y="359">면외 저항은 기둥 2본의 굽힘 + 가새 축력뿐이다.</text>
+  <text class="tm" x="510" y="376">→ 같은 강관으로 80 Hz</text>
+
+  <rect class="ln-t fp" x="640" y="404" width="262" height="20"/>
+  <text class="tn" x="652" y="419">DWG P · 하중선과 레버암</text></svg>

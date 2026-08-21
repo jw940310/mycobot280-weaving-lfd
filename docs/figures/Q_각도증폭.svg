@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1102" viewBox="-18.0 -18.0 976.0 538.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="976.0" height="538.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="968.0" height="530.0" fill="none" stroke="#C2CDCE" stroke-width="1"/><text class="tb" x="40" y="34">같은 인코더, 다른 레버암</text>
+  <text class="tm" x="40" y="56">±30″ 등급 로터리 인코더 하나를 두 위치에 놓았을 때. 오차는 레버와 다른 스케일로, 서로 간의 비율만 정확하게 그렸다.</text>
+
+  <polygon class="fh" points="120,150 760.0,116.0 760.0,184.0"/>
+  <line class="hot-t" x1="120" y1="150" x2="760.0" y2="116.0"/>
+  <line class="hot-t" x1="120" y1="150" x2="760.0" y2="184.0"/>
+  <line class="ln-b" x1="120" y1="150" x2="760.0" y2="150"/>
+  <circle class="ln-b fp" cx="120" cy="150" r="11"/>
+  <circle class="acc fa" cx="120" cy="150" r="4"/>
+  <line class="hot" x1="780.0" y1="110.0" x2="780.0" y2="190.0"/>
+  <line class="hot-t" x1="774.0" y1="116.0" x2="786.0" y2="116.0"/>
+  <line class="hot-t" x1="774.0" y1="184.0" x2="786.0" y2="184.0"/>
+  <text class="th" x="796.0" y="155">233 µm</text>
+  <text class="ta" x="120" y="118">힌지 매크로 — 레버 1600 mm</text>
+  <text class="tm" x="120" y="135">피벗에서 TCP 까지</text>
+
+  <polygon class="fh" points="120,300 260.0,292.6 260.0,307.4"/>
+  <line class="hot-t" x1="120" y1="300" x2="260.0" y2="292.6"/>
+  <line class="hot-t" x1="120" y1="300" x2="260.0" y2="307.4"/>
+  <line class="ln-b" x1="120" y1="300" x2="260.0" y2="300"/>
+  <circle class="ln-b fp" cx="120" cy="300" r="11"/>
+  <circle class="acc fa" cx="120" cy="300" r="4"/>
+  <line class="hot" x1="280.0" y1="286.6" x2="280.0" y2="313.4"/>
+  <line class="hot-t" x1="274.0" y1="292.6" x2="286.0" y2="292.6"/>
+  <line class="hot-t" x1="274.0" y1="307.4" x2="286.0" y2="307.4"/>
+  <text class="th" x="296.0" y="305">51 µm</text>
+  <text class="ta" x="120" y="268">4축 관절 암 — 레버 350 mm</text>
+  <text class="tm" x="120" y="285">손목에서 토치 팁까지</text>
+
+  <line class="acc" x1="120" y1="392" x2="360" y2="392"/>
+  <line class="acc-t" x1="120" y1="384" x2="120" y2="400"/>
+  <line class="acc-t" x1="360" y1="384" x2="360" y2="400"/>
+  <g class="acc-t"><line x1="140" y1="386" x2="140" y2="398"/><line x1="160" y1="386" x2="160" y2="398"/><line x1="180" y1="386" x2="180" y2="398"/><line x1="200" y1="386" x2="200" y2="398"/><line x1="220" y1="386" x2="220" y2="398"/><line x1="240" y1="386" x2="240" y2="398"/><line x1="260" y1="386" x2="260" y2="398"/><line x1="280" y1="386" x2="280" y2="398"/><line x1="300" y1="386" x2="300" y2="398"/><line x1="320" y1="386" x2="320" y2="398"/><line x1="340" y1="386" x2="340" y2="398"/></g>
+  <line class="acc" x1="380" y1="382.4" x2="380" y2="401.6"/>
+  <line class="acc-t" x1="374" y1="388.4" x2="386" y2="388.4"/>
+  <line class="acc-t" x1="374" y1="395.6" x2="386" y2="395.6"/>
+  <text class="ta" x="396" y="397">25 µm</text>
+  <text class="ta" x="120" y="360">리니어 스케일 — 스트로크 600 mm</text>
+  <text class="tm" x="120" y="377">레버암이라는 개념 자체가 없다</text>
+
+  <text class="tm" x="120" y="432">회전 계측은 오차가 레버암에 비례해 커진다. 직선 계측은 스트로크가 늘어도 정확도가 거의 변하지 않는다.</text>
+  <text class="tm" x="120" y="449">이 문서의 매크로가 전부 직선축인 이유이고, 유일한 회전 연쇄인 4축 암을 짧게(350 mm) 유지하는 이유다.</text>
+
+  <rect class="ln-t fp" x="640" y="470" width="262" height="20"/>
+  <text class="tn" x="652" y="485">DWG Q · 각도 증폭</text></svg>
