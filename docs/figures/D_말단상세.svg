@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1405" viewBox="-18.0 -18.0 796.0 466.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5}
+.ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1}
+.ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5}
+.ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4}
+.acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4}
+.hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:22;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:18;stroke-linecap:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500}
+text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px}
+text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600}
+text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="796.0" height="466.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="788.0" height="458.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+    <rect class="ln-b fp" x="34" y="132" width="170" height="28"/>
+    <text class="tm" x="46" y="124">L2 링크</text>
+
+    <rect class="ln-b fp" x="198" y="118" width="46" height="60"/>
+    <circle class="ln-b fp" cx="221" cy="148" r="24"/>
+    <circle class="ln-t fp" cx="221" cy="148" r="8"/>
+    <path class="ln-t" d="M 199 107 A 46 46 0 0 1 234 104" marker-end="url(#am)"/>
+    <path class="ln-t" d="M 251 113 A 46 46 0 0 1 267 142" marker-end="url(#am)"/>
+
+    <g transform="translate(221,148) rotate(-28)">
+      <rect class="ln-b fp" x="-11" y="0" width="22" height="44"/>
+      <rect class="hot" x="-19" y="44" width="38" height="32" style="fill:url(#hxh);stroke-width:2.6"/>
+      <rect class="ln-b fp" x="-13" y="76" width="26" height="170"/>
+      <rect class="acc fa" x="13" y="112" width="42" height="20"/>
+      <polygon class="ln-b fp" points="-13,246 13,246 9,272 -9,272"/>
+    </g>
+
+    <path class="hot-t" stroke-dasharray="8 6" d="M 349 384 L 276 250" marker-end="url(#ah)"/>
+    <line class="hot-x" x1="250" y1="217" x2="282" y2="249"/>
+    <line class="hot-x" x1="282" y1="217" x2="250" y2="249"/>
+    <text class="th" x="302" y="178">전류 경로 차단</text>
+    <text class="tm" x="302" y="197">100 ~ 300 A</text>
+
+    <rect class="ln-b fp" x="210" y="390" width="250" height="20"/>
+    <circle class="fhot" cx="349" cy="388" r="7"/>
+    <g class="hot-t">
+      <line x1="349" y1="374" x2="349" y2="365"/><line x1="334" y1="380" x2="325" y2="376"/>
+      <line x1="364" y1="380" x2="373" y2="376"/><line x1="338" y1="372" x2="332" y2="363"/>
+      <line x1="360" y1="372" x2="366" y2="363"/>
+    </g>
+    <rect class="ln-b fp" x="406" y="382" width="26" height="28"/>
+    <line class="ln-b" x1="432" y1="396" x2="492" y2="396"/>
+    <line class="ln-b" x1="492" y1="396" x2="492" y2="404"/>
+    <g class="ln-b">
+      <line x1="478" y1="404" x2="506" y2="404"/>
+      <line x1="483" y1="411" x2="501" y2="411"/>
+      <line x1="488" y1="418" x2="496" y2="418"/>
+    </g>
+
+    <g class="ln-t"><line x1="106" y1="188" x2="126" y2="164"/></g>
+    <circle class="ln-t fp" cx="96" cy="196" r="13"/><text class="tn" x="96" y="200" text-anchor="middle">1</text>
+    <g class="ln-t"><line x1="158" y1="96" x2="196" y2="120"/></g>
+    <circle class="ln-t fp" cx="148" cy="88" r="13"/><text class="tn" x="148" y="92" text-anchor="middle">2</text>
+    <g class="ln-t"><line x1="180" y1="228" x2="230" y2="208"/></g>
+    <circle class="ln-t fp" cx="168" cy="232" r="13"/><text class="tn" x="168" y="236" text-anchor="middle">3</text>
+    <g class="ln-t"><line x1="400" y1="228" x2="328" y2="236"/></g>
+    <circle class="ln-t fp" cx="412" cy="224" r="13"/><text class="tn" x="412" y="228" text-anchor="middle">4</text>
+    <g class="ln-t"><line x1="398" y1="318" x2="322" y2="312"/></g>
+    <circle class="ln-t fp" cx="410" cy="320" r="13"/><text class="tn" x="410" y="324" text-anchor="middle">5</text>
+    <g class="ln-t"><line x1="520" y1="342" x2="428" y2="380"/></g>
+    <circle class="ln-t fp" cx="532" cy="338" r="13"/><text class="tn" x="532" y="342" text-anchor="middle">6</text>
+
+    <rect class="ln-t fp" x="560" y="352" width="180" height="52"/>
+    <line class="ln-t" x1="560" y1="378" x2="740" y2="378"/>
+    <text class="tn" x="572" y="372">말단 · 절연 상세</text>
+    <text class="tm" x="572" y="398">DWG D · REV 0</text>
+   </svg>

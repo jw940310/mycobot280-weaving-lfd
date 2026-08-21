@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="975" viewBox="-18.0 -18.0 976.0 476.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="976.0" height="476.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="968.0" height="468.0" fill="none" stroke="#C2CDCE" stroke-width="1"/><line class="ln-t" x1="235" y1="18" x2="235" y2="418"/>
+    <line class="ln-t" x1="470" y1="18" x2="470" y2="418"/>
+    <line class="ln-t" x1="705" y1="18" x2="705" y2="418"/>
+
+    <text class="tb" x="117" y="40" text-anchor="middle">1G 아래보기</text>
+    <line class="ln-b" x1="20" y1="366" x2="214" y2="366"/>
+    <rect class="ln-b fp" x="45" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="179" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="41" y="96" width="152" height="12"/>
+    <rect class="ln-b fp" x="112" y="108" width="10" height="142"/>
+
+    <rect class="acc fa" x="106" y="250" width="22" height="14"/>
+    <g transform="translate(117,266) rotate(-20)">
+      <rect class="ln-b fp" x="-6" y="0" width="12" height="42"/>
+      <polygon class="ln-b fp" points="-6,42 6,42 4,52 -4,52"/>
+    </g>
+    <rect class="ln-b" x="88" y="318" width="86" height="10" style="fill:url(#hx)"/>
+    <circle class="fhot" cx="135" cy="318" r="4"/>
+    <text class="tm" x="117" y="400" text-anchor="middle">마스트 하강</text>
+
+    <text class="tb" x="352" y="40" text-anchor="middle">2G · 3G</text>
+    <line class="ln-b" x1="255" y1="366" x2="449" y2="366"/>
+    <rect class="ln-b fp" x="280" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="414" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="276" y="96" width="152" height="12"/>
+    <rect class="ln-b fp" x="347" y="108" width="10" height="164"/>
+
+    <rect class="acc fa" x="341" y="272" width="22" height="14"/>
+    <g transform="translate(352,288) rotate(-74)">
+      <rect class="ln-b fp" x="-6" y="0" width="12" height="38"/>
+      <polygon class="ln-b fp" points="-6,38 6,38 4,48 -4,48"/>
+    </g>
+    <rect class="ln-b" x="396" y="240" width="12" height="126" style="fill:url(#hx)"/>
+    <circle class="fhot" cx="396" cy="301" r="4"/>
+    <line class="acc-t" x1="392" y1="330" x2="392" y2="256" marker-end="url(#aa)"/>
+    <text class="tm" x="352" y="400" text-anchor="middle">수직 모재 옆으로 하강</text>
+
+    <text class="tb" x="587" y="40" text-anchor="middle">4G · 오프셋 암</text>
+    <line class="ln-b" x1="490" y1="366" x2="684" y2="366"/>
+    <rect class="ln-b fp" x="515" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="649" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="511" y="96" width="152" height="12"/>
+    <rect class="ln-b fp" x="582" y="108" width="10" height="162"/>
+
+    <rect class="acc fa" x="576" y="270" width="22" height="14"/>
+    <rect class="hot fh" x="576" y="284" width="72" height="12"/>
+    <rect class="ln-b fp" x="636" y="248" width="12" height="38"/>
+    <polygon class="ln-b fp" points="636,248 648,248 646,238 638,238"/>
+    <rect class="ln-b" x="572" y="212" width="80" height="10" style="fill:url(#hx)"/>
+    <circle class="fhot" cx="642" cy="222" r="4"/>
+    <text class="th" x="587" y="322" text-anchor="middle">오프셋 350</text>
+    <text class="tm" x="587" y="400" text-anchor="middle">모재 밑으로 우회</text>
+
+    <text class="tb" x="822" y="40" text-anchor="middle">4G · 모재 하강</text>
+    <line class="ln-b" x1="725" y1="366" x2="919" y2="366"/>
+    <rect class="ln-b fp" x="750" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="884" y="96" width="10" height="270"/>
+    <rect class="ln-b fp" x="746" y="96" width="152" height="12"/>
+    <rect class="ln-b fp" x="817" y="108" width="10" height="178"/>
+
+    <rect class="acc fa" x="811" y="286" width="22" height="14"/>
+    <rect class="hot fh" x="811" y="300" width="64" height="12"/>
+    <rect class="ln-b fp" x="863" y="252" width="12" height="48"/>
+    <polygon class="ln-b fp" points="863,252 875,252 873,242 865,242"/>
+    <rect class="ln-h fn" x="806" y="150" width="76" height="10"/>
+    <rect class="ln-b" x="806" y="232" width="76" height="10" style="fill:url(#hx)"/>
+    <circle class="fhot" cx="869" cy="242" r="4"/>
+    <line class="acc-t" x1="790" y1="164" x2="790" y2="226" marker-end="url(#aa)"/>
+    <text class="ta" x="822" y="344" text-anchor="middle">모재 1800 → 1200</text>
+    <text class="tm" x="822" y="400" text-anchor="middle">리그 불변 · 픽스처만 하강</text></svg>

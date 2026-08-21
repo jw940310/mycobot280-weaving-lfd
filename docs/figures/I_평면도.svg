@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1359" viewBox="-18.0 -18.0 936.0 636.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="936.0" height="636.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="928.0" height="628.0" fill="none" stroke="#C2CDCE" stroke-width="1"/><line class="ln-b" x1="428" y1="300" x2="600" y2="300" style="stroke-width:3"/>
+    <polyline class="hot" points="330,300 336,291 347,309 358,291 369,309 380,291 391,309 402,291 413,309 424,300"/>
+    <rect class="ln fn" x="310" y="262" width="280" height="76"/>
+    <text class="tm" x="318" y="256">모재</text>
+
+    <line class="ln-h" x1="200" y1="300" x2="170" y2="170"/>
+    <line class="ln-h" x1="200" y1="300" x2="170" y2="430"/>
+    <line class="ln-h" x1="680" y1="300" x2="710" y2="170"/>
+    <line class="ln-h" x1="680" y1="300" x2="710" y2="430"/>
+    <rect class="ln" x="160" y="160" width="20" height="20" style="fill:url(#hx)"/>
+    <rect class="ln" x="160" y="420" width="20" height="20" style="fill:url(#hx)"/>
+    <rect class="ln" x="700" y="160" width="20" height="20" style="fill:url(#hx)"/>
+    <rect class="ln" x="700" y="420" width="20" height="20" style="fill:url(#hx)"/>
+    <text class="tm" x="150" y="152" text-anchor="middle">가새</text>
+
+    <rect class="ln-h fn" x="200" y="285" width="480" height="30"/>
+    <rect class="acc-t fn" x="400" y="284" width="56" height="32"/>
+    <circle class="fhot" cx="428" cy="300" r="7"/>
+
+    <rect class="ln" x="168" y="268" width="64" height="64" style="fill:url(#hx)"/>
+    <rect class="ln" x="648" y="268" width="64" height="64" style="fill:url(#hx)"/>
+    <circle class="ln-b fp" cx="182" cy="282" r="4"/><circle class="ln-b fp" cx="218" cy="282" r="4"/>
+    <circle class="ln-b fp" cx="182" cy="318" r="4"/><circle class="ln-b fp" cx="218" cy="318" r="4"/>
+    <circle class="ln-b fp" cx="662" cy="282" r="4"/><circle class="ln-b fp" cx="698" cy="282" r="4"/>
+    <circle class="ln-b fp" cx="662" cy="318" r="4"/><circle class="ln-b fp" cx="698" cy="318" r="4"/>
+    <circle class="ln-b fp" cx="200" cy="300" r="15"/>
+    <line class="ln" x1="189" y1="289" x2="211" y2="311"/><line class="ln" x1="211" y1="289" x2="189" y2="311"/>
+    <circle class="ln-b fp" cx="680" cy="300" r="15"/>
+    <line class="ln" x1="669" y1="289" x2="691" y2="311"/><line class="ln" x1="691" y1="289" x2="669" y2="311"/>
+
+    <line class="ln-d" x1="200" y1="285" x2="200" y2="194"/>
+    <line class="ln-d" x1="680" y1="285" x2="680" y2="194"/>
+    <line class="ln-d" x1="200" y1="200" x2="680" y2="200" marker-start="url(#am)" marker-end="url(#am)"/>
+    <text class="tn" x="440" y="192" text-anchor="middle">스팬 2400</text>
+
+    <line class="ln-d" x1="240" y1="258" x2="240" y2="234"/>
+    <line class="ln-d" x1="640" y1="258" x2="640" y2="234"/>
+    <line class="ln-d" x1="240" y1="240" x2="640" y2="240" marker-start="url(#am)" marker-end="url(#am)"/>
+    <text class="tn" x="440" y="232" text-anchor="middle">r 스트로크 2000</text>
+
+    <circle class="ln-b fp" cx="430" cy="470" r="18"/>
+    <path class="ln-b" d="M 396 502 A 36 36 0 0 1 464 502"/>
+    <text class="tm" x="430" y="534" text-anchor="middle">용접사</text>
+
+    <line class="ln-t" x1="486" y1="366" x2="416" y2="316"/>
+    <text class="ta" x="490" y="372">위빙 = 심 수직 = 포털 면외</text>
+    <text class="tm" x="490" y="390">→ 가새로 약축 보강</text>
+
+    <rect class="ln-t fp" x="646" y="490" width="216" height="56"/>
+    <line class="ln-t" x1="646" y1="516" x2="862" y2="516"/>
+    <text class="tn" x="658" y="510">평면 — 스팬 · 가새</text>
+    <text class="tm" x="658" y="536">DWG I · REV 2 · 최종</text></svg>
