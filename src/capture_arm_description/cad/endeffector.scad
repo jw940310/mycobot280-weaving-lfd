@@ -89,7 +89,10 @@ module e9_offset_bracket() {
       translate([-GUN_OFF, -(r+wall), -ch/2])                  // 반쪽 칼라 (+X 측)
         cube([r+wall, 2*(r+wall), ch]);
     }
-    translate([-GUN_OFF,0,0]) cylinder(h=ch+2, d=D_BARREL_CAD, center=true);
+    // 클램프 보어는 배럴경과 같으면 두 원통면이 겹친다 — 페이로드는
+    // STEP, 브래킷은 OpenSCAD 라 삼각형 분할까지 달라 더 심하다.
+    translate([-GUN_OFF,0,0])
+      cylinder(h=ch+2, d=D_BARREL_CAD+2*FIT_GAP, center=true);
     for (sy=[-1,1], sz=[-1,1])                                 // 클램프 볼트 (X 방향)
       translate([-GUN_OFF-30, sy*(r+6), sz*ch*0.32])
         rotate([0,90,0]) cylinder(h=52, d=6.4);
@@ -105,7 +108,10 @@ module e10_clamp_cap() {
   difference() {
     translate([-GUN_OFF-(r+wall), -(r+wall), -ch/2])
       cube([r+wall, 2*(r+wall), ch]);
-    translate([-GUN_OFF,0,0]) cylinder(h=ch+2, d=D_BARREL_CAD, center=true);
+    // 클램프 보어는 배럴경과 같으면 두 원통면이 겹친다 — 페이로드는
+    // STEP, 브래킷은 OpenSCAD 라 삼각형 분할까지 달라 더 심하다.
+    translate([-GUN_OFF,0,0])
+      cylinder(h=ch+2, d=D_BARREL_CAD+2*FIT_GAP, center=true);
     for (sy=[-1,1], sz=[-1,1])
       translate([-GUN_OFF-30, sy*(r+6), sz*ch*0.32])
         rotate([0,90,0]) cylinder(h=52, d=6.4);

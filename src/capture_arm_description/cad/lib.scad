@@ -24,8 +24,8 @@ module bearing(d, D, B) {
   ballr = (D-d)/5.4;
   pcd = (D+d)/2;
   color("silver") {
-    tube(B, D, D-(D-d)*0.28);                       // 외륜
-    tube(B, d+(D-d)*0.28, d);                       // 내륜
+    tube(B, D-FIT_GAP, D-(D-d)*0.28);               // 외륜 (보어와 갈라 놓는다)
+    tube(B, d+(D-d)*0.28, d+FIT_GAP);               // 내륜 (샤프트와 갈라 놓는다)
   }
   color("#cfd3d6") for (i=[0:8])
     rotate([0,0,i*40]) translate([pcd/2,0,B/2]) sphere(r=ballr, $fn=10);

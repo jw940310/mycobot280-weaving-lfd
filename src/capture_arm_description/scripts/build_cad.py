@@ -343,6 +343,76 @@ def mass_props(tris):
 
 
 # ── 정점 클러스터링 감축 (문서 도면용 저폴리) ────────────────────
+def drop_internal_faces(tri):
+    """두 부품이 맞닿아 생긴 내부 경계면을 지운다.
+
+    같은 자리에 삼각형이 두 장 겹치면 어느 쪽을 그릴지가 픽셀·프레임마다
+    갈린다 — RViz 깜빡임의 정체다. 법선이 반대인 짝은 솔리드 사이의 내부면
+    이니 둘 다 지우고, 같은 방향이면 단순 중복이니 한 장만 남긴다.
+    페이로드 STEP 처럼 맞닿은 솔리드가 면을 공유하는 경우가 여기 걸린다.
+    """
+    n0 = len(tri)
+    if n0 == 0:
+        return tri, 0
+
+    # 면적 0 은 그려지지도 않고 법선도 못 낸다 — 테셀레이터 찌꺼기다.
+    ar = 0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0],
+                                       tri[:, 2] - tri[:, 0]), axis=1)
+    tri = tri[ar > 1e-9]
+
+    def prune(t, key, sgn, pairs_only=False):
+        """같은 키에 모인 면들을 부호로 판정해 지운다.
+
+        pairs_only 면 법선이 반대인 짝만 상쇄한다. 짝 제거는 발산정리 적분에
+        영향이 없어 부피가 보존된다 — 같은 방향 중복까지 지우면 부피가 바뀌고,
+        그게 정말 중복인지 아니면 서로 다른 면인지 좌표만으로는 못 가른다.
+        """
+        _, inv, cnt = np.unique(key, return_inverse=True, return_counts=True)
+        dup = np.flatnonzero(cnt > 1)
+        if dup.size == 0:
+            return t
+        keep = np.ones(len(t), bool)
+        order = np.argsort(inv, kind="stable")
+        start = np.searchsorted(inv[order], np.arange(len(cnt)))
+        for g in dup:
+            mem = order[start[g]:start[g] + cnt[g]]
+            sp = sgn[mem]
+            pos, neg = mem[sp > 0], mem[sp < 0]
+            if pairs_only:
+                k = min(len(pos), len(neg))
+                if k:
+                    keep[pos[:k]] = keep[neg[:k]] = False
+                continue
+            keep[mem] = False
+            if len(pos) != len(neg):       # 남는 쪽 한 장만 살린다
+                keep[(pos if len(pos) > len(neg) else neg)[0]] = True
+        return t[keep]
+
+    # 1차 — 정점이 정확히 같은 면. 한 테셀레이션 안에서 생긴 중복이 여기 걸린다.
+    n = len(tri)
+    q = np.ascontiguousarray(np.round(tri * 1000.0).astype(np.int64))  # 1 µm 격자
+    vk = q.view(np.dtype((np.void, 24))).reshape(n, 3)     # 정점 하나 = 키 하나
+    srt = np.sort(vk, axis=1)                              # 방향 무관 지문
+    j = (vk == srt[:, [0]]).argmax(axis=1)                 # 순환 순서 부호
+    sgn = np.where(vk[np.arange(n), (j + 1) % 3] == srt[:, 1], 1, -1)
+    tri = prune(tri, np.ascontiguousarray(srt).view(np.dtype((np.void, 72))).ravel(),
+                sgn)
+
+    # 2차 — 정점은 다르지만 같은 자리에 같은 방향으로 놓인 면. 맞닿은 두
+    # 솔리드를 따로 테셀레이트하면 삼각형 분할이 달라 1차가 못 잡는다.
+    n = len(tri)
+    nm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    nm /= np.linalg.norm(nm, axis=1, keepdims=True)
+    cen = tri.mean(axis=1)
+    k2 = np.ascontiguousarray(np.hstack([
+        np.round(cen / 0.02), np.round(np.abs(nm) / 0.01)]).astype(np.int64))
+    ref = np.where(np.abs(nm[:, 0]) > 1e-9, nm[:, 0],
+                   np.where(np.abs(nm[:, 1]) > 1e-9, nm[:, 1], nm[:, 2]))
+    tri = prune(tri, k2.view(np.dtype((np.void, 48))).ravel(),
+                np.where(ref >= 0, 1, -1), pairs_only=True)
+    return tri, int(n0 - len(tri))
+
+
 def decimate(tri, cell):
     v = tri.reshape(-1, 3)
     q = np.floor(v / cell).astype(np.int64)
@@ -553,7 +623,7 @@ def main():
         f = os.path.join(PARTS, (pid + (s or "")) + ".stl")
         if not os.path.exists(f):
             continue
-        tri = read_stl(f)
+        tri, _ = drop_internal_faces(read_stl(f))
         vol, cen, I0 = mass_props(tri)
         PROP[(pid, s)] = dict(tri=tri, vol=vol, cen=cen, I0=I0, mat=mat, name=name,
                               mass=vol / 1000.0 * RHO[mat] / 1000.0)   # kg
@@ -569,7 +639,10 @@ def main():
     torch_parts = []
     for k, (nm, mat, kg) in enumerate(TORCH_SOLIDS):
         f = os.path.join(tdir, f"solid{k+1}.stl")
-        tri = read_stl(f)
+        # 테셀레이터가 같은 면을 두 번 낸 곳이 있다. 그대로 두면 발산정리
+        # 적분이 그 면의 유량을 두 번 세서 부피가 부풀고, 유효밀도 = 질량/부피
+        # 가 물리적이지 않은 값이 된다 (노즐이 구리인데 3.7 g/cm³ 로 나왔다).
+        tri, _ = drop_internal_faces(read_stl(f))
         tri = tri @ GUN_R.T + np.array([-GUN_OFF, 0, 0])     # 건 → micro_y 프레임
         vol, cen, I0 = mass_props(tri)
         PROP[(f"K{k+1}", None)] = dict(tri=tri, vol=vol, cen=cen, I0=I0, mat="torch",
@@ -659,7 +732,7 @@ def main():
 
     # ── 5. 링크 메시 + 질량 특성 ─────────────────────────────────
     print("── 링크 메시 ──")
-    LINKM = {}
+    LINKM, ndrop = {}, 0
     for lk in LINKS:
         tris, M, Iorg, msum = [], np.zeros(3), np.zeros((3, 3)), 0.0
         for it in ASM:
@@ -683,12 +756,15 @@ def main():
             M += m * cp
             msum += m
         allt = np.vstack(tris)
+        allt, nfight = drop_internal_faces(allt)
+        ndrop += nfight
         write_stl(os.path.join(MESH, lk + ".stl"), allt / 1000.0, lk.encode())
         C = M / msum if msum else np.zeros(3)
         Icg = Iorg - msum * (C @ C * np.eye(3) - np.outer(C, C))
         LINKM[lk] = dict(mass=msum, cg=C, I=Icg * 1e-6, tri=len(allt))
         print(f"  {lk:9s} {len(allt):7d} tri  {msum:6.3f} kg  "
               f"중심 ({C[0]:+6.1f},{C[1]:+6.1f},{C[2]:+6.1f}) mm")
+    print(f"  내부 경계면 {ndrop} 장 제거 (맞닿은 솔리드 · z-fighting)")
     tot = sum(v["mass"] for v in LINKM.values())
     print(f"  합계 {tot:.3f} kg (페이로드 {TORCH_KG:.3f} 포함) · "
           f"{sum(v['tri'] for v in LINKM.values())} 삼각형")

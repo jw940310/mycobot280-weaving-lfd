@@ -21,6 +21,11 @@ Visualization Manager:
       Description Topic:
         Value: /robot_description
         Durability Policy: Transient Local
+      # 표시 메시와 충돌 메시를 동시에 켜면 두 형상이 서로를 뚫고 지나가
+      # 화면이 깜빡인다. 명시해 둔다 — 기본값에 기대지 않는다.
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
       Enabled: true
     - Class: rviz_default_plugins/TF
       Name: TF
@@ -46,6 +51,9 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
+      # 근평면이 1 cm 면 1.5 m 짜리 팔에서 깊이 버퍼 정밀도가 모자라
+      # 가까이 붙은 면끼리 깜빡인다. 5 cm 로 올려 정밀도를 되찾는다.
+      Near Clip Distance: 0.05
       Distance: 2.6
       Focal Point:
         X: 0.25

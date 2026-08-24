@@ -67,11 +67,11 @@ module c2_shaft(s="A", long=true) {
 // ── C4/C5 프리로드 슬리브 ────────────────────────────────────────
 module c4_inner_sleeve(s="A") {
   c = cart(s);
-  tube(c[7]-c[6]-PRELOAD_GAP, c[4]+(c[5]-c[4])*0.28, c[4]);
+  tube(c[7]-c[6]-PRELOAD_GAP, c[4]+(c[5]-c[4])*0.28, c[4]+FIT_GAP);
 }
 module c5_outer_sleeve(s="A") {
   c = cart(s);
-  tube(c[7]-c[6], c[5], c[5]-(c[5]-c[4])*0.28);
+  tube(c[7]-c[6], c[5]-FIT_GAP, c[5]-(c[5]-c[4])*0.28);
 }
 
 // ── C6/C7 너트 ───────────────────────────────────────────────────
