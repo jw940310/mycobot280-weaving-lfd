@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1068" viewBox="-18.0 -18.0 1116.0 596.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.tb-o{fill:none;stroke:#141A1B;stroke-linecap:round;stroke-linejoin:round}
+.tb-i{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="1116.0" height="596.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1108.0" height="588.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+  <text class="tb" x="40" y="34">듀얼 소켓 조인트 — 골격 하나가 카트리지 두 개를 문다</text>
+  <text class="tm" x="40" y="56">특허의 핵심은 “두 소켓이 90° 로 만나는 외부 골격 부품”이다. 그 부품이 카트리지 두 개의 <tspan font-weight="600">하우징</tspan> 을 함께 물면 두 관절의 고정자가 되고,</text>
+  <text class="tm" x="40" y="74">튜브는 양 끝에서 카트리지 <tspan font-weight="600">샤프트</tspan> 에 물린다. 정밀 가공면이 카트리지 안으로 몰리므로 골격 부품은 강성만 담당한다.</text>
+
+  <text class="ta" x="120" y="124">우리 체인 2-2-3</text><line class="bar-o" x1="120" y1="150" x2="120" y2="202" stroke-width="17"/><line class="bar-i" x1="120" y1="150" x2="120" y2="202" stroke-width="13"/><ellipse class="ln-b fp" cx="120" cy="150" rx="4.4" ry="11"/><text class="tm" x="142" y="155">J1 베이스 요 (Z)</text><rect class="ln-d" x="86" y="134" width="152" height="90" fill="none" stroke-dasharray="4 3"/><line class="bar-o" x1="120" y1="202" x2="120" y2="254" stroke-width="17"/><line class="bar-i" x1="120" y1="202" x2="120" y2="254" stroke-width="13"/><circle class="ln-b fp" cx="120" cy="202" r="11"/><circle class="acc fa" cx="120" cy="202" r="6"/><text class="tm" x="142" y="207">J2 어깨 피치 (Y)</text><line class="bar-o" x1="120" y1="254" x2="120" y2="306" stroke-width="17"/><line class="bar-i" x1="120" y1="254" x2="120" y2="306" stroke-width="13"/><ellipse class="ln-b fp" cx="120" cy="254" rx="4.4" ry="11"/><text class="tm" x="142" y="259">J3 상완 롤 (Z)</text><rect class="ln-d" x="86" y="238" width="152" height="90" fill="none" stroke-dasharray="4 3"/><line class="bar-o" x1="120" y1="306" x2="120" y2="358" stroke-width="17"/><line class="bar-i" x1="120" y1="306" x2="120" y2="358" stroke-width="13"/><circle class="ln-b fp" cx="120" cy="306" r="11"/><circle class="acc fa" cx="120" cy="306" r="6"/><text class="tm" x="142" y="311">J4 팔꿈치 피치 (Y)</text><line class="bar-o" x1="120" y1="358" x2="120" y2="410" stroke-width="17"/><line class="bar-i" x1="120" y1="358" x2="120" y2="410" stroke-width="13"/><ellipse class="ln-b fp" cx="120" cy="358" rx="4.4" ry="11"/><text class="tm" x="142" y="363">J5 전완 롤 (Z)</text><rect class="ln-d" x="86" y="342" width="152" height="90" fill="none" stroke-dasharray="4 3"/><line class="bar-o" x1="120" y1="410" x2="120" y2="462" stroke-width="17"/><line class="bar-i" x1="120" y1="410" x2="120" y2="462" stroke-width="13"/><circle class="ln-b fp" cx="120" cy="410" r="11"/><circle class="acc fa" cx="120" cy="410" r="6"/><text class="tm" x="142" y="415">J6 손목 피치 (Y)</text><line class="bar-o" x1="120" y1="462" x2="120" y2="514" stroke-width="17"/><line class="bar-i" x1="120" y1="462" x2="120" y2="514" stroke-width="13"/><ellipse class="ln-b fp" cx="120" cy="462" rx="4.4" ry="11"/><text class="tm" x="142" y="467">J7 토치 롤 (Z)</text>
+  <text class="tm" x="86" y="544">점선이 소켓 하나를 공유하는 짝</text>
+
+  <line class="ln-t" x1="330" y1="96" x2="330" y2="540"/>
+
+  <text class="ta" x="372" y="104">롤 관절이 튜브의 어느 쪽 끝에 있어야 하나</text>
+  <text class="tm" x="372" y="130">처음 설계는 롤을 튜브의 <tspan font-weight="600">가까운</tspan> 쪽(피치 바로 위)에 뒀다. 그러면 J3 는 어깨에, J4 는</text>
+  <text class="tm" x="372" y="150">팔꿈치에 있어 소켓을 공유할 상대가 없다. FARO 는 롤을 튜브의 <tspan font-weight="600">먼</tspan> 쪽에 둬서 팔꿈치에서</text>
+  <text class="tm" x="372" y="170">피치와 짝을 짓는다. 그래서 옮겼다.</text>
+  <rect class="fa" x="372" y="196" width="640" height="112"/>
+  <text class="ta" x="394" y="226">옮겨도 순기구학이 한 자도 안 바뀐다</text>
+  <text class="tm" x="394" y="254">롤 축 <tspan font-weight="600">방향</tspan> 평행이동과 그 축 <tspan font-weight="600">회전</tspan> 은 교환된다 — Rot<tspan dy="4">z</tspan><tspan dy="-4">(θ)·Trans</tspan><tspan dy="4">z</tspan><tspan dy="-4">(d) = Trans</tspan><tspan dy="4">z</tspan><tspan dy="-4">(d)·Rot</tspan><tspan dy="4">z</tspan><tspan dy="-4">(θ).</tspan></text>
+  <text class="tm" x="394" y="282">J3 오프셋을 45 → 385 로, J4 를 385 → 45 로 맞바꾸면 축선도 TCP 도 그대로다.</text>
+
+  <text class="ta" x="372" y="348">소켓별 카트리지 사이즈</text>
+  <text class="tm" x="372" y="374">S1 어깨    Ø88 × 2 · 베어링 간격 36 mm</text>
+  <text class="tm" x="372" y="394">S2 팔꿈치  Ø72 × 2 · 30 mm</text>
+  <text class="tm" x="372" y="414">S3 손목    Ø56 × 2 · 24 mm</text>
+  <text class="tm" x="372" y="434">S4 손목출력 Ø56 × 1 · 22 mm — J7 만 짧은 D 형이다</text>
+  <text class="th" x="372" y="466">D 형을 새로 만든 이유: J6→J7 간격 58 mm 안에 C 형(48+6)이 안 들어간다.</text>
+  <text class="tm" x="372" y="494">J7_Z 를 45 → 58 로, MX_Z 를 28 → 15 로 재분할했다. 합 73 은 그대로라 TCP 도 그대로다.</text>
+</svg>

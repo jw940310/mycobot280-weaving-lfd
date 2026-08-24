@@ -44,9 +44,9 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
 
   <line class="bar-o" x1="168" y1="314.0" x2="332.09730660626843" y2="211.46062237087486" stroke-width="24"/><line class="bar-i" x1="168" y1="314.0" x2="332.09730660626843" y2="211.46062237087486" stroke-width="20"/>
   <line class="bar-o" x1="499.8186876744395" y1="328.90039771375154" x2="332.09730660626843" y2="211.46062237087486" stroke-width="21"/><line class="bar-i" x1="499.8186876744395" y1="328.90039771375154" x2="332.09730660626843" y2="211.46062237087486" stroke-width="17"/>
-  <line class="bar-o" x1="499.8186876744395" y1="328.90039771375154" x2="578.5686876744395" y2="465.29939880980066" stroke-width="16"/><line class="bar-i" x1="499.8186876744395" y1="328.90039771375154" x2="578.5686876744395" y2="465.29939880980066" stroke-width="12"/>
+  <line class="bar-o" x1="499.8186876744395" y1="328.90039771375154" x2="591.6861876744396" y2="488.01957527808537" stroke-width="16"/><line class="bar-i" x1="499.8186876744395" y1="328.90039771375154" x2="591.6861876744396" y2="488.01957527808537" stroke-width="12"/>
   <circle class="ln-b fp" cx="168" cy="314.0" r="15"/><circle class="acc fa" cx="168" cy="314.0" r="9"/><circle class="ln-b fp" cx="332.09730660626843" cy="211.46062237087486" r="14"/><circle class="acc fa" cx="332.09730660626843" cy="211.46062237087486" r="8"/><circle class="ln-b fp" cx="499.8186876744395" cy="328.90039771375154" r="12"/><circle class="acc fa" cx="499.8186876744395" cy="328.90039771375154" r="6"/>
-  <g transform="translate(217.22919198188052,283.2381867112625) rotate(58)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g><g transform="translate(385.76814854808316,249.04135048059538) rotate(125)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g><g transform="translate(526.5936876744395,375.2760580864082) rotate(150)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g>
+  <g transform="translate(217.22919198188052,283.2381867112625) rotate(58)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g><g transform="translate(385.76814854808316,249.04135048059538) rotate(125)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g><g transform="translate(531.0536376744395,383.0009180856251) rotate(150)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g>
 
   <text class="ta" x="142" y="319.0" text-anchor="end">J2</text>
   <text class="tm" x="142" y="335.0" text-anchor="end">어깨 피치</text>
@@ -58,11 +58,11 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
   <text class="tm" x="415.76814854808316" y="251.04135048059538">전완 롤</text>
   <text class="ta" x="525.8186876744395" y="326.90039771375154">J6</text>
   <text class="tm" x="525.8186876744395" y="342.90039771375154">손목 피치</text>
-  <text class="ta" x="550.5936876744395" y="377.2760580864082">J7</text>
-  <text class="tm" x="550.5936876744395" y="393.2760580864082">토치 롤</text>
+  <text class="ta" x="555.0536376744395" y="385.0009180856251">J7</text>
+  <text class="tm" x="555.0536376744395" y="401.0009180856251">토치 롤</text>
 
-  <circle class="fhot" cx="578.5686876744395" cy="465.29939880980066" r="7"/>
-  <text class="th" x="592.5686876744395" y="470.29939880980066">TCP</text>
+  <circle class="fhot" cx="591.6861876744396" cy="488.01957527808537" r="7"/>
+  <text class="th" x="605.6861876744396" y="493.01957527808537">TCP</text>
 
   <line class="ln-t" x1="640" y1="86" x2="640" y2="470"/>
 

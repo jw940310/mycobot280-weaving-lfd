@@ -1,0 +1,4 @@
+# 부품 STL 은 순수 중간 산출물이다 — cad/*.scad 에서 build_cad.py 가 다시 만든다.
+# 링크 메시(meshes/*.stl)와 충돌 메시(meshes/collision/)는 URDF 가 런타임에
+# 쓰므로 커밋한다.
+meshes/parts/

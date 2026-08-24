@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- 자동 생성 — cad/params.scad 의 값을 m 단위로 옮긴 것. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="L1" value="0.2000"/>
+  <xacro:property name="L2" value="0.4300"/>
+  <xacro:property name="L3" value="0.4550"/>
+  <xacro:property name="J3_Z" value="0.0450"/>
+  <xacro:property name="J5_Z" value="0.0500"/>
+  <xacro:property name="J7_Z" value="0.0580"/>
+  <xacro:property name="MX_Z" value="0.0150"/>
+  <xacro:property name="MY_Z" value="0.0240"/>
+</robot>
