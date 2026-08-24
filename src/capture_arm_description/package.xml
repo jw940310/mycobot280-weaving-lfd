@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>capture_arm_description</name>
+  <version>0.1.0</version>
+  <description>
+    토치 계측 암 URDF/xacro — 위빙 LfD 캡처 리그의 자체 계측 관절 암.
+    7축 수동 관절(FARO Quantum X 위상 벤치마크) + 위빙 전담 마이크로 스테이지 2축.
+    치수 정본은 docs/arm_design.html, 메시는 scripts/gen_meshes.py 가 파라메트릭
+    으로 생성한다. 재생 대상 로봇(mycobot_280_lfd_description)과 별개의 캡처측
+    모델이며, 궤적 스키마 v1 이 둘 사이의 유일한 계약이다.
+  </description>
+  <maintainer email="jw940310@gmail.com">jwkim</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>xacro</exec_depend>
+
+  <!-- display.launch.py -->
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
