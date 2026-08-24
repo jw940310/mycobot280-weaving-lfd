@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="976" viewBox="-18.0 -18.0 1156.0 564.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="1156.0" height="564.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1148.0" height="556.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+  <text class="tb" x="40" y="34">위빙 대역 공진이 작업 반경을 자른다</text>
+  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 실물 CO2 토치와 마이크로 스테이지가 들어간 값이다.</text>
+  <text class="tm" x="40" y="74">기준선 21 Hz 는 위빙 사양 0.5~3 Hz 에서 weave_params.extract() 진폭 오차 2 % 로 역산한 값 — 결정 근거 문서 §1.</text>
+
+  <rect class="fh" x="300" y="337.5" width="700" height="62.5" opacity="0.55"/>
+  <line class="ln-t" x1="353.84615384615387" y1="150" x2="353.84615384615387" y2="400"/><text class="tm" x="353.84615384615387" y="420" text-anchor="middle">700</text><line class="ln-t" x1="461.53846153846155" y1="150" x2="461.53846153846155" y2="400"/><text class="tm" x="461.53846153846155" y="420" text-anchor="middle">800</text><line class="ln-t" x1="569.2307692307693" y1="150" x2="569.2307692307693" y2="400"/><text class="tm" x="569.2307692307693" y="420" text-anchor="middle">900</text><line class="ln-t" x1="676.9230769230769" y1="150" x2="676.9230769230769" y2="400"/><text class="tm" x="676.9230769230769" y="420" text-anchor="middle">1000</text><line class="ln-t" x1="784.6153846153845" y1="150" x2="784.6153846153845" y2="400"/><text class="tm" x="784.6153846153845" y="420" text-anchor="middle">1100</text><line class="ln-t" x1="892.3076923076923" y1="150" x2="892.3076923076923" y2="400"/><text class="tm" x="892.3076923076923" y="420" text-anchor="middle">1200</text><line class="ln-t" x1="1000.0" y1="150" x2="1000.0" y2="400"/><text class="tm" x="1000.0" y="420" text-anchor="middle">1300</text><line class="ln-t" x1="300" y1="390.38461538461536" x2="1000" y2="390.38461538461536"/><text class="tm" x="290" y="394.38461538461536" text-anchor="end">10</text><line class="ln-t" x1="300" y1="342.3076923076923" x2="1000" y2="342.3076923076923"/><text class="tm" x="290" y="346.3076923076923" text-anchor="end">20</text><line class="ln-t" x1="300" y1="294.2307692307692" x2="1000" y2="294.2307692307692"/><text class="tm" x="290" y="298.2307692307692" text-anchor="end">30</text><line class="ln-t" x1="300" y1="246.15384615384613" x2="1000" y2="246.15384615384613"/><text class="tm" x="290" y="250.15384615384613" text-anchor="end">40</text><line class="ln-t" x1="300" y1="198.07692307692307" x2="1000" y2="198.07692307692307"/><text class="tm" x="290" y="202.07692307692307" text-anchor="end">50</text>
+  <line class="hot" x1="300" y1="337.5" x2="1000" y2="337.5" stroke-dasharray="7 5"/>
+  <text class="th" x="310" y="328.5">수용 기준 21 Hz</text>
+  <text class="th" x="310" y="357.5">아래는 위빙 대역이 공진에 물린다</text>
+  <polyline class="hot" points="300.0,280.3 335.0,291.4 370.0,301.3 405.0,310.2 440.0,318.1 475.0,325.3 510.0,331.7 545.0,337.6 580.0,343.0 615.0,347.9 650.0,352.3 685.0,356.5 720.0,360.3 755.0,363.8 790.0,367.1 825.0,370.1 860.0,372.9 895.0,375.6 930.0,378.1 965.0,380.4 1000.0,382.5" stroke-width="2.2"/><polyline class="ln" points="300.0,244.0 335.0,257.7 370.0,269.9 405.0,280.7 440.0,290.5 475.0,299.3 510.0,307.2 545.0,314.5 580.0,321.0 615.0,327.1 650.0,332.6 685.0,337.7 720.0,342.4 755.0,346.7 790.0,350.7 825.0,354.4 860.0,357.9 895.0,361.2 930.0,364.2 965.0,367.0 1000.0,369.7" stroke-width="1.4"/><polyline class="ln" points="300.0,196.0 335.0,213.1 370.0,228.3 405.0,241.9 440.0,254.0 475.0,265.0 510.0,274.9 545.0,283.9 580.0,292.1 615.0,299.6 650.0,306.5 685.0,312.8 720.0,318.7 755.0,324.1 790.0,329.1 825.0,333.7 860.0,338.1 895.0,342.1 930.0,345.9 965.0,349.4 1000.0,352.7" stroke-width="1.4"/><polyline class="acc" points="300.0,170.8 335.0,189.7 370.0,206.4 405.0,221.4 440.0,234.8 475.0,246.9 510.0,257.9 545.0,267.8 580.0,276.9 615.0,285.2 650.0,292.8 685.0,299.7 720.0,306.2 755.0,312.2 790.0,317.7 825.0,322.8 860.0,327.6 895.0,332.1 930.0,336.3 965.0,340.2 1000.0,343.8" stroke-width="2.8"/><line class="hot" x1="690" y1="172" x2="724" y2="172" stroke-width="2.2"/><text class="th" x="736" y="176">Ø60/Ø55 — FARO 비율 그대로</text><line class="ln" x1="690" y1="196" x2="724" y2="196" stroke-width="1.4"/><text class="tm" x="736" y="200">Ø70/Ø60</text><line class="ln" x1="690" y1="220" x2="724" y2="220" stroke-width="1.4"/><text class="tm" x="736" y="224">Ø80/Ø70</text><line class="acc" x1="690" y1="244" x2="724" y2="244" stroke-width="2.8"/><text class="ta" x="736" y="248">Ø85/Ø75 — 채택</text>
+  <rect class="ln-t fn" x="300" y="150" width="700" height="250"/>
+  <text class="tm" x="650.0" y="444" text-anchor="middle">완전신장 도달거리 [mm] · 어깨 J2 기준</text>
+  <text class="tm" x="290" y="136" text-anchor="end">1차 공진 [Hz]</text>
+
+  <circle class="fhot" cx="930.0" cy="336.2529082444506" r="7"/>
+  <text class="ta" x="914.0" y="298.2529082444506" text-anchor="end">채택점 1235 mm · 21.3 Hz</text>
+  <line class="acc-t" x1="922.0" y1="304.2529082444506" x2="928.0" y2="326.2529082444506"/>
+
+  <circle class="fhot" cx="930.0" cy="378.05313504509076" r="7"/>
+  <text class="th" x="914.0" y="362.05313504509076" text-anchor="end">12.6 Hz · 실격</text>
+
+  <text class="ta" x="40" y="486">FARO 의 단면은 정확도가 정했고, 우리 단면은 위빙 대역이 정한다.</text>
+  <text class="tm" x="40" y="508">벽두께를 t3 으로 통일해 지름만 비교했다. FARO 비율 Ø60 은 완전신장에서 12.6 Hz — 3 Hz 위빙의 4배가 채 안 된다. Ø85 라야 겨우 기준선에 닿는다.</text>
+</svg>

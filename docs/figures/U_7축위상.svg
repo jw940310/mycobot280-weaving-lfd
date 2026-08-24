@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="919" viewBox="-18.0 -18.0 1136.0 522.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="1136.0" height="522.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1128.0" height="514.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+  <rect class="fa" x="60" y="96" width="516" height="150"/>
+  <text class="ta" x="82" y="124">링크 비율은 가져오고, 단면 비율은 버린다</text>
+  <text class="tm" x="82" y="150">                     STL 실측       FW-A1</text>
+  <text class="tm" x="82" y="172">베이스/상완  L1/L2      0.460      200/430 = 0.465</text>
+  <text class="tm" x="82" y="192">전완/상완    L3/L2      1.059      455/430 = 1.058</text>
+  <text class="th" x="82" y="212">튜브경/상완  D/L2      0.111      085/430 = 0.198</text>
+  <text class="tm" x="82" y="232">토치가 프로브 자리에 들어가면 단면 비율만 1.8배가 된다 — 도면 V.</text>
+  <text class="tb" x="40" y="34">STL 에서 읽어낸 7축 위상 — 요·피치 │ 롤·피치 │ 롤·피치·롤</text>
+  <text class="tm" x="40" y="56">솔리드 9개의 연결성과 접촉면 중심, 삼각형 법선 공분산의 최소 고유벡터로 축 방향을 추정했다. 2-2-3 배치가 그대로 나온다.</text>
+
+  <line class="ln-b" x1="60" y1="434" x2="300" y2="434"/><g class="ln-t"><line x1="76" y1="434" x2="65" y2="446"/><line x1="102" y1="434" x2="91" y2="446"/><line x1="128" y1="434" x2="117" y2="446"/><line x1="154" y1="434" x2="143" y2="446"/><line x1="180" y1="434" x2="169" y2="446"/><line x1="206" y1="434" x2="195" y2="446"/><line x1="232" y1="434" x2="221" y2="446"/><line x1="258" y1="434" x2="247" y2="446"/><line x1="284" y1="434" x2="273" y2="446"/></g>
+  <rect class="ln-b fp" x="122" y="404" width="92" height="30"/>
+  <rect class="ln-b fp" x="142" y="378" width="52" height="26"/>
+  <line class="ln-c" x1="168" y1="438" x2="168" y2="284.0"/>
+  <g transform="translate(168,404) rotate(0)"><ellipse class="ln-b fp" cx="0" cy="0" rx="6.72" ry="16"/><path class="acc-t" d="M -6.72 -11.52 A 6.72 11.52 0 1 0 1.6 11.36" marker-end="url(#aa)"/></g>
+  <text class="ta" x="202" y="402">J1</text>
+  <text class="tm" x="202" y="418">요 · 연직축</text>
+
+  <line class="bar-o" x1="168" y1="314.0" x2="332.09730660626843" y2="211.46062237087486" stroke-width="24"/><line class="bar-i" x1="168" y1="314.0" x2="332.09730660626843" y2="211.46062237087486" stroke-width="20"/>
+  <line class="bar-o" x1="499.8186876744395" y1="328.90039771375154" x2="332.09730660626843" y2="211.46062237087486" stroke-width="21"/><line class="bar-i" x1="499.8186876744395" y1="328.90039771375154" x2="332.09730660626843" y2="211.46062237087486" stroke-width="17"/>
+  <line class="bar-o" x1="499.8186876744395" y1="328.90039771375154" x2="578.5686876744395" y2="465.29939880980066" stroke-width="16"/><line class="bar-i" x1="499.8186876744395" y1="328.90039771375154" x2="578.5686876744395" y2="465.29939880980066" stroke-width="12"/>
+  <circle class="ln-b fp" cx="168" cy="314.0" r="15"/><circle class="acc fa" cx="168" cy="314.0" r="9"/><circle class="ln-b fp" cx="332.09730660626843" cy="211.46062237087486" r="14"/><circle class="acc fa" cx="332.09730660626843" cy="211.46062237087486" r="8"/><circle class="ln-b fp" cx="499.8186876744395" cy="328.90039771375154" r="12"/><circle class="acc fa" cx="499.8186876744395" cy="328.90039771375154" r="6"/>
+  <g transform="translate(217.22919198188052,283.2381867112625) rotate(58)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g><g transform="translate(385.76814854808316,249.04135048059538) rotate(125)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g><g transform="translate(526.5936876744395,375.2760580864082) rotate(150)"><ellipse class="ln-b fp" cx="0" cy="0" rx="5.88" ry="14"/><path class="acc-t" d="M -5.88 -10.08 A 5.88 10.08 0 1 0 1.4000000000000001 9.94" marker-end="url(#aa)"/></g>
+
+  <text class="ta" x="142" y="319.0" text-anchor="end">J2</text>
+  <text class="tm" x="142" y="335.0" text-anchor="end">어깨 피치</text>
+  <text class="ta" x="183.22919198188052" y="279.2381867112625" text-anchor="end">J3</text>
+  <text class="tm" x="183.22919198188052" y="295.2381867112625" text-anchor="end">상완 롤</text>
+  <text class="ta" x="328.09730660626843" y="169.46062237087486" text-anchor="middle">J4</text>
+  <text class="tm" x="328.09730660626843" y="185.46062237087486" text-anchor="middle">팔꿈치 피치</text>
+  <text class="ta" x="415.76814854808316" y="235.04135048059538">J5</text>
+  <text class="tm" x="415.76814854808316" y="251.04135048059538">전완 롤</text>
+  <text class="ta" x="525.8186876744395" y="326.90039771375154">J6</text>
+  <text class="tm" x="525.8186876744395" y="342.90039771375154">손목 피치</text>
+  <text class="ta" x="550.5936876744395" y="377.2760580864082">J7</text>
+  <text class="tm" x="550.5936876744395" y="393.2760580864082">토치 롤</text>
+
+  <circle class="fhot" cx="578.5686876744395" cy="465.29939880980066" r="7"/>
+  <text class="th" x="592.5686876744395" y="470.29939880980066">TCP</text>
+
+  <line class="ln-t" x1="640" y1="86" x2="640" y2="470"/>
+
+  <text class="ta" x="686" y="106">2 — 위치를 만드는 축</text>
+  <text class="tm" x="686" y="128">J1 요 + J2 피치. TCP 까지 레버가 1235 mm 로 가장 길다.</text>
+  <text class="tm" x="686" y="146">각도 오차가 그대로 위치 오차가 되는 구간이라</text>
+  <text class="tm" x="686" y="164">인코더 등급을 여기에 몰아준다.</text>
+
+  <text class="ta" x="686" y="208">2 — 팔꿈치를 만드는 축</text>
+  <text class="tm" x="686" y="230">J3 롤 + J4 피치. 상완 롤이 위빙 평면을 돌려주고,</text>
+  <text class="tm" x="686" y="248">팔꿈치 피치가 도달거리를 접는다.</text>
+
+  <text class="ta" x="686" y="292">3 — 자세를 만드는 손목</text>
+  <text class="tm" x="686" y="314">J5 롤 + J6 피치 + J7 롤. 세 축이 한 점에서 만나는</text>
+  <text class="tm" x="686" y="332">구면 손목이라 자세와 위치가 분리된다. 레버가 짧아</text>
+  <text class="tm" x="686" y="350">싼 인코더를 써도 오차 기여가 작다.</text>
+
+  <rect class="fa" x="686" y="376" width="374" height="76"/>
+  <text class="ta" x="704" y="400">여유 1축이 4G 를 산다</text>
+  <text class="tm" x="704" y="420">6축이면 하향→상향 전환 경로에 손목 특이점이 놓인다.</text>
+  <text class="tm" x="704" y="438">7축은 그 경로를 우회할 여유를 남긴다 — 수용 시험 4d.</text>
+</svg>

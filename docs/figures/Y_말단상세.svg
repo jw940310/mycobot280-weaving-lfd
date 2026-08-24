@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1330" viewBox="-18.0 -18.0 1116.0 742.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="1116.0" height="742.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1108.0" height="734.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+  <text class="tb" x="40" y="34">말단 상세 — 손목에서 아크까지</text>
+  <text class="tm" x="40" y="56">Scale 1:2 · 단위 mm. 계측 경로(청록)와 용접 전류 경로(주황)가 G10 에서 완전히 끊긴다.</text>
+
+  <rect class="ln-b fp" x="150" y="96" width="46" height="54"/>
+  <text class="tm" x="206" y="118">전완 Ø75×t3</text>
+  <circle class="ln-b fp" cx="173" cy="176" r="26"/>
+  <circle class="acc fa" cx="173" cy="176" r="14"/>
+  <text class="ta" x="120" y="180" text-anchor="end">J6</text>
+  <circle class="ln-b fp" cx="173" cy="248" r="22"/>
+  <circle class="acc fa" cx="173" cy="248" r="11"/>
+  <text class="ta" x="126" y="252" text-anchor="end">J7</text>
+  <line class="ln-b" x1="173" y1="202" x2="173" y2="226"/>
+
+  <g transform="translate(173,270)">
+    <rect class="ln-b fp" x="-72" y="0" width="144" height="34"/>
+    <rect class="acc-t fn" x="-62" y="24" width="124" height="8"/>
+    <text class="ta" x="86" y="22">마이크로 X</text>
+    <rect class="ln-b fp" x="-64" y="34" width="128" height="32"/>
+    <rect class="acc-t fn" x="-54" y="56" width="108" height="8"/>
+    <text class="ta" x="86" y="58">마이크로 Y · 위빙 전담</text>
+    <text class="tm" x="86" y="76">크로스롤러 ±30, 무씰, 마찰 ≤0.10 N</text>
+
+    <rect class="hot" x="-44" y="66" width="88" height="38" style="fill:url(#hxh);stroke-width:2.8"/>
+    <text class="th" x="86" y="94">G10 절연 블록</text>
+    <text class="tm" x="86" y="112">100~300 A 를 여기서 끊는다</text>
+
+    <rect class="ln-b fp" x="-30" y="104" width="60" height="42"/>
+    <text class="tm" x="86" y="132">토치 클램프 · 슬립 방지 핀</text>
+    <rect class="acc fa" x="30" y="140" width="52" height="22"/>
+    <text class="ta" x="88" y="157">IMU · ICM-42688-P</text>
+
+    <rect class="ln-b fp" x="-26" y="146" width="52" height="150"/>
+    <polygon class="ln-b fp" points="-26,296 26,296 18,336 -18,336"/>
+    <circle class="fhot" cx="0" cy="352" r="9"/>
+    <text class="th" x="24" y="358">아크</text>
+  </g>
+
+  <line class="ln-b" x1="60" y1="640" x2="500" y2="640"/>
+  <rect class="ln-b" x="60" y="640" width="440" height="16" style="fill:url(#hx)"/>
+  <text class="tm" x="60" y="682">모재</text>
+  <rect class="ln-b fp" x="430" y="628" width="26" height="26"/>
+  <line class="ln-b" x1="456" y1="640" x2="530" y2="640"/>
+  <line class="ln-b" x1="530" y1="640" x2="530" y2="650"/>
+  <g class="ln-b"><line x1="516" y1="650" x2="544" y2="650"/>
+  <line x1="521" y1="658" x2="539" y2="658"/><line x1="526" y1="666" x2="534" y2="666"/></g>
+  <text class="tm" x="556" y="646">접지 클램프 — 반드시 모재에</text>
+
+  <path class="hot-t" stroke-dasharray="7 5" d="M 443 632 L 200 632 L 180 630 L 176 570 L 176 420"
+        marker-end="url(#ah)"/>
+  <text class="th" x="250" y="676">전류는 모재로만 돌아간다</text>
+  <line class="hot-x" x1="137" y1="340" x2="209" y2="370"/>
+  <line class="hot-x" x1="209" y1="340" x2="137" y2="370"/>
+  <text class="th" x="122" y="360" text-anchor="end">여기서 끊긴다</text>
+
+  <line class="ln-t" x1="600" y1="86" x2="600" y2="700"/>
+  <text class="ta" x="640" y="112">왜 마이크로 스테이지가 관절 암 안쪽이 아니라 끝에 붙나</text>
+  <text class="tm" x="640" y="136">위빙 평면은 심에 수직인 평면인데, 손목 뒤에 달면 J5·J6·J7 자세에</text>
+  <text class="tm" x="640" y="154">따라 스테이지 축이 그 평면을 벗어난다. 토치에 직결하면 손목이</text>
+  <text class="tm" x="640" y="172">돌아갈 때 스테이지도 같이 돌아 평면이 자동으로 맞는다 —</text>
+  <text class="tm" x="640" y="190">인덱싱 마운트가 필요 없다.</text>
+
+  <text class="ta" x="640" y="236">왜 절연이 마이크로 스테이지 아래인가</text>
+  <text class="tm" x="640" y="260">G10 을 손목 위에 두면 마이크로 스테이지의 크로스롤러가 전류</text>
+  <text class="tm" x="640" y="278">경로에 남는다. 구름 접촉으로 흐르는 수백 A 는 레이스에 아크</text>
+  <text class="tm" x="640" y="296">피팅을 만들고, 그러면 마찰 0.10 N 사양이 먼저 깨진다.</text>
+
+  <text class="ta" x="640" y="342">스패터 · 복사열</text>
+  <text class="tm" x="640" y="366">4G 상향에서만 스테이지가 아크 41° 원뿔 안에 들어온다. 실드는</text>
+  <text class="tm" x="640" y="384">고정부에 붙여 이동질량 1.8 kg 에 아무것도 더하지 않는다.</text>
+  <text class="tm" x="640" y="402">스케일 리드헤드는 세라믹 페이퍼로 감싸고 양압 퍼지를 건다.</text>
+
+  <rect class="fa" x="640" y="436" width="400" height="112"/>
+  <text class="ta" x="658" y="462">이동질량 예산 ≤ 1.8 kg</text>
+  <text class="tm" x="658" y="484">토치 헤드 0.85~1.10 + 클램프·G10 0.30~0.45 + IMU 0.02</text>
+  <text class="tm" x="658" y="502">+ 상부 테이블 0.25. 케이블은 J6 고정부에서 클램프하고</text>
+  <text class="tm" x="658" y="520">서비스 루프를 남긴다 — 위빙축에서 드래그를 제거한다.</text>
+</svg>

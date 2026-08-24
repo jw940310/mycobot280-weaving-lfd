@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1197" viewBox="-18.0 -18.0 1096.0 656.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="1096.0" height="656.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1088.0" height="648.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+  <text class="tb" x="40" y="34">전체 조립 — 측면</text>
+  <text class="tm" x="40" y="56">청록 = 계측 경로, 주황 = 용접 전류. 파워케이블은 암에 닿지 않고 별도 스탠드로 빠진다 — §6 의 실격 요인 1번.</text>
+
+  <line class="ln-b" x1="60" y1="560" x2="1010" y2="560"/><g class="ln-t"><line x1="76" y1="560" x2="65" y2="572"/><line x1="102" y1="560" x2="91" y2="572"/><line x1="128" y1="560" x2="117" y2="572"/><line x1="154" y1="560" x2="143" y2="572"/><line x1="180" y1="560" x2="169" y2="572"/><line x1="206" y1="560" x2="195" y2="572"/><line x1="232" y1="560" x2="221" y2="572"/><line x1="258" y1="560" x2="247" y2="572"/><line x1="284" y1="560" x2="273" y2="572"/><line x1="310" y1="560" x2="299" y2="572"/><line x1="336" y1="560" x2="325" y2="572"/><line x1="362" y1="560" x2="351" y2="572"/><line x1="388" y1="560" x2="377" y2="572"/><line x1="414" y1="560" x2="403" y2="572"/><line x1="440" y1="560" x2="429" y2="572"/><line x1="466" y1="560" x2="455" y2="572"/><line x1="492" y1="560" x2="481" y2="572"/><line x1="518" y1="560" x2="507" y2="572"/><line x1="544" y1="560" x2="533" y2="572"/><line x1="570" y1="560" x2="559" y2="572"/><line x1="596" y1="560" x2="585" y2="572"/><line x1="622" y1="560" x2="611" y2="572"/><line x1="648" y1="560" x2="637" y2="572"/><line x1="674" y1="560" x2="663" y2="572"/><line x1="700" y1="560" x2="689" y2="572"/><line x1="726" y1="560" x2="715" y2="572"/><line x1="752" y1="560" x2="741" y2="572"/><line x1="778" y1="560" x2="767" y2="572"/><line x1="804" y1="560" x2="793" y2="572"/><line x1="830" y1="560" x2="819" y2="572"/><line x1="856" y1="560" x2="845" y2="572"/><line x1="882" y1="560" x2="871" y2="572"/><line x1="908" y1="560" x2="897" y2="572"/><line x1="934" y1="560" x2="923" y2="572"/><line x1="960" y1="560" x2="949" y2="572"/><line x1="986" y1="560" x2="975" y2="572"/></g>
+
+  <line class="ln-b" x1="250" y1="294" x2="162" y2="560"/>
+  <line class="ln-b" x1="250" y1="294" x2="338" y2="560"/>
+  <line class="ln-d" x1="250" y1="294" x2="284" y2="560"/>
+  <rect class="ln-b fp" x="216" y="278" width="68" height="22"/>
+  <g transform="translate(250,286) rotate(0)"><ellipse class="ln-b fp" cx="0" cy="0" rx="6.3" ry="15"/><path class="acc-t" d="M -6.3 -10.799999999999999 A 6.3 10.799999999999999 0 1 0 1.5 10.649999999999999" marker-end="url(#aa)"/></g>
+  <line class="ln-c" x1="250" y1="256" x2="250" y2="200.0"/>
+
+  <line class="bar-o" x1="250" y1="226.0" x2="356.94584685960035" y2="153.86411545227367" stroke-width="20"/><line class="bar-i" x1="250" y1="226.0" x2="356.94584685960035" y2="153.86411545227367" stroke-width="16"/><line class="bar-o" x1="471.4243793841507" y1="228.20734373182486" x2="356.94584685960035" y2="153.86411545227367" stroke-width="18"/><line class="bar-i" x1="471.4243793841507" y1="228.20734373182486" x2="356.94584685960035" y2="153.86411545227367" stroke-width="14"/>
+  <circle class="ln-b fp" cx="250" cy="226.0" r="14"/><circle class="acc fa" cx="250" cy="226.0" r="8"/><circle class="ln-b fp" cx="356.94584685960035" cy="153.86411545227367" r="13"/><circle class="acc fa" cx="356.94584685960035" cy="153.86411545227367" r="7"/><circle class="ln-b fp" cx="471.4243793841507" cy="228.20734373182486" r="11"/><circle class="acc fa" cx="471.4243793841507" cy="228.20734373182486" r="5"/>
+  <path class="acc-t" d="M 216 192.0 L 216 240.0 L 246 240.0"/>
+  <path class="acc-t" d="M 328.94584685960035 123.86411545227367 L 328.94584685960035 161.86411545227367"/>
+
+  <g transform="translate(471.4,228.2) rotate(-28)">
+    <rect class="ln-b fp" x="-31" y="8" width="62" height="17"/>
+    <rect class="acc-t fn" x="-25" y="19" width="50" height="5"/>
+    <rect class="ln-b fp" x="-28" y="25" width="56" height="16"/>
+    <rect class="acc-t fn" x="-22" y="36" width="44" height="5"/>
+    <rect class="hot" x="-17" y="41" width="34" height="14" style="fill:url(#hxh);stroke-width:2.2"/>
+    <rect class="ln-b fp" x="-12" y="55" width="24" height="34"/>
+    <polygon class="ln-b fp" points="-12,89 12,89 8,103 -8,103"/>
+  </g>
+  <circle class="fhot" cx="520.7" cy="320.9" r="6"/>
+
+  <rect class="ln-b" x="400" y="321" width="260" height="13" style="fill:url(#hx)"/>
+  <line class="ln-b" x1="420" y1="334" x2="420" y2="560"/>
+  <line class="ln-b" x1="640" y1="334" x2="640" y2="560"/>
+  <rect class="ln-b fp" x="634" y="308" width="24" height="24"/>
+  <line class="ln-b" x1="658" y1="321" x2="724" y2="321"/>
+  <line class="ln-b" x1="724" y1="321" x2="724" y2="330"/>
+  <g class="ln-b"><line x1="711" y1="330" x2="737" y2="330"/>
+  <line x1="716" y1="338" x2="732" y2="338"/>
+  <line x1="721" y1="346" x2="727" y2="346"/></g>
+
+  <line class="ln-b" x1="900" y1="560" x2="900" y2="134"/>
+  <line class="ln-b" x1="846" y1="134" x2="954" y2="134"/>
+  <rect class="ln-b fp" x="876" y="134" width="48" height="34"/>
+  <path class="hot-t" d="M 900 168 C 884 300 700 336 489.4 242.2"/>
+  <text class="th" x="856" y="212" text-anchor="end">파워케이블은 밸런서가 받는다</text>
+  <text class="tm" x="856" y="230" text-anchor="end">팁 측력 10 N → TCP 152 µm</text>
+
+  <text class="tm" x="202" y="230.0" text-anchor="end">J2</text>
+  <text class="tm" x="316.94584685960035" y="121.86411545227367" text-anchor="end">J4</text>
+  <text class="tm" x="441.4" y="256.2" text-anchor="end">J6·J7</text>
+  <text class="tm" x="400" y="594">모재 상면 · 바닥에서 800</text>
+
+  <line class="ln-t" x1="133" y1="520" x2="186" y2="520"/><circle class="ln-t fp" cx="120" cy="520" r="13"/><text class="tn" x="120" y="524" text-anchor="middle">1</text>
+  <line class="ln-t" x1="133" y1="372" x2="210" y2="288"/><circle class="ln-t fp" cx="120" cy="372" r="13"/><text class="tn" x="120" y="376" text-anchor="middle">2</text>
+  <line class="ln-t" x1="133" y1="244" x2="210" y2="220.0"/><circle class="ln-t fp" cx="120" cy="244" r="13"/><text class="tn" x="120" y="248" text-anchor="middle">3</text>
+  <line class="ln-t" x1="269" y1="128" x2="307.4729234298002" y2="177.93205772613683"/><circle class="ln-t fp" cx="256" cy="128" r="13"/><text class="tn" x="256" y="132" text-anchor="middle">4</text>
+  <line class="ln-t" x1="391" y1="108" x2="358.94584685960035" y2="123.86411545227367"/><circle class="ln-t fp" cx="404" cy="108" r="13"/><text class="tn" x="404" y="112" text-anchor="middle">5</text>
+  <line class="ln-t" x1="547" y1="132" x2="416.18511312187553" y2="181.03572959204928"/><circle class="ln-t fp" cx="560" cy="132" r="13"/><text class="tn" x="560" y="136" text-anchor="middle">6</text>
+  <line class="ln-t" x1="591" y1="226" x2="485.4243793841507" y2="224.20734373182486"/><circle class="ln-t fp" cx="604" cy="226" r="13"/><text class="tn" x="604" y="230" text-anchor="middle">7</text>
+  <line class="ln-t" x1="613" y1="302" x2="534.7188934766692" y2="274.9168409820122"/><circle class="ln-t fp" cx="626" cy="302" r="13"/><text class="tn" x="626" y="306" text-anchor="middle">8</text>
+  <line class="ln-t" x1="993" y1="150" x2="958" y2="146"/><circle class="ln-t fp" cx="1006" cy="150" r="13"/><text class="tn" x="1006" y="154" text-anchor="middle">9</text>
+  <line class="ln-t" x1="793" y1="470" x2="736" y2="339"/><circle class="ln-t fp" cx="806" cy="470" r="13"/><text class="tn" x="806" y="474" text-anchor="middle">10</text>
+</svg>

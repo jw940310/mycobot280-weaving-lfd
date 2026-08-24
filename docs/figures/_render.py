@@ -29,6 +29,7 @@ STYLE = f"""
 .hot-x{{fill:none;stroke:{HOT};stroke-width:3.4;stroke-linecap:round}}
 .bar-o{{fill:none;stroke:{INK};stroke-width:20;stroke-linecap:round}}
 .bar-i{{fill:none;stroke:{PANEL};stroke-width:16;stroke-linecap:round}}
+.m-b{{fill:{PANEL};stroke:{PANEL};stroke-width:.6}}
 .fp{{fill:{PANEL}}} .fa{{fill:{ACCS}}} .fh{{fill:{HOTS}}} .fn{{fill:none}}
 .fm{{fill:{MUT}}} .fi{{fill:{INK}}} .fhot{{fill:{HOT}}} .facc{{fill:{ACC}}}
 text{{font-family:{SANS}}}
