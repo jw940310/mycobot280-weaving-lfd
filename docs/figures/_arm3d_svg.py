@@ -89,7 +89,7 @@ def leader(tx, ty, px, py, text):
             f'<text class="ta" x="{tx}" y="{ty}" text-anchor="end">{text}</text>')
 
 
-WORK = [math.radians(v) for v in (0, 56, 0, 67, 0, -18, 0)] + [0.0, 0.0]
+WORK = [math.radians(v) for v in (0, 56, 0, 67, 0, -28, 0)] + [0.0, 0.0]
 ZERO = [0.0]*9
 W_PARTS, Z_PARTS = G.assemble(WORK), G.assemble(ZERO)
 VW = View(15, -60).fit(W_PARTS, 52, 150, 660, 452)
@@ -97,24 +97,24 @@ VZ = View(6, -60).fit(Z_PARTS, 790, 150, 872, 470)
 
 body = f'''
   <text class="tb" x="40" y="34">3D 모델 — 링크 10개 · 관절 9축</text>
-  <text class="tm" x="40" y="56">scripts/gen_meshes.py 가 §3 확정 치수에서 파라메트릭으로 만든 메시를 그대로 직교 투영했다. 도면용이라 원통 분할 수만 48 → 16 으로 낮췄다.</text>
+  <text class="tm" x="40" y="56">scripts/gen_meshes.py 가 §3 확정 치수와 K2655-2 실측 형상에서 파라메트릭으로 만든 메시를 그대로 직교 투영했다. 도면용이라 원통 분할 수만 48 → 16 으로 낮췄다.</text>
 
-  <text class="ta" x="40" y="96">작업 자세 — J2 56° · J4 67° · J6 −18°</text>
-  <text class="tm" x="40" y="116">노즐이 수평에서 60° 아래. 어깨→TCP 1,054 mm 로 공진 여유 안쪽이다.</text>
+  <text class="ta" x="40" y="96">작업 자세 — J2 56° · J4 67° · J6 −28°</text>
+  <text class="tm" x="40" y="116">노즐이 수평에서 65° 아래. 어깨→TCP 1,105 mm 로 사용 반경 1,246 안쪽이다.</text>
   {draw(W_PARTS, VW)}
 
   <line class="ln-t" x1="712" y1="86" x2="712" y2="500"/>
 
   <text class="ta" x="752" y="96">관절 영점 — 완전 신장</text>
-  <text class="tm" x="752" y="116">URDF 의 모든 관절값이 0. 전고 1,435 mm.</text>
+  <text class="tm" x="752" y="116">URDF 의 모든 관절값이 0. 전고 1,486 mm.</text>
   {draw(Z_PARTS, VZ)}
 '''
 
 for key, z, txt in [("J1", 0.0, "J1 베이스 요"), ("J2", G.L1, "J2 어깨 피치"),
                     ("J4", G.L1+G.L2, "J4 팔꿈치 피치"),
                     ("J6", G.L1+G.L2+G.L3, "J6 손목 · 구면 3축"),
-                    ("TCP", G.L1+G.L2+G.L3+0.3354, "토치 TCP")]:
-    px, py = VZ.to2d(np.array([0.100 if key == "TCP" else 0.0, 0.0, z]))
+                    ("TCP", G.L1+G.L2+G.L3+0.4009, "토치 TCP")]:
+    px, py = VZ.to2d(np.array([0.0776 if key == "TCP" else 0.0, 0.0, z]))
     body += leader(1040, py+4, px+8, py, txt)
 
 B["Z_3D모델"] = {"vb": "0 0 1080 512", "body": body}

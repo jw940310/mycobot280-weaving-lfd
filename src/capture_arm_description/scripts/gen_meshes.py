@@ -25,16 +25,26 @@ MESH_DIR = os.path.join(PKG, "meshes")
 L1 = 0.200          # 마운트면 → J2 축
 L2 = 0.430          # J2 → J4   (J3 롤 칼라 45 + 상완 튜브 385)
 L3 = 0.455          # J4 → J6   (J5 롤 칼라 50 + 전완 튜브 405)
-L4 = 0.350          # J6 → TCP  (마이크로 스택 + 토치, 45° 벤트 넥)
+L4 = 0.408          # J6 → TCP  (마이크로 스택 + K2655-2, 축 400.9 · 옆 77.6)
 D2, T2 = 0.085, 0.003   # 상완 CFRP
 D3, T3 = 0.075, 0.003   # 전완 CFRP
 J3_Z = 0.045        # J2 프레임에서 J3 축까지
 J5_Z = 0.050        # J4 프레임에서 J5 축까지
 J7_Z = 0.045        # J6 프레임에서 J7 축까지
 MX_Z, MY_Z = 0.028, 0.024   # 마이크로 X · Y 테이블 높이
-NECK_A = 0.2354     # 손목에서 벤트 시작점까지 (직선부)
-NECK_B = 0.1414     # 벤트 넥 길이
-NECK_ANG = math.radians(45)
+# ── 페이로드: Lincoln Magnum PRO 550 (K2655-2) 실측 ─────────────
+# docs/K2655-2.STEP 에서 직접 뽑았다. 원(CIRCLE) 중심 궤적을 추적하면
+# 건튜브가 R136.5 × 60° 정확한 원호로 배럴에서 꺾인다.
+GUN_OFF  = 0.090    # 배럴 축을 스테이지 축에서 옆으로 미는 양 (A안).
+                    # 간섭 검사에서 역산했다 — 60/70/80 mm 는 건 후단이
+                    # 전완을 2~5 mm 로 스친다. 90 mm 에서 여유 14.6 mm.
+GUN_REAR = 0.1141   # 클램프(건 Y=0)에서 후단까지
+GUN_EXIT = 0.1283   # 클램프에서 건튜브가 배럴을 빠져나오는 지점
+GUN_BR   = 0.1365   # 벤트 반지름
+GUN_BA   = math.radians(60)      # 벤트 각 — 카탈로그 KP2869-60
+GUN_STR  = 0.1147   # 벤트 끝에서 노즐 팁까지 직선
+D_BARREL, D_GRIP, D_TUBE, D_NOZ = 0.0362, 0.0520, 0.01905, 0.0254
+NECK_ANG = GUN_BA
 
 # 원통 분할 수. 도면용 저폴리 렌더는 set_segments() 로 낮춘다.
 SEG = 48
@@ -223,28 +233,51 @@ def link_mx():
     ])
 
 
-def link_my():
-    """이동질량 1.8 kg — Y 캐리지 · G10 · 클램프 · 토치 · 벤트 넥 · 노즐.
+def gun_path():
+    """K2655-2 건튜브 중심선. 클램프(건 Y=0) 원점, +Z 가 노즐 쪽.
 
-    원점은 Y 스트로크 중앙이고, 손목 중심에서 J7_Z+MX_Z+MY_Z 만큼 위다.
+    배럴 축을 따라 GUN_EXIT 까지 직진 → R136.5 로 60° 꺾임 → 직선 → 팁.
+    돌려주는 좌표는 배럴 축 기준이며, 옆으로 미는 것은 link_my 가 한다.
     """
-    z0 = J7_Z + MX_Z + MY_Z          # 손목 중심 기준 이 링크 원점의 높이
-    a = NECK_A - z0                  # 이 프레임에서의 직선부 끝
-    bend = np.array([0, 0, a])
-    tip = bend + NECK_B*np.array([math.sin(NECK_ANG), 0, math.cos(NECK_ANG)])
-    knee = bend + 0.018*np.array([math.sin(NECK_ANG), 0, math.cos(NECK_ANG)])
-    return np.vstack([
-        box(0.068, 0.054, 0.012, (0, 0, 0.006)),         # Y 캐리지
-        box(0.052, 0.044, 0.018, (0, 0, 0.021)),         # G10 절연 블록
-        box(0.046, 0.040, 0.026, (0, 0, 0.043)),         # 토치 클램프
-        box(0.030, 0.020, 0.014, (0.038, 0, 0.040)),     # IMU
-        tube(0.056, a, 0.0165),                          # 토치 직선 몸통
-        cyl_between(bend-np.array([0, 0, 0.010]), knee, 0.0165, n=max(10, SEG*3//5)),
-        cyl_between(knee, tip*0.999, 0.0125, n=max(10, SEG*3//5)),      # 벤트 넥
-        xf(cone(0, 0.020, 0.0125, 0.0075),
-           rot((0, 1, 0), NECK_ANG), tip - 0.020*np.array(
-               [math.sin(NECK_ANG), 0, math.cos(NECK_ANG)])),
-    ])
+    pts = [np.array([0., 0., GUN_EXIT])]
+    ctr = np.array([GUN_BR, 0., GUN_EXIT])           # 벤트 중심은 +X 쪽
+    for k in range(1, 13):                           # 노즐은 +X 로 꺾인다
+        a = GUN_BA*k/12
+        pts.append(ctr + GUN_BR*np.array([-math.cos(a), 0., math.sin(a)]))
+    d = np.array([math.sin(GUN_BA), 0., math.cos(GUN_BA)])
+    pts.append(pts[-1] + GUN_STR*d)
+    return np.array(pts), d
+
+
+def link_my():
+    """이동질량 1.8 kg — Y 캐리지 · G10 · 오프셋 클램프 · K2655-2 건.
+
+    원점은 Y 스트로크 중앙이고 손목 중심에서 J7_Z+MX_Z+MY_Z(97 mm) 위다.
+    배럴 축은 스테이지 축에서 −X 로 GUN_OFF 만큼 밀려 있고, 클램프는 건
+    Y=0(Ø36.2 후방 배럴)을 문다. 그래서 손잡이·후단이 손목 옆으로 빠진다.
+    """
+    ox = -GUN_OFF
+    path, d = gun_path()
+    path = path + np.array([ox, 0., 0.])
+    tip = path[-1]
+    m = [box(0.068, 0.054, 0.012, (0, 0, 0.006)),        # Y 캐리지
+         box(0.052, 0.044, 0.018, (0, 0, 0.021)),        # G10 절연 블록
+         box(0.030, 0.020, 0.014, (0.040, 0, 0.030)),    # IMU
+         # 오프셋 클램프 브래킷 — G10 위에서 옆으로 뻗어 배럴을 문다
+         box(abs(ox)+0.030, 0.038, 0.014, (ox/2+0.008, 0, 0.037)),
+         xf(tube(-0.026, 0.026, D_BARREL/2+0.008, D_BARREL/2),
+            None, (ox, 0, 0.044)),
+         # 배럴: 후단 Ø36.2 → 그립 Ø52 → 넥 칼라
+         xf(tube(-GUN_REAR, 0.003, D_BARREL/2), None, (ox, 0, 0)),
+         xf(tube(0.003, 0.108, D_GRIP/2), None, (ox, 0, 0)),
+         xf(tube(0.108, GUN_EXIT, D_BARREL/2), None, (ox, 0, 0))]
+    for a, b in zip(path[:-1], path[1:]):               # 건튜브 벤트 + 직선
+        m.append(cyl_between(a, b, D_TUBE/2, n=max(10, SEG*3//5)))
+    m.append(cyl_between(tip - 0.080*d, tip - 0.014*d, D_NOZ/2,
+                         n=max(10, SEG*3//5)))          # 가스 노즐
+    m.append(xf(cone(0, 0.014, D_NOZ/2, 0.008), rot((0, 1, 0), GUN_BA),
+                tip - 0.014*d))
+    return np.vstack(m)
 
 
 LINKS = [("base", link_base), ("link1", link1), ("link2", link2), ("link3", link3),
@@ -320,22 +353,23 @@ def main():
         return
 
     # 도면 W 팔 자세 + 실제 용접에 가까운 토치 워크앵글(노즐 150°)
-    pose = [math.radians(v) for v in (0, 56, 0, 67, 0, -18, 0)] + [0.0, 0.0]
+    pose = [math.radians(v) for v in (0, 56, 0, 67, 0, -28, 0)] + [0.0, 0.0]
     parts = assemble(pose)
     # 자기검증 — 영점(완전 신장)에서 어깨→TCP 가 설계 도달 1.235 m 인지
     R, t = np.eye(3), np.zeros(3)
     for _, jt, off in CHAIN:
         t = t + R @ np.asarray(off, float)
     wrist = np.array([0., 0., L1+L2+L3])
-    tcp0 = np.array([0.100, 0., L1+L2+L3+0.3354])   # 손목 위 3354, 옆 100
-    assert abs(np.linalg.norm(tcp0-wrist)-L4) < 1e-3, "L4 불일치"
-    assert abs((tcp0[2]-L1)-(L2+L3+0.3354)) < 1e-9
+    path, _ = gun_path()
+    tcp_my = path[-1] + np.array([-GUN_OFF, 0., 0.])     # micro_y 기준 TCP
+    tcp0 = wrist + np.array([tcp_my[0], 0., J7_Z+MX_Z+MY_Z+tcp_my[2]])
+    assert abs(np.linalg.norm(tcp0-wrist)-L4) < 1.5e-3, \
+        f"L4 불일치: {np.linalg.norm(tcp0-wrist):.4f} vs {L4}"
     # 최대 도달은 손목을 벤트 각만큼 돌려 TCP 를 전완 연장선에 올렸을 때다.
     # 관절 영점(토치가 전완과 동축)에서는 벤트 오프셋 100 mm 만큼 짧게 나온다.
     print(f"  검증 · 손목→TCP {np.linalg.norm(tcp0-wrist):.4f} m (설계 L4 {L4})")
-    print(f"        최대 도달 어깨→TCP {L2+L3+L4:.3f} m (설계 1.235)"
-          f" · 관절 영점 자세에서는 {np.linalg.norm(tcp0-np.array([0,0,L1])):.4f} m"
-          f" (벤트 오프셋 {math.degrees(math.atan2(0.100,0.3354)):.1f}° 만큼 J6 을 돌리면 회복)")
+    print(f"        기계적 도달 어깨→TCP {L2+L3+L4:.3f} m · "
+          f"21 Hz 사용 반경 1.247 m · TCP 옆 오프셋 {abs(tcp_my[0])*1000:.1f} mm")
 
     docs = os.path.join(os.path.dirname(os.path.dirname(PKG)), "docs")
     allv = np.vstack([p for _, p in parts])

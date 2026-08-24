@@ -8,6 +8,8 @@
 .bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
 .bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
 .m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.tb-o{fill:none;stroke:#141A1B;stroke-linecap:round;stroke-linejoin:round}
+.tb-i{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
 .fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
 .fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
 text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
@@ -23,7 +25,7 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
 <pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
 </defs><rect x="-18.0" y="-18.0" width="1156.0" height="564.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1148.0" height="556.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
   <text class="tb" x="40" y="34">위빙 대역 공진이 작업 반경을 자른다</text>
-  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 실물 CO2 토치와 마이크로 스테이지가 들어간 값이다.</text>
+  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)과 마이크로 스테이지가 들어간 값이다.</text>
   <text class="tm" x="40" y="74">기준선 21 Hz 는 위빙 사양 0.5~3 Hz 에서 weave_params.extract() 진폭 오차 2 % 로 역산한 값 — 결정 근거 문서 §1.</text>
 
   <rect class="fh" x="300" y="337.5" width="700" height="62.5" opacity="0.55"/>
@@ -31,18 +33,18 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
   <line class="hot" x1="300" y1="337.5" x2="1000" y2="337.5" stroke-dasharray="7 5"/>
   <text class="th" x="310" y="328.5">수용 기준 21 Hz</text>
   <text class="th" x="310" y="357.5">아래는 위빙 대역이 공진에 물린다</text>
-  <polyline class="hot" points="300.0,280.3 335.0,291.4 370.0,301.3 405.0,310.2 440.0,318.1 475.0,325.3 510.0,331.7 545.0,337.6 580.0,343.0 615.0,347.9 650.0,352.3 685.0,356.5 720.0,360.3 755.0,363.8 790.0,367.1 825.0,370.1 860.0,372.9 895.0,375.6 930.0,378.1 965.0,380.4 1000.0,382.5" stroke-width="2.2"/><polyline class="ln" points="300.0,244.0 335.0,257.7 370.0,269.9 405.0,280.7 440.0,290.5 475.0,299.3 510.0,307.2 545.0,314.5 580.0,321.0 615.0,327.1 650.0,332.6 685.0,337.7 720.0,342.4 755.0,346.7 790.0,350.7 825.0,354.4 860.0,357.9 895.0,361.2 930.0,364.2 965.0,367.0 1000.0,369.7" stroke-width="1.4"/><polyline class="ln" points="300.0,196.0 335.0,213.1 370.0,228.3 405.0,241.9 440.0,254.0 475.0,265.0 510.0,274.9 545.0,283.9 580.0,292.1 615.0,299.6 650.0,306.5 685.0,312.8 720.0,318.7 755.0,324.1 790.0,329.1 825.0,333.7 860.0,338.1 895.0,342.1 930.0,345.9 965.0,349.4 1000.0,352.7" stroke-width="1.4"/><polyline class="acc" points="300.0,170.8 335.0,189.7 370.0,206.4 405.0,221.4 440.0,234.8 475.0,246.9 510.0,257.9 545.0,267.8 580.0,276.9 615.0,285.2 650.0,292.8 685.0,299.7 720.0,306.2 755.0,312.2 790.0,317.7 825.0,322.8 860.0,327.6 895.0,332.1 930.0,336.3 965.0,340.2 1000.0,343.8" stroke-width="2.8"/><line class="hot" x1="690" y1="172" x2="724" y2="172" stroke-width="2.2"/><text class="th" x="736" y="176">Ø60/Ø55 — FARO 비율 그대로</text><line class="ln" x1="690" y1="196" x2="724" y2="196" stroke-width="1.4"/><text class="tm" x="736" y="200">Ø70/Ø60</text><line class="ln" x1="690" y1="220" x2="724" y2="220" stroke-width="1.4"/><text class="tm" x="736" y="224">Ø80/Ø70</text><line class="acc" x1="690" y1="244" x2="724" y2="244" stroke-width="2.8"/><text class="ta" x="736" y="248">Ø85/Ø75 — 채택</text>
+  <polyline class="hot" points="300.0,279.9 335.0,291.1 370.0,301.0 405.0,309.9 440.0,317.8 475.0,325.0 510.0,331.5 545.0,337.4 580.0,342.7 615.0,347.6 650.0,352.1 685.0,356.3 720.0,360.1 755.0,363.6 790.0,366.9 825.0,370.0 860.0,372.8 895.0,375.4 930.0,377.9 965.0,380.2 1000.0,382.4" stroke-width="2.2"/><polyline class="ln" points="300.0,243.8 335.0,257.6 370.0,269.8 405.0,280.6 440.0,290.4 475.0,299.2 510.0,307.2 545.0,314.4 580.0,321.0 615.0,327.0 650.0,332.5 685.0,337.6 720.0,342.3 755.0,346.6 790.0,350.7 825.0,354.4 860.0,357.9 895.0,361.1 930.0,364.1 965.0,367.0 1000.0,369.7" stroke-width="1.4"/><polyline class="ln" points="300.0,195.7 335.0,212.8 370.0,228.1 405.0,241.6 440.0,253.8 475.0,264.8 510.0,274.7 545.0,283.7 580.0,291.9 615.0,299.4 650.0,306.3 685.0,312.7 720.0,318.5 755.0,323.9 790.0,328.9 825.0,333.6 860.0,337.9 895.0,342.0 930.0,345.8 965.0,349.3 1000.0,352.6" stroke-width="1.4"/><polyline class="acc" points="300.0,170.4 335.0,189.3 370.0,206.1 405.0,221.1 440.0,234.5 475.0,246.7 510.0,257.6 545.0,267.6 580.0,276.6 615.0,284.9 650.0,292.5 685.0,299.6 720.0,306.0 755.0,312.0 790.0,317.5 825.0,322.7 860.0,327.5 895.0,331.9 930.0,336.1 965.0,340.0 1000.0,343.7" stroke-width="2.8"/><line class="hot" x1="690" y1="172" x2="724" y2="172" stroke-width="2.2"/><text class="th" x="736" y="176">Ø60/Ø55 — FARO 비율 그대로</text><line class="ln" x1="690" y1="196" x2="724" y2="196" stroke-width="1.4"/><text class="tm" x="736" y="200">Ø70/Ø60</text><line class="ln" x1="690" y1="220" x2="724" y2="220" stroke-width="1.4"/><text class="tm" x="736" y="224">Ø80/Ø70</text><line class="acc" x1="690" y1="244" x2="724" y2="244" stroke-width="2.8"/><text class="ta" x="736" y="248">Ø85/Ø75 — 채택</text>
   <rect class="ln-t fn" x="300" y="150" width="700" height="250"/>
   <text class="tm" x="650.0" y="444" text-anchor="middle">완전신장 도달거리 [mm] · 어깨 J2 기준</text>
   <text class="tm" x="290" y="136" text-anchor="end">1차 공진 [Hz]</text>
 
-  <circle class="fhot" cx="930.0" cy="336.2529082444506" r="7"/>
-  <text class="ta" x="914.0" y="298.2529082444506" text-anchor="end">채택점 1235 mm · 21.3 Hz</text>
-  <line class="acc-t" x1="922.0" y1="304.2529082444506" x2="928.0" y2="326.2529082444506"/>
+  <circle class="fhot" cx="941.8461538461538" cy="337.4614127877858" r="7"/>
+  <text class="ta" x="914.0" y="299.4614127877858" text-anchor="end">사용 반경 1,246 mm · 21.0 Hz</text>
+  <line class="acc-t" x1="922.0" y1="305.4614127877858" x2="928.0" y2="327.4614127877858"/>
 
-  <circle class="fhot" cx="930.0" cy="378.05313504509076" r="7"/>
-  <text class="th" x="914.0" y="362.05313504509076" text-anchor="end">12.6 Hz · 실격</text>
+  <circle class="fhot" cx="941.8461538461538" cy="378.71061170282974" r="7"/>
+  <text class="th" x="914.0" y="362.71061170282974" text-anchor="end">12.4 Hz · 실격</text>
 
   <text class="ta" x="40" y="486">FARO 의 단면은 정확도가 정했고, 우리 단면은 위빙 대역이 정한다.</text>
-  <text class="tm" x="40" y="508">벽두께를 t3 으로 통일해 지름만 비교했다. FARO 비율 Ø60 은 완전신장에서 12.6 Hz — 3 Hz 위빙의 4배가 채 안 된다. Ø85 라야 겨우 기준선에 닿는다.</text>
+  <text class="tm" x="40" y="508">벽두께를 t3 으로 통일해 지름만 비교했다. FARO 비율 Ø60 은 12.4 Hz — 3 Hz 위빙의 4배가 채 안 된다. Ø85 라야 기준선에 닿고, 그 교점 1,246 mm 가 곧 사용 반경이다(기계적 도달은 1,293).</text>
 </svg>

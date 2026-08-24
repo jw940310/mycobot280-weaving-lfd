@@ -8,6 +8,8 @@
 .bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
 .bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
 .m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.tb-o{fill:none;stroke:#141A1B;stroke-linecap:round;stroke-linejoin:round}
+.tb-i{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
 .fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
 .fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
 text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
@@ -47,8 +49,8 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
   <text class="ta" x="40" y="446">τ_스프링 = k·a·b·sinφ   ≡   τ_중력 = m·g·L·sinφ</text>
   <text class="tm" x="40" y="466">자유장 0 인 스프링만 성립한다. 실물은 인장 스프링 + 케이블·풀리로 등가 무영장력을 만든다.</text>
   <rect class="fa" x="40" y="88" width="500" height="72"/>
-  <text class="ta" x="62" y="112">J2 어깨  T = 50.4 N·m   a 150 · b 120 → k 2,800 N/m · 최대 538 N</text>
-  <text class="ta" x="62" y="134">J4 팔꿈치 T = 22.8 N·m   a 90 · b 80 → k 3,163 N/m · 최대 381 N</text>
+  <text class="ta" x="62" y="112">J2 어깨  T = 51.0 N·m   a 150 · b 120 → k 2,833 N/m · 최대 544 N</text>
+  <text class="ta" x="62" y="134">J4 팔꿈치 T = 23.4 N·m   a 90 · b 80 → k 3,250 N/m · 최대 391 N</text>
   <text class="tm" x="62" y="154">스프링 하중은 계측 베어링을 우회해 외측 슬리브로 흘린다 — §4.</text>
 
   <line class="ln-t" x1="580" y1="86" x2="580" y2="486"/>
@@ -57,7 +59,7 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
   <polyline class="hot" points="640.0,254.0 656.2,238.7 672.5,224.3 688.8,210.9 705.0,198.7 721.2,187.6 737.5,177.9 753.8,169.5 770.0,162.5 786.2,157.1 802.5,153.2 818.8,150.8 835.0,150.0 851.2,150.8 867.5,153.2 883.8,157.1 900.0,162.5 916.2,169.5 932.5,177.9 948.8,187.6 965.0,198.7 981.2,210.9 997.5,224.3 1013.8,238.7 1030.0,254.0"/>
   <polyline class="ln" points="640.0,306.0 656.2,321.3 672.5,335.7 688.8,349.1 705.0,354.7 721.2,343.6 737.5,333.9 753.8,325.5 770.0,318.5 786.2,313.1 802.5,309.2 818.8,306.8 835.0,306.0 851.2,306.8 867.5,309.2 883.8,313.1 900.0,318.5 916.2,325.5 932.5,333.9 948.8,343.6 965.0,354.7 981.2,349.1 997.5,335.7 1013.8,321.3 1030.0,306.0" stroke-dasharray="7 4"/>
   <polyline class="acc" points="640.0,358.0 1030.0,358.0" stroke-width="3"/>
-  <text class="th" x="835.0" y="138.0" text-anchor="middle">보상 없음 · 최대 50.4</text>
+  <text class="th" x="835.0" y="138.0" text-anchor="middle">보상 없음 · 최대 51.0</text>
   <text class="tm" x="835.0" y="294.0" text-anchor="middle">정력 장치 · 최대 12.6</text>
   <text class="ta" x="653.0" y="346.0">무영장력 · 0.0</text>
   <text class="tm" x="640" y="380">30°</text>

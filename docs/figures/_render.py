@@ -30,6 +30,8 @@ STYLE = f"""
 .bar-o{{fill:none;stroke:{INK};stroke-width:20;stroke-linecap:round}}
 .bar-i{{fill:none;stroke:{PANEL};stroke-width:16;stroke-linecap:round}}
 .m-b{{fill:{PANEL};stroke:{PANEL};stroke-width:.6}}
+.tb-o{{fill:none;stroke:{INK};stroke-linecap:round;stroke-linejoin:round}}
+.tb-i{{fill:none;stroke:{PANEL};stroke-linecap:round;stroke-linejoin:round}}
 .fp{{fill:{PANEL}}} .fa{{fill:{ACCS}}} .fh{{fill:{HOTS}}} .fn{{fill:none}}
 .fm{{fill:{MUT}}} .fi{{fill:{INK}}} .fhot{{fill:{HOT}}} .facc{{fill:{ACC}}}
 text{{font-family:{SANS}}}

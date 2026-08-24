@@ -8,6 +8,8 @@
 .bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
 .bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
 .m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.tb-o{fill:none;stroke:#141A1B;stroke-linecap:round;stroke-linejoin:round}
+.tb-i{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
 .fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
 .fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
 text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}

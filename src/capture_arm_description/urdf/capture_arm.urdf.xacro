@@ -6,6 +6,10 @@
   프레임 규약 — 각 링크 원점은 그 링크를 낳은 관절의 축 위, +Z 는 다음 관절을 향한다.
   관절 영점 = 팔이 연직으로 완전히 신장한 자세.
 
+  페이로드는 Lincoln Magnum PRO 550 (K2655-2) 실물이고, 측면 오프셋 60 mm 로
+  배럴을 물어 손잡이·후단이 손목 옆으로 빠지게 장착한다(A안, 오프셋 90 mm).
+  기계적 도달은 1,293 mm 지만 위빙 대역 21 Hz 를 만족하는 사용 반경은 1,247 mm 다.
+
   이 암은 수동(passive)이다. 용접사가 손으로 움직이고 인코더가 각도를 읽을 뿐
   구동기가 없다. effort/velocity 는 URDF 스키마와 joint_state_publisher_gui 를
   만족시키기 위한 값이며 물리적 의미가 없다.
@@ -53,7 +57,7 @@
     </inertial>
   </xacro:macro>
 
-  <xacro:macro name="shell" params="name mat mass r h cz">
+  <xacro:macro name="shell" params="name mat mass r h cz cx:=0">
     <link name="${name}">
       <visual>
         <geometry><mesh filename="${mesh}/${name}.stl"/></geometry>
@@ -62,7 +66,7 @@
       <collision>
         <geometry><mesh filename="${mesh}/${name}.stl"/></geometry>
       </collision>
-      <xacro:cyl_inertial mass="${mass}" r="${r}" h="${h}" axis="z" cx="0" cy="0" cz="${cz}"/>
+      <xacro:cyl_inertial mass="${mass}" r="${r}" h="${h}" axis="z" cx="${cx}" cy="0" cz="${cz}"/>
     </link>
   </xacro:macro>
 
@@ -76,7 +80,7 @@
   <xacro:shell name="link6"   mat="alu"    mass="0.35" r="0.028" h="0.045" cz="0.022"/>
   <xacro:shell name="link7"   mat="accent" mass="1.60" r="0.044" h="0.030" cz="0.016"/>
   <xacro:shell name="micro_x" mat="accent" mass="0.60" r="0.036" h="0.020" cz="0.010"/>
-  <xacro:shell name="micro_y" mat="torch"  mass="1.80" r="0.030" h="0.290" cz="0.120"/>
+  <xacro:shell name="micro_y" mat="torch"  mass="1.80" r="0.036" h="0.330" cz="0.075" cx="-0.045"/>
 
   <!-- ═══════════ 계측 관절 7축 ═══════════
        가동 범위는 §3 표 그대로. 영점 = 완전 신장 연직. -->
@@ -147,21 +151,27 @@
   </joint>
 
   <!-- ═══════════ 계측 프레임 ═══════════ -->
-  <!-- TCP. +Z 가 노즐이 향하는 방향(45° 벤트 넥). 스키마 v1 의 pose 원점.
-       micro_y 프레임 기준이므로 손목에서 마이크로 스택만큼(J7_Z+MX_Z+MY_Z
-       = 97 mm) 이미 올라와 있다. 손목→TCP 는 |(0.100, 0, 0.097+0.2384)|
-       = 0.350 m 로 §3 의 L4 와 일치한다. -->
+  <!-- TCP = Lincoln Magnum PRO 550 (K2655-2) 의 와이어 출구.
+       docs/K2655-2.STEP 실측: 배럴 축 기준 (167.6, 0, 303.9) mm, 노즐이
+       배럴 축에서 60° (카탈로그 건튜브 KP2869-60). A안 측면 오프셋 장착이라
+       배럴 축이 스테이지 축에서 −X 90 mm 밀려 있어 TCP 의 옆 오프셋은
+       167.6 − 90 = 77.6 mm 다. 90 mm 는 간섭 검사에서 역산한 값이다 —
+       60~80 mm 에서는 건 후단이 전완을 2~5 mm 로 스친다.
+       micro_y 프레임 기준이므로 손목에서 마이크로 스택(97 mm)만큼 이미
+       올라와 있고, 손목→TCP = |(0.0776, 0, 0.097+0.3039)| = 0.408 m 로
+       §3 의 L4 와 일치한다.
+       +Z 가 노즐이 향하는 방향이며 스키마 v1 의 pose 원점이다. -->
   <link name="torch_tcp"/>
   <joint name="torch_tcp_joint" type="fixed">
     <parent link="micro_y"/><child link="torch_tcp"/>
-    <origin xyz="0.100 0 0.2384" rpy="0 0.78540 0"/>
+    <origin xyz="0.0776 0 0.3039" rpy="0 1.04720 0"/>
   </joint>
 
   <!-- IMU — 자세 제2트랙. 이동질량(micro_y)에 함께 실린다. -->
   <link name="imu_link"/>
   <joint name="imu_joint" type="fixed">
     <parent link="micro_y"/><child link="imu_link"/>
-    <origin xyz="0.038 0 0.040" rpy="0 0 0"/>
+    <origin xyz="0.040 0 0.030" rpy="0 0 0"/>
   </joint>
 
   <!-- 구면 손목 중심. TCP 피벗 캘리브레이션의 기준점(§8-5). -->

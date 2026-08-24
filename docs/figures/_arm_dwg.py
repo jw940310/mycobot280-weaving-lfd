@@ -132,7 +132,7 @@ B["U_7축위상"] = {"vb": "0 0 1100 486", "body": U}
 
 # ══════════════ 도면 V — 공진 포락선 ══════════════
 E, K_j, m_tip = 70e3, 2.2e4, 3.70
-LL2, LL3, LL4 = 430., 455., 350.
+LL2, LL3, LL4 = 430., 455., 408.3
 
 
 def I_(D, t):
@@ -186,7 +186,7 @@ grid += "".join(f'<line class="ln-t" x1="{X0}" y1="{py(f)}" x2="{X1}" y2="{py(f)
 
 V = f'''
   <text class="tb" x="40" y="34">위빙 대역 공진이 작업 반경을 자른다</text>
-  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 실물 CO2 토치와 마이크로 스테이지가 들어간 값이다.</text>
+  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)과 마이크로 스테이지가 들어간 값이다.</text>
   <text class="tm" x="40" y="74">기준선 21 Hz 는 위빙 사양 0.5~3 Hz 에서 weave_params.extract() 진폭 오차 2 % 로 역산한 값 — 결정 근거 문서 §1.</text>
 
   <rect class="fh" x="{X0}" y="{py(21.)}" width="{X1-X0}" height="{Y1-py(21.)}" opacity="0.55"/>
@@ -199,15 +199,15 @@ V = f'''
   <text class="tm" x="{(X0+X1)/2}" y="{Y1+44}" text-anchor="middle">완전신장 도달거리 [mm] · 어깨 J2 기준</text>
   <text class="tm" x="{X0-10}" y="{Y0-14}" text-anchor="end">1차 공진 [Hz]</text>
 
-  <circle class="fhot" cx="{px(1235.)}" cy="{py(fn(1235., 85., 75.))}" r="7"/>
-  <text class="ta" x="{px(1235.)-16}" y="{py(fn(1235., 85., 75.))-38}" text-anchor="end">채택점 1235 mm · 21.3 Hz</text>
-  <line class="acc-t" x1="{px(1235.)-8}" y1="{py(fn(1235., 85., 75.))-32}" x2="{px(1235.)-2}" y2="{py(fn(1235., 85., 75.))-10}"/>
+  <circle class="fhot" cx="{px(1246.)}" cy="{py(fn(1246., 85., 75.))}" r="7"/>
+  <text class="ta" x="{px(1235.)-16}" y="{py(fn(1246., 85., 75.))-38}" text-anchor="end">사용 반경 1,246 mm · 21.0 Hz</text>
+  <line class="acc-t" x1="{px(1235.)-8}" y1="{py(fn(1246., 85., 75.))-32}" x2="{px(1235.)-2}" y2="{py(fn(1246., 85., 75.))-10}"/>
 
-  <circle class="fhot" cx="{px(1235.)}" cy="{py(fn(1235., 60., 55.))}" r="7"/>
-  <text class="th" x="{px(1235.)-16}" y="{py(fn(1235., 60., 55.))-16}" text-anchor="end">12.6 Hz · 실격</text>
+  <circle class="fhot" cx="{px(1246.)}" cy="{py(fn(1246., 60., 55.))}" r="7"/>
+  <text class="th" x="{px(1235.)-16}" y="{py(fn(1246., 60., 55.))-16}" text-anchor="end">12.4 Hz · 실격</text>
 
   <text class="ta" x="40" y="486">FARO 의 단면은 정확도가 정했고, 우리 단면은 위빙 대역이 정한다.</text>
-  <text class="tm" x="40" y="508">벽두께를 t3 으로 통일해 지름만 비교했다. FARO 비율 Ø60 은 완전신장에서 12.6 Hz — 3 Hz 위빙의 4배가 채 안 된다. Ø85 라야 겨우 기준선에 닿는다.</text>
+  <text class="tm" x="40" y="508">벽두께를 t3 으로 통일해 지름만 비교했다. FARO 비율 Ø60 은 12.4 Hz — 3 Hz 위빙의 4배가 채 안 된다. Ø85 라야 기준선에 닿고, 그 교점 1,246 mm 가 곧 사용 반경이다(기계적 도달은 1,293).</text>
 '''
 B["V_공진포락선"] = {"vb": "0 0 1120 528", "body": V}
 
@@ -220,7 +220,17 @@ b2 = (b1[0], b1[1]-200*S2)
 c2, c3, c4 = 34, -33, -62
 b4 = (b2[0]+430*S2*math.cos(math.radians(c2)), b2[1]-430*S2*math.sin(math.radians(c2)))
 b6 = (b4[0]+455*S2*math.cos(math.radians(c3)), b4[1]-455*S2*math.sin(math.radians(c3)))
-bT = (b6[0]+350*S2*math.cos(math.radians(c4)), b6[1]-350*S2*math.sin(math.radians(c4)))
+# 건튜브 중심선 (그룹 로컬) — R136.5 × 60° + 직선 114.7 을 S2 로 축소
+_wp = [(-27.0, 93.0)]
+for _k in range(1, 13):
+    _a = math.radians(60)*_k/12
+    _wp.append((14.0-41.0*math.cos(_a), 93.0+41.0*math.sin(_a)))
+_wp.append((_wp[-1][0]+34.0*math.sin(math.radians(60)),
+            _wp[-1][1]+34.0*math.cos(math.radians(60))))
+_wneck = " ".join(f"{x:.1f},{y:.1f}" for x, y in _wp)
+_ca, _sa = math.cos(math.radians(-28)), math.sin(math.radians(-28))
+bT = (b6[0]+_wp[-1][0]*_ca-_wp[-1][1]*_sa,       # 노즐 팁 = 실제 TCP
+      b6[1]+_wp[-1][0]*_sa+_wp[-1][1]*_ca)
 BENCH = round(bT[1])                             # 모재 상면 = TCP 높이
 
 W = f'''
@@ -242,15 +252,20 @@ W = f'''
   <path class="acc-t" d="M {b4[0]-28} {b4[1]-30} L {b4[0]-28} {b4[1]+8}"/>
 
   <g transform="translate({b6[0]:.1f},{b6[1]:.1f}) rotate(-28)">
+    <rect class="ln-b fp" x="-33" y="21" width="12" height="72"/>
+    <rect class="ln-b fp" x="-35" y="56" width="16" height="32"/>
+    <polyline class="tb-o" points="{_wneck}" stroke-width="6"/>
+    <polyline class="tb-i" points="{_wneck}" stroke-width="3.4"/>
     <rect class="ln-b fp" x="-31" y="8" width="62" height="17"/>
     <rect class="acc-t fn" x="-25" y="19" width="50" height="5"/>
     <rect class="ln-b fp" x="-28" y="25" width="56" height="16"/>
     <rect class="acc-t fn" x="-22" y="36" width="44" height="5"/>
     <rect class="hot" x="-17" y="41" width="34" height="14" style="fill:url(#hxh);stroke-width:2.2"/>
-    <rect class="ln-b fp" x="-12" y="55" width="24" height="34"/>
-    <polygon class="ln-b fp" points="-12,89 12,89 8,103 -8,103"/>
+    <rect class="ln-b fp" x="-31" y="55" width="35" height="8"/>
   </g>
   <circle class="fhot" cx="{bT[0]:.1f}" cy="{bT[1]:.1f}" r="6"/>
+  <text class="tm" x="{b6[0]-46:.0f}" y="{b6[1]+66:.0f}" text-anchor="end">K2655-2</text>
+  <text class="tm" x="{b6[0]-46:.0f}" y="{b6[1]+82:.0f}" text-anchor="end">오프셋 90</text>
 
   <rect class="ln-b" x="400" y="{BENCH}" width="260" height="13" style="fill:url(#hx)"/>
   <line class="ln-b" x1="420" y1="{BENCH+13}" x2="420" y2="{FLOOR}"/>
@@ -300,7 +315,7 @@ coil = " ".join(f"{AX+(BX-AX)*i/14+(10 if i % 2 else -10)*math.cos(math.radians(
 
 # 잔여 불균형 곡선
 CX0, CX1, CY0, CY1 = 640, 1030, 150, 358
-T = 50.4
+T = 51.0
 qx = lambda d: CX0+(d-30)/120*(CX1-CX0)
 qy = lambda t: CY1-t/T*(CY1-CY0)
 none_ = " ".join(f"{qx(d):.1f},{qy(T*math.sin(math.radians(d))):.1f}" for d in range(30, 151, 5))
@@ -333,8 +348,8 @@ X = f'''
   <text class="ta" x="40" y="446">τ_스프링 = k·a·b·sinφ   ≡   τ_중력 = m·g·L·sinφ</text>
   <text class="tm" x="40" y="466">자유장 0 인 스프링만 성립한다. 실물은 인장 스프링 + 케이블·풀리로 등가 무영장력을 만든다.</text>
   <rect class="fa" x="40" y="88" width="500" height="72"/>
-  <text class="ta" x="62" y="112">J2 어깨  T = 50.4 N·m   a 150 · b 120 → k 2,800 N/m · 최대 538 N</text>
-  <text class="ta" x="62" y="134">J4 팔꿈치 T = 22.8 N·m   a 90 · b 80 → k 3,163 N/m · 최대 381 N</text>
+  <text class="ta" x="62" y="112">J2 어깨  T = 51.0 N·m   a 150 · b 120 → k 2,833 N/m · 최대 544 N</text>
+  <text class="ta" x="62" y="134">J4 팔꿈치 T = 23.4 N·m   a 90 · b 80 → k 3,250 N/m · 최대 391 N</text>
   <text class="tm" x="62" y="154">스프링 하중은 계측 베어링을 우회해 외측 슬리브로 흘린다 — §4.</text>
 
   <line class="ln-t" x1="580" y1="86" x2="580" y2="486"/>
@@ -343,7 +358,7 @@ X = f'''
   <polyline class="hot" points="{none_}"/>
   <polyline class="ln" points="{const}" stroke-dasharray="7 4"/>
   <polyline class="acc" points="{zero_}" stroke-width="3"/>
-  <text class="th" x="{qx(90)}" y="{qy(T)-12}" text-anchor="middle">보상 없음 · 최대 50.4</text>
+  <text class="th" x="{qx(90)}" y="{qy(T)-12}" text-anchor="middle">보상 없음 · 최대 51.0</text>
   <text class="tm" x="{qx(90)}" y="{qy(0.25*T)-12}" text-anchor="middle">정력 장치 · 최대 12.6</text>
   <text class="ta" x="{qx(34)}" y="{qy(0)-12}">무영장력 · 0.0</text>
   <text class="tm" x="{CX0}" y="{CY1+22}">30°</text>
@@ -355,86 +370,113 @@ X = f'''
 B["X_무영장력"] = {"vb": "0 0 1080 500", "body": X}
 
 
-# ══════════════ 도면 Y — 말단 상세 ══════════════
-Y = '''
-  <text class="tb" x="40" y="34">말단 상세 — 손목에서 아크까지</text>
-  <text class="tm" x="40" y="56">Scale 1:2 · 단위 mm. 계측 경로(청록)와 용접 전류 경로(주황)가 G10 에서 완전히 끊긴다.</text>
+# ══════════════ 도면 Y — 말단 상세 (K2655-2) ══════════════
+SY = 0.78                                  # px/mm
+WX, WY = 372.0, 132.0                       # 손목 중심 (J6)
+def gz(z):                                  # micro_y 로컬 z → 도면 y
+    return WY + (97.0 + z)*SY
+BX = WX - 90.0*SY                           # 배럴 축 (오프셋 90)
 
-  <rect class="ln-b fp" x="150" y="96" width="46" height="54"/>
-  <text class="tm" x="206" y="118">전완 Ø75×t3</text>
-  <circle class="ln-b fp" cx="173" cy="176" r="26"/>
-  <circle class="acc fa" cx="173" cy="176" r="14"/>
-  <text class="ta" x="120" y="180" text-anchor="end">J6</text>
-  <circle class="ln-b fp" cx="173" cy="248" r="22"/>
-  <circle class="acc fa" cx="173" cy="248" r="11"/>
-  <text class="ta" x="126" y="252" text-anchor="end">J7</text>
-  <line class="ln-b" x1="173" y1="202" x2="173" y2="226"/>
+# 건튜브 중심선 — R136.5 × 60° 원호 + 직선 114.7
+_pts = [(0.0, 128.3)]
+for k in range(1, 13):
+    a = math.radians(60)*k/12
+    _pts.append((136.5-136.5*math.cos(a), 128.3+136.5*math.sin(a)))
+_d = (math.sin(math.radians(60)), math.cos(math.radians(60)))
+_pts.append((_pts[-1][0]+114.7*_d[0], _pts[-1][1]+114.7*_d[1]))
+NECK = [(BX+x*SY, gz(z)) for x, z in _pts]
+TIPX, TIPY = NECK[-1]
+_neck_d = " ".join(f"{x:.1f},{y:.1f}" for x, y in NECK)
 
-  <g transform="translate(173,270)">
-    <rect class="ln-b fp" x="-72" y="0" width="144" height="34"/>
-    <rect class="acc-t fn" x="-62" y="24" width="124" height="8"/>
-    <text class="ta" x="86" y="22">마이크로 X</text>
-    <rect class="ln-b fp" x="-64" y="34" width="128" height="32"/>
-    <rect class="acc-t fn" x="-54" y="56" width="108" height="8"/>
-    <text class="ta" x="86" y="58">마이크로 Y · 위빙 전담</text>
-    <text class="tm" x="86" y="76">크로스롤러 ±30, 무씰, 마찰 ≤0.10 N</text>
+Y = f'''
+  <text class="tb" x="40" y="34">말단 상세 — 손목에서 아크까지 · Lincoln Magnum PRO 550 (K2655-2)</text>
+  <text class="tm" x="40" y="56">Scale 1:1.28 · 단위 mm. 형상은 docs/K2655-2.STEP 실측이다 — 배럴 Ø36.2, 건튜브 Ø19.05 가 R136.5 로 60° 꺾인다(KP2869-60).</text>
+  <text class="tm" x="40" y="74">계측 경로(청록)와 용접 전류(주황)가 G10 에서 끊긴다. 배럴 축은 스테이지 축에서 90 mm 옆 — 그래야 손잡이·후단이 전완을 비껴간다.</text>
 
-    <rect class="hot" x="-44" y="66" width="88" height="38" style="fill:url(#hxh);stroke-width:2.8"/>
-    <text class="th" x="86" y="94">G10 절연 블록</text>
-    <text class="tm" x="86" y="112">100~300 A 를 여기서 끊는다</text>
+  <rect class="ln-b fp" x="{WX-18:.0f}" y="{WY-56:.0f}" width="36" height="42"/>
+  <text class="tm" x="{WX+30:.0f}" y="{WY-38:.0f}">전완 Ø75×t3</text>
+  <circle class="ln-b fp" cx="{WX:.0f}" cy="{WY:.0f}" r="21"/>
+  <circle class="acc fa" cx="{WX:.0f}" cy="{WY:.0f}" r="11"/>
+  <text class="ta" x="{WX-30:.0f}" y="{WY+4:.0f}" text-anchor="end">J6</text>
+  <circle class="ln-b fp" cx="{WX:.0f}" cy="{gz(-52):.0f}" r="17"/>
+  <circle class="acc fa" cx="{WX:.0f}" cy="{gz(-52):.0f}" r="9"/>
+  <text class="ta" x="{WX-26:.0f}" y="{gz(-52)+4:.0f}" text-anchor="end">J7</text>
+  <line class="ln-c" x1="{WX:.0f}" y1="{WY-70:.0f}" x2="{WX:.0f}" y2="{gz(340):.0f}"/>
 
-    <rect class="ln-b fp" x="-30" y="104" width="60" height="42"/>
-    <text class="tm" x="86" y="132">토치 클램프 · 슬립 방지 핀</text>
-    <rect class="acc fa" x="30" y="140" width="52" height="22"/>
-    <text class="ta" x="88" y="157">IMU · ICM-42688-P</text>
+  <rect class="ln-b fp" x="{WX-42:.0f}" y="{gz(-32):.0f}" width="84" height="17"/>
+  <rect class="acc-t fn" x="{WX-35:.0f}" y="{gz(-20):.0f}" width="70" height="5"/>
+  <text class="ta" x="{WX+58:.0f}" y="{gz(-24):.0f}">마이크로 X</text>
+  <rect class="ln-b fp" x="{WX-38:.0f}" y="{gz(-14):.0f}" width="76" height="16"/>
+  <rect class="acc-t fn" x="{WX-31:.0f}" y="{gz(-3):.0f}" width="62" height="5"/>
+  <text class="ta" x="{WX+58:.0f}" y="{gz(-6):.0f}">마이크로 Y · 위빙 전담</text>
+  <text class="tm" x="{WX+58:.0f}" y="{gz(9):.0f}">크로스롤러 ±30, 무씰, 마찰 ≤0.10 N</text>
 
-    <rect class="ln-b fp" x="-26" y="146" width="52" height="150"/>
-    <polygon class="ln-b fp" points="-26,296 26,296 18,336 -18,336"/>
-    <circle class="fhot" cx="0" cy="352" r="9"/>
-    <text class="th" x="24" y="358">아크</text>
-  </g>
+  <rect class="hot" x="{WX-26:.0f}" y="{gz(4):.0f}" width="52" height="15" style="fill:url(#hxh);stroke-width:2.4"/>
+  <text class="th" x="{WX+58:.0f}" y="{gz(28):.0f}">G10 절연 블록 — 여기서 전류가 끊긴다</text>
 
-  <line class="ln-b" x1="60" y1="640" x2="500" y2="640"/>
-  <rect class="ln-b" x="60" y="640" width="440" height="16" style="fill:url(#hx)"/>
-  <text class="tm" x="60" y="682">모재</text>
-  <rect class="ln-b fp" x="430" y="628" width="26" height="26"/>
-  <line class="ln-b" x1="456" y1="640" x2="530" y2="640"/>
-  <line class="ln-b" x1="530" y1="640" x2="530" y2="650"/>
-  <g class="ln-b"><line x1="516" y1="650" x2="544" y2="650"/>
-  <line x1="521" y1="658" x2="539" y2="658"/><line x1="526" y1="666" x2="534" y2="666"/></g>
-  <text class="tm" x="556" y="646">접지 클램프 — 반드시 모재에</text>
+  <rect class="ln-b fp" x="{BX-6:.0f}" y="{gz(22):.0f}" width="{WX-BX+12:.0f}" height="13"/>
+  <text class="ta" x="{BX-34:.0f}" y="{gz(26):.0f}" text-anchor="end">오프셋 브래킷 90</text>
+  <rect class="ln-b fp" x="{BX-26:.0f}" y="{gz(6):.0f}" width="52" height="40"/>
+  <text class="tm" x="{BX-34:.0f}" y="{gz(44):.0f}" text-anchor="end">새들 클램프 · 건 Y=0</text>
 
-  <path class="hot-t" stroke-dasharray="7 5" d="M 443 632 L 200 632 L 180 630 L 176 570 L 176 420"
-        marker-end="url(#ah)"/>
-  <text class="th" x="250" y="676">전류는 모재로만 돌아간다</text>
-  <line class="hot-x" x1="137" y1="340" x2="209" y2="370"/>
-  <line class="hot-x" x1="209" y1="340" x2="137" y2="370"/>
-  <text class="th" x="122" y="360" text-anchor="end">여기서 끊긴다</text>
+  <rect class="ln-b fp" x="{BX-14:.0f}" y="{gz(-114):.0f}" width="28" height="{(114+3)*SY:.0f}"/>
+  <rect class="ln-b fp" x="{BX-20:.0f}" y="{gz(3):.0f}" width="40" height="{105*SY:.0f}"/>
+  <rect class="ln-b fp" x="{BX-14:.0f}" y="{gz(108):.0f}" width="28" height="{20*SY:.0f}"/>
+  <text class="tm" x="{BX-34:.0f}" y="{gz(-100):.0f}" text-anchor="end">후단 · 케이블</text>
+  <text class="tm" x="{BX-34:.0f}" y="{gz(-84):.0f}" text-anchor="end">손목보다 17 아래</text>
+  <text class="tm" x="{BX-34:.0f}" y="{gz(80):.0f}" text-anchor="end">배럴 Ø36.2</text>
 
-  <line class="ln-t" x1="600" y1="86" x2="600" y2="700"/>
-  <text class="ta" x="640" y="112">왜 마이크로 스테이지가 관절 암 안쪽이 아니라 끝에 붙나</text>
-  <text class="tm" x="640" y="136">위빙 평면은 심에 수직인 평면인데, 손목 뒤에 달면 J5·J6·J7 자세에</text>
-  <text class="tm" x="640" y="154">따라 스테이지 축이 그 평면을 벗어난다. 토치에 직결하면 손목이</text>
-  <text class="tm" x="640" y="172">돌아갈 때 스테이지도 같이 돌아 평면이 자동으로 맞는다 —</text>
-  <text class="tm" x="640" y="190">인덱싱 마운트가 필요 없다.</text>
+  <polyline class="tb-o" points="{_neck_d}" stroke-width="{19.05*SY:.1f}"/>
+  <polyline class="tb-i" points="{_neck_d}" stroke-width="{13.5*SY:.1f}"/>
+  <text class="tm" x="{NECK[6][0]-16:.0f}" y="{NECK[6][1]+4:.0f}" text-anchor="end">건튜브 Ø19.05</text>
+  <text class="tm" x="{NECK[6][0]-16:.0f}" y="{NECK[6][1]+20:.0f}" text-anchor="end">R136.5 × 60°</text>
+  <line class="tb-o" x1="{TIPX-56*_d[0]:.1f}" y1="{TIPY-56*_d[1]:.1f}" x2="{TIPX-10*_d[0]:.1f}" y2="{TIPY-10*_d[1]:.1f}" stroke-width="{25.4*SY:.1f}"/>
+  <line class="tb-i" x1="{TIPX-52*_d[0]:.1f}" y1="{TIPY-52*_d[1]:.1f}" x2="{TIPX-12*_d[0]:.1f}" y2="{TIPY-12*_d[1]:.1f}" stroke-width="{18*SY:.1f}"/>
+  <circle class="fhot" cx="{TIPX:.0f}" cy="{TIPY:.0f}" r="7"/>
+  <text class="th" x="{TIPX+16:.0f}" y="{TIPY+5:.0f}">TCP · 아크</text>
+  <text class="tm" x="{TIPX-64:.0f}" y="{TIPY-30:.0f}" text-anchor="end">노즐 Ø25.4</text>
 
-  <text class="ta" x="640" y="236">왜 절연이 마이크로 스테이지 아래인가</text>
-  <text class="tm" x="640" y="260">G10 을 손목 위에 두면 마이크로 스테이지의 크로스롤러가 전류</text>
-  <text class="tm" x="640" y="278">경로에 남는다. 구름 접촉으로 흐르는 수백 A 는 레이스에 아크</text>
-  <text class="tm" x="640" y="296">피팅을 만들고, 그러면 마찰 0.10 N 사양이 먼저 깨진다.</text>
+  <rect class="acc fa" x="{WX+22:.0f}" y="{gz(24):.0f}" width="34" height="16"/>
+  <text class="ta" x="{WX+62:.0f}" y="{gz(46):.0f}">IMU</text>
 
-  <text class="ta" x="640" y="342">스패터 · 복사열</text>
-  <text class="tm" x="640" y="366">4G 상향에서만 스테이지가 아크 41° 원뿔 안에 들어온다. 실드는</text>
-  <text class="tm" x="640" y="384">고정부에 붙여 이동질량 1.8 kg 에 아무것도 더하지 않는다.</text>
-  <text class="tm" x="640" y="402">스케일 리드헤드는 세라믹 페이퍼로 감싸고 양압 퍼지를 건다.</text>
+  <line class="ln-d" x1="{BX:.0f}" y1="{gz(-128):.0f}" x2="{WX:.0f}" y2="{gz(-128):.0f}" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text class="tm" x="{(BX+WX)/2:.0f}" y="{gz(-136):.0f}" text-anchor="middle">90</text>
+  <line class="ln-d" x1="{WX:.0f}" y1="{TIPY-64:.0f}" x2="{TIPX:.0f}" y2="{TIPY-64:.0f}" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text class="tm" x="{(WX+TIPX)/2:.0f}" y="{TIPY-72:.0f}" text-anchor="middle">TCP 옆 오프셋 77.6</text>
 
-  <rect class="fa" x="640" y="436" width="400" height="112"/>
-  <text class="ta" x="658" y="462">이동질량 예산 ≤ 1.8 kg</text>
-  <text class="tm" x="658" y="484">토치 헤드 0.85~1.10 + 클램프·G10 0.30~0.45 + IMU 0.02</text>
-  <text class="tm" x="658" y="502">+ 상부 테이블 0.25. 케이블은 J6 고정부에서 클램프하고</text>
-  <text class="tm" x="658" y="520">서비스 루프를 남긴다 — 위빙축에서 드래그를 제거한다.</text>
+  <rect class="ln-b" x="{TIPX-150:.0f}" y="{TIPY+14:.0f}" width="300" height="14" style="fill:url(#hx)"/>
+  <path class="hot-t" stroke-dasharray="7 5" d="M {TIPX+140:.0f} {TIPY+21:.0f} L {TIPX+40:.0f} {TIPY+21:.0f} L {TIPX+6:.0f} {TIPY+10:.0f}" marker-end="url(#ah)"/>
+  <text class="th" x="{TIPX+150:.0f}" y="{TIPY+54:.0f}" text-anchor="end">전류는 모재로만 돌아간다</text>
+  <line class="hot-x" x1="{WX-30:.0f}" y1="{gz(2):.0f}" x2="{WX+30:.0f}" y2="{gz(21):.0f}"/>
+  <line class="hot-x" x1="{WX+30:.0f}" y1="{gz(2):.0f}" x2="{WX-30:.0f}" y2="{gz(21):.0f}"/>
+
+  <line class="ln-t" x1="660" y1="86" x2="660" y2="620"/>
+  <text class="ta" x="700" y="112">왜 90 mm 인가 — 간섭 검사에서 역산했다</text>
+  <text class="tm" x="700" y="136">배럴을 스테이지 축에 그대로 두면 손잡이 243 mm 와 후단이 손목·전완을</text>
+  <text class="tm" x="700" y="154">관통한다. 옆으로 밀어야 하는데, J6·J7 을 전 범위로 훑으며 건과 전완·손목·</text>
+  <text class="tm" x="700" y="172">스테이지의 최소 거리를 재면 이렇게 나온다.</text>
+  <text class="tm" x="700" y="196">    60 mm → 1.9 · 70 mm → 1.5 · 80 mm → 5.1 · <tspan class="ta">90 mm → 14.6</tspan></text>
+  <text class="tm" x="700" y="218">80 mm 까지는 스치고 90 mm 에서 처음 여유가 생긴다. 대신 브래킷이</text>
+  <text class="tm" x="700" y="236">캔틸레버가 되어 마이크로 스테이지에 1.59 N·m 편심 모멘트를 준다.</text>
+
+  <text class="ta" x="700" y="282">쌓는 순서는 그대로다</text>
+  <text class="tm" x="700" y="306">마이크로 스테이지가 손목 아래라야 J5·J6·J7 이 돌 때 위빙 평면이 자동</text>
+  <text class="tm" x="700" y="324">정렬되고, G10 이 스테이지 아래라야 수백 A 가 크로스롤러의 구름 접촉을</text>
+  <text class="tm" x="700" y="342">타지 않는다. 페이로드가 바뀌어도 이 순서는 바뀌지 않는다.</text>
+
+  <text class="ta" x="700" y="388">550 A 건인데 헤드는 1 kg 이다</text>
+  <text class="tm" x="700" y="412">Lincoln 은 건 단품 무게를 공개하지 않는다. 형상과 재질로 역산하면</text>
+  <text class="tm" x="700" y="430">배럴 셸 91 + 도체관 108 + 건튜브 262 + 노즐 105 + 나머지 440 = 1,006 g.</text>
+  <text class="tm" x="700" y="448">무게가 케이블에 있기 때문이고, 그 케이블은 §6 대로 외부 지지한다.</text>
+
+  <rect class="fa" x="700" y="482" width="536" height="112"/>
+  <text class="ta" x="718" y="508">이동질량 예산 ≤ 1.8 kg</text>
+  <text class="tm" x="718" y="530">K2655-2 헤드 1.006 + G10 0.10 + 오프셋 브래킷·클램프 0.25</text>
+  <text class="tm" x="718" y="548">+ IMU 0.02 + 상부 테이블 0.25 = <tspan class="ta">1.63 kg</tspan></text>
+  <text class="tm" x="718" y="570">케이블은 클램프 뒤에서 잡고 서비스 루프를 남긴다 — 위빙축에서</text>
+  <text class="tm" x="718" y="588">드래그를 제거한다.</text>
 '''
-B["Y_말단상세"] = {"vb": "0 0 1080 706", "body": Y}
+B["Y_말단상세"] = {"vb": "0 0 1260 660", "body": Y}
 
 
 json.dump(B, open(os.path.join(HERE, "_bodies3.json"), "w", encoding="utf-8"),
