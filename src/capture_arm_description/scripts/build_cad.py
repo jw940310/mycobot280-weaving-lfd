@@ -4,6 +4,7 @@
   python3 build_cad.py            # 전부
   python3 build_cad.py --no-scad  # OpenSCAD 재렌더 건너뛰고 조립만
   python3 build_cad.py --sweep    # 간섭 스윕까지
+  python3 build_cad.py --asm      # 링크 메시를 한 파일로 합친다
 
 설계 흐름이 한 방향이다. cad/params.scad 가 치수 정본이고, cad/*.scad 가
 부품 하나하나를, 이 파일의 ASM 표가 조립을 정한다. 질량·관성은 손으로 적지
@@ -473,12 +474,57 @@ def fk(q):
 TCP_IN_MY = np.array([77.6, 0.0, 303.9])       # K2655-2 실측 (docs/K2655-2.STEP)
 
 
+# ── 조립품 단일 STL ──────────────────────────────────────────────
+def write_assembly(out, pose="", coarse=False):
+    """링크 메시 10 개를 한 자세로 놓고 한 파일에 합친다.
+
+    조립 정본은 URDF 다 — STL 은 관절을 담지 못하니 이건 한 자세의 스냅샷일
+    뿐이고, 파생물이라 커밋하지 않는다. 뷰어에 통째로 던져 보거나 형상을
+    남에게 보낼 때 쓴다.
+    """
+    q = [0.0] * 9
+    if pose:
+        v = [float(x) for x in pose.replace(" ", "").split(",") if x != ""]
+        if len(v) != 9:
+            raise SystemExit("--pose 는 값 9 개다: J1..J7[deg],X[mm],Y[mm]")
+        q = [math.radians(x) for x in v[:7]] + v[7:]
+    src = os.path.join(MESH, "collision") if coarse else MESH
+    F = fk(q)
+    tris, per = [], []
+    for lk in LINKS:
+        t = read_stl(os.path.join(src, lk + ".stl")) * 1000.0      # m → mm
+        R, o = F[lk]
+        tris.append(t @ R.T + o)
+        per.append((lk, len(t)))
+    allt = np.vstack(tris)
+    n = write_stl(out, allt / 1000.0, b"capture_arm assembly")
+    R, o = F["micro_y"]
+    tcp = R @ TCP_IN_MY + o
+    print(f"조립품 {n} 삼각형 → {out}")
+    print("  " + " · ".join(f"{k} {c}" for k, c in per))
+    print(f"  자세 J1..J7 [deg] + X,Y [mm] = "
+          f"{[round(math.degrees(x), 1) for x in q[:7]] + [round(x, 1) for x in q[7:]]}")
+    print(f"  TCP  ({tcp[0]:+.1f}, {tcp[1]:+.1f}, {tcp[2]:+.1f}) mm  "
+          f"단위 = m (URDF 와 동일)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-scad", action="store_true", help="부품 재렌더 생략")
     ap.add_argument("--force", action="store_true", help="전부 재렌더")
     ap.add_argument("--sweep", action="store_true", help="간섭 스윕")
+    ap.add_argument("--asm", nargs="?", const="", metavar="OUT.stl",
+                    help="링크 메시를 한 파일로 합친다 (기본 meshes/parts/assembly.stl)")
+    ap.add_argument("--pose", default="", metavar="J1..J7,X,Y",
+                    help="--asm 자세. 관절 [deg], 마이크로 [mm]. 기본 전부 0")
+    ap.add_argument("--coarse", action="store_true",
+                    help="--asm 에 간이 메시를 쓴다 (6 천 삼각형, 뷰어용)")
     args = ap.parse_args()
+
+    if args.asm is not None:
+        write_assembly(args.asm or os.path.join(PARTS, "assembly.stl"),
+                       args.pose, args.coarse)
+        return
     os.makedirs(PARTS, exist_ok=True)
 
     # ── 1. 부품 렌더 ──────────────────────────────────────────────
