@@ -7,9 +7,9 @@
 
 | 파일 | 자세 J1..J7 [deg] | 삼각형 | 용도 |
 |---|---|---|---|
-| `assembly.stl` | 전부 0 (원점) | 339,247 | 전체 해상도 |
-| `assembly_coarse.stl` | 전부 0 (원점) | 6,387 | 뷰어·미리보기 (312 KB) |
-| `assembly_work.stl` | 0, −35, 0, 70, 0, 25, 0 | 339,247 | 작업 자세 예시 |
+| `assembly.stl` | 전부 0 (원점) | 320,169 | 전체 해상도 |
+| `assembly_coarse.stl` | 전부 0 (원점) | 6,202 | 뷰어·미리보기 (303 KB) |
+| `assembly_work.stl` | 0, −35, 0, 70, 0, 25, 0 | 320,169 | 작업 자세 예시 |
 
 단위는 m 로 URDF 와 같다. 원점 자세 TCP 는 (0.0776, 0, 1.4859) m 이고
 `check_urdf` 로 검증한 값과 일치한다.
@@ -18,6 +18,7 @@
 
     python3 build_cad.py --asm                                    # 원점, 위 표 1행
     python3 build_cad.py --asm OUT.stl --coarse                   # 간이 메시
-    python3 build_cad.py --asm OUT.stl --pose 0,-35,0,70,0,25,0,0,0
+    python3 build_cad.py --asm OUT.stl --pose 0,-35,0,70,0,25,0
 
-`--pose` 는 값 9 개다: 관절 J1..J7 [deg] + 마이크로 스테이지 X, Y [mm].
+`--pose` 는 값 7 개다: 관절 J1..J7 [deg]. 위빙 마이크로 스테이지는 REV 2 에서
+뺐다 — 위빙은 재생 로봇이 만들고 캡처 리그는 재기만 한다.

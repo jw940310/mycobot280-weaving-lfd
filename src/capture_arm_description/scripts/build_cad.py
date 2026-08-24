@@ -56,7 +56,7 @@ P = load_params()
 CARTS = {"A": P["CART_A"], "B": P["CART_B"], "C": P["CART_C"], "D": P["CART_D"]}
 L1, L2, L3 = P["L1"], P["L2"], P["L3"]
 J3_Z, J5_Z, J7_Z = P["J3_Z"], P["J5_Z"], P["J7_Z"]
-MX_Z, MY_Z = P["MX_Z"], P["MY_Z"]
+END_Z = P["END_Z"]
 GUN_OFF = P["GUN_OFF"]
 
 # ── 재료 [g/cm^3] ────────────────────────────────────────────────
@@ -106,13 +106,7 @@ BODY_PARTS = [
     ("G6", None, "steel",  "J4 중력보상 캠 (프로파일 역산)"),
     ("G7", None, "17-4ph", "머신드 코일 스프링 (FARO 방식 · 미장착)"),
     ("G8", None, "steel",  "케이블 아이들러 풀리"),
-    ("E1", None, "al7075", "J7 플랜지 = 마이크로 X 베이스"),
-    ("E2", None, "steel",  "크로스롤러 레일 · X"),
-    ("E3", None, "al7075", "마이크로 X 캐리지"),
-    ("E4", None, "steel",  "위빙 볼스크류 · X"),
-    ("E5", None, "steel",  "크로스롤러 레일 · Y"),
-    ("E6", None, "al7075", "마이크로 Y 캐리지 (이동질량 본체)"),
-    ("E7", None, "steel",  "위빙 볼스크류 · Y"),
+    ("E1", None, "al7075", "J7 플랜지 + 페디스털"),
     ("E8", None, "g10",    "G10 절연 블록"),
     ("E9", None, "al7075", "오프셋 브래킷 (Z 형) + 칼라 반쪽"),
     ("E10", None, "al7075", "클램프 캡"),
@@ -193,7 +187,7 @@ J5_SHAFT_TIP = (L3 - J5_Z) - SH_C
 T6_LO = J5_SHAFT_TIP - FO_H
 T4_LEN = T6_LO + FO_SL * 0.62 - T4_LO
 
-# 토치: 건 프레임 → micro_y 프레임. y_g→−z_a, z_g→x_a, x_g→−y_a
+# 토치: 건 프레임 → torch_mount 프레임. y_g→−z_a, z_g→x_a, x_g→−y_a
 GUN_R = np.array([[0., 0., 1.], [-1., 0., 0.], [0., -1., 0.]])
 
 ASM = []
@@ -264,28 +258,20 @@ put("S4", None, "link6", [])
 put_group(rotor("C", False), "link6", [("t", [0, -cC[1] / 2, 0]), ("r", [-90, 0, 0])])
 put_group(stator("D"), "link6", [("t", [0, 0, J7_Z - cD[1]])])
 
-# link7 (J7 출력 + 마이크로 X 고정부) ─────────────────────────
+# link7 (J7 출력) ────────────────────────────────────────────
 put_group(rotor("D", True), "link7", [("t", [0, 0, -cD[1]])])
 put("E1", None, "link7", [])
-for sy in (-1, 1):
-    put("E2", None, "link7", [("t", [0, sy * 24, 15])])
-put("E4", None, "link7", [("t", [-(P["MST_W"] - 10) / 2, 0, 19]), ("r", [0, 90, 0])])
 
-# micro_x ─────────────────────────────────────────────────────
-put("E3", None, "micro_x", [("t", [0, 0, 0])])
-for sx in (-1, 1):
-    put("E5", None, "micro_x", [("t", [sx * 20, 0, 12]), ("r", [0, 0, 90])])
-put("E7", None, "micro_x", [("t", [0, -(P["MST_D"] - 10) / 2, 6]), ("r", [-90, 0, 0])])
-
-# micro_y (원점 = 배럴 축) ────────────────────────────────────
-put("E6", None, "micro_y", [("t", [0, 0, -12])])
-put("E8", None, "micro_y", [("t", [0, 0, 0])])
-put("E9", None, "micro_y", [])
-put("E10", None, "micro_y", [])
-put("E12", None, "micro_y", [("t", [42, 0, 30])])
+# torch_mount (link7 에 END_Z 로 고정 · 원점 = 배럴 축) ───────────
+# 예전 micro_y 프레임과 같은 자리다. 스테이지를 빼면서 그 39 mm 를 E1
+# 페디스털이 채웠으므로 토치는 한 밀리도 움직이지 않았다.
+put("E8", None, "torch_mount", [])
+put("E9", None, "torch_mount", [])
+put("E10", None, "torch_mount", [])
+put("E12", None, "torch_mount", [("t", [42, 0, 30])])
 
 LINKS = ["base", "link1", "link2", "link3", "link4", "link5", "link6", "link7",
-         "micro_x", "micro_y"]
+         "torch_mount"]
 
 # URDF 체인 (관절 오프셋). 롤 축 방향 재분할은 기구학을 바꾸지 않는다.
 CHAIN = [("base", None, [0, 0, 0]),
@@ -296,8 +282,7 @@ CHAIN = [("base", None, [0, 0, 0]),
          ("link5", ("z",), [0, 0, L3 - J5_Z]),
          ("link6", ("y",), [0, 0, J5_Z]),
          ("link7", ("z",), [0, 0, J7_Z]),
-         ("micro_x", ("px",), [0, 0, MX_Z]),
-         ("micro_y", ("py",), [0, 0, MY_Z])]
+         ("torch_mount", None, [0, 0, END_Z])]
 
 
 # ── STL 입출력 ───────────────────────────────────────────────────
@@ -522,7 +507,7 @@ def render(pid, size, force=False):
 
 # ── 순기구학 ─────────────────────────────────────────────────────
 def fk(q):
-    """q = J1..J7 [rad] + micro X,Y [mm]. 링크별 (R, t) [mm]."""
+    """q = J1..J7 [rad]. 링크별 (R, t) [mm]."""
     R, t = np.eye(3), np.zeros(3)
     out, qi = {}, 0
     for name, jt, off in CHAIN:
@@ -542,7 +527,7 @@ def fk(q):
     return out
 
 
-TCP_IN_MY = np.array([77.6, 0.0, 303.9])       # K2655-2 실측 (docs/K2655-2.STEP)
+TCP_IN_MOUNT = np.array([77.6, 0.0, 303.9])    # K2655-2 실측 (docs/K2655-2.STEP)
 
 
 # ── 조립품 단일 STL ──────────────────────────────────────────────
@@ -554,12 +539,12 @@ def write_assembly(out, pose="", coarse=False):
     있어서 meshes/assembly/ 에 커밋해 둔다. 자세를 바꾸면 다시 만들어야
     한다 — 파일이 스스로 움직이지 않는다.
     """
-    q = [0.0] * 9
+    q = [0.0] * 7
     if pose:
         v = [float(x) for x in pose.replace(" ", "").split(",") if x != ""]
-        if len(v) != 9:
-            raise SystemExit("--pose 는 값 9 개다: J1..J7[deg],X[mm],Y[mm]")
-        q = [math.radians(x) for x in v[:7]] + v[7:]
+        if len(v) != 7:
+            raise SystemExit("--pose 는 값 7 개다: J1..J7 [deg]")
+        q = [math.radians(x) for x in v]
     src = os.path.join(MESH, "collision") if coarse else MESH
     os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
     F = fk(q)
@@ -571,12 +556,11 @@ def write_assembly(out, pose="", coarse=False):
         per.append((lk, len(t)))
     allt = np.vstack(tris)
     n = write_stl(out, allt / 1000.0, b"capture_arm assembly")
-    R, o = F["micro_y"]
-    tcp = R @ TCP_IN_MY + o
+    R, o = F["torch_mount"]
+    tcp = R @ TCP_IN_MOUNT + o
     print(f"조립품 {n} 삼각형 → {out}")
     print("  " + " · ".join(f"{k} {c}" for k, c in per))
-    print(f"  자세 J1..J7 [deg] + X,Y [mm] = "
-          f"{[round(math.degrees(x), 1) for x in q[:7]] + [round(x, 1) for x in q[7:]]}")
+    print(f"  자세 J1..J7 [deg] = {[round(math.degrees(x), 1) for x in q]}")
     print(f"  TCP  ({tcp[0]:+.1f}, {tcp[1]:+.1f}, {tcp[2]:+.1f}) mm  "
           f"단위 = m (URDF 와 동일)")
 
@@ -588,8 +572,8 @@ def main():
     ap.add_argument("--sweep", action="store_true", help="간섭 스윕")
     ap.add_argument("--asm", nargs="?", const="", metavar="OUT.stl",
                     help="링크 메시를 한 파일로 합친다 (기본 meshes/assembly/assembly.stl)")
-    ap.add_argument("--pose", default="", metavar="J1..J7,X,Y",
-                    help="--asm 자세. 관절 [deg], 마이크로 [mm]. 기본 전부 0")
+    ap.add_argument("--pose", default="", metavar="J1..J7",
+                    help="--asm 자세. 관절 7개 [deg]. 기본 전부 0")
     ap.add_argument("--coarse", action="store_true",
                     help="--asm 에 간이 메시를 쓴다 (6 천 삼각형, 뷰어용)")
     args = ap.parse_args()
@@ -643,12 +627,12 @@ def main():
         # 적분이 그 면의 유량을 두 번 세서 부피가 부풀고, 유효밀도 = 질량/부피
         # 가 물리적이지 않은 값이 된다 (노즐이 구리인데 3.7 g/cm³ 로 나왔다).
         tri, _ = drop_internal_faces(read_stl(f))
-        tri = tri @ GUN_R.T + np.array([-GUN_OFF, 0, 0])     # 건 → micro_y 프레임
+        tri = tri @ GUN_R.T + np.array([-GUN_OFF, 0, 0])     # 건 → torch_mount 프레임
         vol, cen, I0 = mass_props(tri)
         PROP[(f"K{k+1}", None)] = dict(tri=tri, vol=vol, cen=cen, I0=I0, mat="torch",
                                        name=nm, mass=kg, note=mat)
         torch_parts.append(f"K{k+1}")
-        put(f"K{k+1}", None, "micro_y", [], nm)
+        put(f"K{k+1}", None, "torch_mount", [], nm)
 
     global TORCH_CG
     tm_, tc_ = 0.0, np.zeros(3)
@@ -657,7 +641,7 @@ def main():
         tm_ += p_["mass"]; tc_ += p_["mass"] * p_["cen"]
     TORCH_CG = tc_ / tm_
     print(f"  페이로드 {tm_:.3f} kg · 중심 ({TORCH_CG[0]:+.0f},{TORCH_CG[1]:+.0f},"
-          f"{TORCH_CG[2]:+.0f}) mm (micro_y 프레임) · 솔리드 {len(torch_parts)}개")
+          f"{TORCH_CG[2]:+.0f}) mm (토치 프레임) · 솔리드 {len(torch_parts)}개")
 
     # ── 4. 캠 프로파일 역산 (질량이 정해진 뒤) ───────────────────
     def beyond(links):
@@ -681,13 +665,13 @@ def main():
 
     LINK_OFF = offsets_from("link2")
     m2, c2 = beyond(["link2", "link3", "link4", "link5", "link6", "link7",
-                     "micro_x", "micro_y"])
+                     "torch_mount"])
     m2 += TORCH_KG
-    c2 = (c2 * (m2 - TORCH_KG) + TORCH_KG * (LINK_OFF["micro_y"] + TORCH_CG)) / m2
+    c2 = (c2 * (m2 - TORCH_KG) + TORCH_KG * (LINK_OFF["torch_mount"] + TORCH_CG)) / m2
     LINK_OFF = offsets_from("link4")
-    m4, c4 = beyond(["link4", "link5", "link6", "link7", "micro_x", "micro_y"])
+    m4, c4 = beyond(["link4", "link5", "link6", "link7", "torch_mount"])
     m4 += TORCH_KG
-    c4 = (c4 * (m4 - TORCH_KG) + TORCH_KG * (LINK_OFF["micro_y"] + TORCH_CG)) / m4
+    c4 = (c4 * (m4 - TORCH_KG) + TORCH_KG * (LINK_OFF["torch_mount"] + TORCH_CG)) / m4
 
     g = 9.80665
 
@@ -775,9 +759,9 @@ def main():
     ddir = os.path.join(MESH, "collision")
     os.makedirs(ddir, exist_ok=True)
     dtot = 0
-    budget = {"micro_y": 2200, "link1": 700, "link2": 520, "link3": 620,
-              "link4": 520, "link5": 620, "link6": 420, "link7": 380,
-              "micro_x": 300, "base": 480}
+    budget = {"torch_mount": 2200, "link1": 700, "link2": 520, "link3": 620,
+              "link4": 520, "link5": 620, "link6": 420, "link7": 420,
+              "base": 480}
     for lk in LINKS:
         tri = read_stl(os.path.join(MESH, lk + ".stl")) * 1000.0
         d = decimate_to(tri, budget[lk])
@@ -810,8 +794,8 @@ def main():
          f"{J5_Z:.0f} vs {cC[0]/2+6:.0f} mm"),
         ("상완 튜브 자유장 > 0", T1_LEN > 40, f"{T1_LEN:.0f} mm"),
         ("전완 튜브 자유장 > 0", T4_LEN > 40, f"{T4_LEN:.0f} mm"),
-        ("배럴이 마이크로 캐리지를 안 문다", GUN_OFF - 18.1 > P["MST_W"] / 2,
-         f"{GUN_OFF-18.1:.0f} vs {P['MST_W']/2:.0f} mm"),
+        ("배럴이 페디스털을 안 문다", GUN_OFF - 18.1 > P["EP_W"] / 2,
+         f"{GUN_OFF-18.1:.0f} vs {P['EP_W']/2:.0f} mm"),
     ]
     nbad = 0
     for name, good, detail in rules:
@@ -860,7 +844,7 @@ def main():
     dims = ['<?xml version="1.0"?>',
             "<!-- 자동 생성 — cad/params.scad 의 값을 m 단위로 옮긴 것. -->",
             '<robot xmlns:xacro="http://www.ros.org/wiki/xacro">']
-    for k in ("L1", "L2", "L3", "J3_Z", "J5_Z", "J7_Z", "MX_Z", "MY_Z"):
+    for k in ("L1", "L2", "L3", "J3_Z", "J5_Z", "J7_Z", "END_Z"):
         dims.append(f'  <xacro:property name="{k}" value="{P[k]/1000:.4f}"/>')
     dims.append("</robot>")
     open(os.path.join(PKG, "urdf", "generated_dims.xacro"), "w",
@@ -868,16 +852,16 @@ def main():
 
     # ── 8. 검증 ──────────────────────────────────────────────────
     print("── 검증 ──")
-    F = fk([0.0] * 9)
-    Rm, tm = F["micro_y"]
-    tcp = tm + Rm @ TCP_IN_MY
+    F = fk([0.0] * 7)
+    Rm, tm = F["torch_mount"]
+    tcp = tm + Rm @ TCP_IN_MOUNT
     wrist = F["link6"][1]
     L4 = np.linalg.norm(tcp - wrist)
     # 최대 도달은 손목을 돌려 TCP 를 전완 연장선에 올렸을 때다. 영점 자세는
     # 토치가 전완과 동축이라 옆 오프셋만큼 짧게 나온다.
     reach = max(np.linalg.norm(
-        (lambda G: G["micro_y"][1] + G["micro_y"][0] @ TCP_IN_MY - G["link2"][1])(
-            fk([0, 0, 0, 0, 0, math.radians(a), 0, 0, 0])))
+        (lambda G: G["torch_mount"][1] + G["torch_mount"][0] @ TCP_IN_MOUNT
+         - G["link2"][1])(fk([0, 0, 0, 0, 0, math.radians(a), 0])))
         for a in np.linspace(-30, 30, 601))
     reach0 = np.linalg.norm(tcp - F["link2"][1])
     ok = True
@@ -893,13 +877,7 @@ def main():
     chk("어깨→TCP 최대 도달", reach, 1293.3, 1.0, "mm")
     print(f"       (영점 자세에서는 {reach0:.1f} mm — 토치가 전완과 동축이라 짧다)")
     chk("TCP 옆 오프셋", tcp[0] - wrist[0], 77.6, 0.2, "mm")
-    chk("J6→마이크로 Y 스택", tm[2] - wrist[2], 97.0, 0.2, "mm")
-    F30 = fk([0, 0, 0, 0, 0, 0, 0, 30.0, 30.0])
-    dx = F30["micro_x"][1] - F["micro_x"][1]
-    dy = F30["micro_y"][1] - F["micro_y"][1] - dx
-    chk("마이크로 X 스트로크", np.linalg.norm(dx), 30.0, 1e-6, "mm")
-    chk("마이크로 Y 스트로크", np.linalg.norm(dy), 30.0, 1e-6, "mm")
-    chk("마이크로 축 직교 (내적)", float(dx @ dy), 0.0, 1e-9)
+    chk("J6→토치 마운트 스택", tm[2] - wrist[2], 97.0, 0.2, "mm")
     nbad_I = 0
     for lk in LINKS:
         w = np.linalg.eigvalsh(LINKM[lk]["I"])
@@ -909,8 +887,8 @@ def main():
     ok &= nbad_I == 0
     print(f"  [{'OK ' if not nbad_I else '실패'}] 관성 텐서 물리성          "
           f"{len(LINKS)}개 링크 · 비물리 {nbad_I}건")
-    print(f"  참고 · 총질량 {tot:.2f} kg · 이동질량(micro_y) "
-          f"{LINKM['micro_y']['mass']:.2f} kg")
+    print(f"  참고 · 총질량 {tot:.2f} kg · 손목 이후 "
+          f"{sum(LINKM[k]['mass'] for k in ('link6','link7','torch_mount')):.2f} kg")
     return 0 if ok else 1
 
 
@@ -927,13 +905,13 @@ TORCH_SOLIDS = [
     ("배럴 + 핸들 (Ø36.2 × 243)",       "유리섬유 나일론 + 구리", 0.435),
     ("디퓨저 · 콘택트팁 홀더",           "황동", 0.173),
 ]
-TORCH_CG = np.array([88.0, 0.0, 120.0])   # micro_y 프레임 [mm] — 아래에서 갱신
+TORCH_CG = np.array([88.0, 0.0, 120.0])   # torch_mount 프레임 [mm] — 아래에서 갱신
 
 
 def interference(step=10, jstep=20, sub=4):
     """J6 × J7 스윕에서 페이로드와 팔 링크 사이 최소 거리 [mm].
 
-    인접 링크는 관절에서 당연히 맞닿으므로 대상은 페이로드(micro_x·micro_y)와
+    인접 링크는 관절에서 당연히 맞닿으므로 대상은 페이로드(torch_mount)와
     떨어진 링크(상완·전완·손목 주철)뿐이다. 감축된 충돌 메시로 재면 정점
     클러스터링 오차 ±cell 이 그대로 섞이므로 표시용 원본 해상도를 쓴다.
     """
@@ -946,12 +924,12 @@ def interference(step=10, jstep=20, sub=4):
 
     tg = ["link3", "link4", "link5"]
     V = {t: load(t) for t in tg}
-    Pm = {"micro_x": load("micro_x"), "micro_y": load("micro_y", sub)}
+    Pm = {"torch_mount": load("torch_mount", sub)}
     out, worst = [], (1e9, None, None)
     for j6 in range(-120, 121, step):
         d = {t: 1e9 for t in tg}
         for j7 in range(-180, 180, jstep):
-            F = fk([0, 0, 0, 0, 0, math.radians(j6), math.radians(j7), 0, 0])
+            F = fk([0, 0, 0, 0, 0, math.radians(j6), math.radians(j7)])
             A = np.vstack([v @ F[k][0].T + F[k][1] for k, v in Pm.items()])
             for t in tg:
                 q = cKDTree(V[t] @ F[t][0].T + F[t][1]).query(A, k=1)[0].min()

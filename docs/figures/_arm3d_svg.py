@@ -3,7 +3,7 @@
 
 이제 형상은 파라메트릭 근사가 아니라 실제 부품 조립 결과다.
 capture_arm_description/meshes/collision/*.stl 은 build_cad.py 가 부품 STL
-145점을 링크별로 합친 뒤 정점 클러스터링으로 줄인 간이 메시이고, URDF 의
+137점을 링크별로 합친 뒤 정점 클러스터링으로 줄인 간이 메시이고, URDF 의
 충돌체와 같은 파일이다. 래스터를 붙이지 않는 이유는 문서 전체가 테마 토큰을
 따라야 하기 때문 — 면은 --panel 불투명으로 깔고 그 위에 --ink 를 램버트
 계수만큼 덮으므로 다크 모드에서도 읽힌다.
@@ -28,8 +28,8 @@ B = json.load(open(os.path.join(HERE, "_bodies3.json"), encoding="utf-8"))
 # 링크 재질 — ink 를 얼마나 더 덮을지, accent 를 쓸지
 MAT = {"base": (0.06, False), "link1": (0.10, False), "link2": (0.28, False),
        "link3": (0.10, False), "link4": (0.28, False), "link5": (0.10, False),
-       "link6": (0.10, False), "link7": (0.00, True), "micro_x": (0.00, True),
-       "micro_y": (0.20, False)}
+       "link6": (0.10, False), "link7": (0.00, True),
+       "torch_mount": (0.20, False)}
 MESHES = {lk: BC.read_stl(os.path.join(BC.MESH, "collision", lk + ".stl")) * 1000.0
           for lk in BC.LINKS}
 
@@ -123,8 +123,8 @@ VZ = View(6, -60).fit(Z_PARTS, 790, 150, 872, 470)
 
 ntri = sum(len(t) for _, t in Z_PARTS)
 body = f'''
-  <text class="tb" x="40" y="34">조립품 — 부품 145점 · 링크 10개 · 관절 9축</text>
-  <text class="tm" x="40" y="56">파라메트릭 근사가 아니라 부품 STL 을 조립한 결과다. 카트리지 4사이즈 · 듀얼 소켓 3개 · CFRP 튜브 2본 · 캠 2개 · 마이크로 스테이지 2축,</text>
+  <text class="tb" x="40" y="34">조립품 — 부품 137점 · 링크 9개 · 관절 7축</text>
+  <text class="tm" x="40" y="56">파라메트릭 근사가 아니라 부품 STL 을 조립한 결과다. 카트리지 4사이즈 · 듀얼 소켓 3개 · CFRP 튜브 2본 · 캠 2개 · 강체 토치 마운트,</text>
   <text class="tm" x="40" y="74">그리고 사용자 STEP 을 직접 테셀레이트한 K2655-2. 도면은 URDF 충돌체와 같은 간이 메시({ntri:,} 삼각형)를 쓴다.</text>
 
   <text class="ta" x="40" y="112">작업 자세 — J2 56° · J4 67° · J6 −28°</text>

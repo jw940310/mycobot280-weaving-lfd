@@ -66,8 +66,7 @@
   <xacro:shell name="link5"   mat="alu">   <xacro:inertial_link5/></xacro:shell>
   <xacro:shell name="link6"   mat="alu">   <xacro:inertial_link6/></xacro:shell>
   <xacro:shell name="link7"   mat="accent"><xacro:inertial_link7/></xacro:shell>
-  <xacro:shell name="micro_x" mat="accent"><xacro:inertial_micro_x/></xacro:shell>
-  <xacro:shell name="micro_y" mat="torch"> <xacro:inertial_micro_y/></xacro:shell>
+  <xacro:shell name="torch_mount" mat="torch"><xacro:inertial_torch_mount/></xacro:shell>
 
   <!-- ═══════════ 계측 관절 7축 ═══════════
        가동 범위는 §3 표 그대로. 영점 = 완전 신장 연직.
@@ -125,38 +124,32 @@
     <limit lower="-3.14159" upper="3.14159" effort="${eff}" velocity="${vel}"/>
   </joint>
 
-  <!-- ═══════════ 마이크로 스테이지 2축 — 위빙 전담 ═══════════
-       ±30 mm 크로스롤러. Y 가 위빙축이고 X 는 진행 미세다.
-       스테이지가 토치에 직결되어 있어 손목이 돌면 위빙 평면도 따라 돈다. -->
-  <joint name="micro_x" type="prismatic">
-    <parent link="link7"/><child link="micro_x"/>
-    <origin xyz="0 0 ${MX_Z}" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit lower="-0.030" upper="0.030" effort="10" velocity="0.5"/>
-  </joint>
-
-  <joint name="micro_y" type="prismatic">
-    <parent link="micro_x"/><child link="micro_y"/>
-    <origin xyz="0 0 ${MY_Z}" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit lower="-0.030" upper="0.030" effort="10" velocity="0.5"/>
+  <!-- ═══════════ 토치 마운트 (고정) ═══════════
+       위빙 마이크로 스테이지 2축이 있던 자리다. 위빙은 캡처 리그가 아니라
+       재생 로봇이 만든다 — 스키마 v1 은 TCP 포즈 8열뿐이고
+       weave_params.extract() 가 궤적에서 위빙을 되뽑으므로 주입할 이유가
+       없었다. 스테이지가 쓰던 39 mm 는 E1 페디스털이 강체로 채웠고,
+       그래서 이 관절을 없애도 TCP 는 한 밀리도 움직이지 않는다. -->
+  <joint name="torch_mount_joint" type="fixed">
+    <parent link="link7"/><child link="torch_mount"/>
+    <origin xyz="0 0 ${END_Z}" rpy="0 0 0"/>
   </joint>
 
   <!-- ═══════════ 계측 프레임 ═══════════ -->
   <!-- TCP = K2655-2 의 와이어 출구. docs/K2655-2.STEP 실측으로 배럴 축 기준
        (167.6, 0, 303.9) mm, 노즐이 배럴 축에서 60° (카탈로그 KP2869-60).
-       micro_y 프레임 원점이 배럴 축이라 옆 오프셋은 167.6 − 90 = 77.6 mm 다.
+       torch_mount 프레임 원점이 배럴 축이라 옆 오프셋은 167.6 − 90 = 77.6 mm 다.
        +Z 가 노즐이 향하는 방향이며 궤적 스키마 v1 의 pose 원점이다. -->
   <link name="torch_tcp"/>
   <joint name="torch_tcp_joint" type="fixed">
-    <parent link="micro_y"/><child link="torch_tcp"/>
+    <parent link="torch_mount"/><child link="torch_tcp"/>
     <origin xyz="0.0776 0 0.3039" rpy="0 1.04720 0"/>
   </joint>
 
-  <!-- IMU — 자세 제2트랙. 이동질량(micro_y)에 함께 실린다. -->
+  <!-- IMU — 자세 제2트랙. 토치와 같은 강체에 실린다. -->
   <link name="imu_link"/>
   <joint name="imu_joint" type="fixed">
-    <parent link="micro_y"/><child link="imu_link"/>
+    <parent link="torch_mount"/><child link="imu_link"/>
     <origin xyz="0.042 0 0.030" rpy="0 0 0"/>
   </joint>
 

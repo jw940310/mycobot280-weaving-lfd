@@ -7,6 +7,5 @@
   <xacro:property name="J3_Z" value="0.0450"/>
   <xacro:property name="J5_Z" value="0.0500"/>
   <xacro:property name="J7_Z" value="0.0580"/>
-  <xacro:property name="MX_Z" value="0.0150"/>
-  <xacro:property name="MY_Z" value="0.0240"/>
+  <xacro:property name="END_Z" value="0.0390"/>
 </robot>

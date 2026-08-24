@@ -56,12 +56,6 @@ module render_part(p, s) {
   else if (p=="G8") g8_idler();
   // ── 엔드 이펙터 ──
   else if (p=="E1") e1_j7_flange();
-  else if (p=="E2") e2_x_rail();
-  else if (p=="E3") e3_x_carriage();
-  else if (p=="E4") e4_x_screw();
-  else if (p=="E5") e5_y_rail();
-  else if (p=="E6") e6_y_carriage();
-  else if (p=="E7") e7_y_screw();
   else if (p=="E8") e8_g10_block();
   else if (p=="E9") e9_offset_bracket();
   else if (p=="E10") e10_clamp_cap();

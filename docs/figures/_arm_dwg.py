@@ -186,7 +186,7 @@ grid += "".join(f'<line class="ln-t" x1="{X0}" y1="{py(f)}" x2="{X1}" y2="{py(f)
 
 V = f'''
   <text class="tb" x="40" y="34">위빙 대역 공진이 작업 반경을 자른다</text>
-  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)과 마이크로 스테이지가 들어간 값이다.</text>
+  <text class="tm" x="40" y="56">손목 이후 질량 예산 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)이 들어간 값이다. REV 2 실측은 2.85 kg 이라 여유가 있다.</text>
   <text class="tm" x="40" y="74">기준선 21 Hz 는 위빙 사양 0.5~3 Hz 에서 weave_params.extract() 진폭 오차 2 % 로 역산한 값 — 결정 근거 문서 §1.</text>
 
   <rect class="fh" x="{X0}" y="{py(21.)}" width="{X1-X0}" height="{Y1-py(21.)}" opacity="0.55"/>
@@ -373,7 +373,7 @@ B["X_무영장력"] = {"vb": "0 0 1080 500", "body": X}
 # ══════════════ 도면 Y — 말단 상세 (K2655-2) ══════════════
 SY = 0.78                                  # px/mm
 WX, WY = 372.0, 132.0                       # 손목 중심 (J6)
-def gz(z):                                  # micro_y 로컬 z → 도면 y
+def gz(z):                                  # 토치 프레임 z → 도면 y
     return WY + (97.0 + z)*SY
 BX = WX - 90.0*SY                           # 배럴 축 (오프셋 90)
 
@@ -391,25 +391,22 @@ _neck_d = " ".join(f"{x:.1f},{y:.1f}" for x, y in NECK)
 Y = f'''
   <text class="tb" x="40" y="34">말단 상세 — 손목에서 아크까지 · Lincoln Magnum PRO 550 (K2655-2)</text>
   <text class="tm" x="40" y="56">Scale 1:1.28 · 단위 mm. 형상은 docs/K2655-2.STEP 실측이다 — 배럴 Ø36.2, 건튜브 Ø19.05 가 R136.5 로 60° 꺾인다(KP2869-60).</text>
-  <text class="tm" x="40" y="74">계측 경로(청록)와 용접 전류(주황)가 G10 에서 끊긴다. 배럴 축은 스테이지 축에서 90 mm 옆 — 그래야 손잡이·후단이 전완을 비껴간다.</text>
+  <text class="tm" x="40" y="74">계측 경로(청록)와 용접 전류(주황)가 G10 에서 끊긴다. 배럴 축은 J7 축에서 90 mm 옆 — 그래야 손잡이·후단이 전완을 비껴간다.</text>
 
   <rect class="ln-b fp" x="{WX-18:.0f}" y="{WY-56:.0f}" width="36" height="42"/>
   <text class="tm" x="{WX+30:.0f}" y="{WY-38:.0f}">전완 Ø75×t3</text>
   <circle class="ln-b fp" cx="{WX:.0f}" cy="{WY:.0f}" r="21"/>
   <circle class="acc fa" cx="{WX:.0f}" cy="{WY:.0f}" r="11"/>
   <text class="ta" x="{WX-30:.0f}" y="{WY+4:.0f}" text-anchor="end">J6</text>
-  <circle class="ln-b fp" cx="{WX:.0f}" cy="{gz(-52):.0f}" r="17"/>
-  <circle class="acc fa" cx="{WX:.0f}" cy="{gz(-52):.0f}" r="9"/>
-  <text class="ta" x="{WX-26:.0f}" y="{gz(-52)+4:.0f}" text-anchor="end">J7</text>
+  <circle class="ln-b fp" cx="{WX:.0f}" cy="{gz(-39):.0f}" r="17"/>
+  <circle class="acc fa" cx="{WX:.0f}" cy="{gz(-39):.0f}" r="9"/>
+  <text class="ta" x="{WX-26:.0f}" y="{gz(-39)+4:.0f}" text-anchor="end">J7</text>
   <line class="ln-c" x1="{WX:.0f}" y1="{WY-70:.0f}" x2="{WX:.0f}" y2="{gz(340):.0f}"/>
 
-  <rect class="ln-b fp" x="{WX-42:.0f}" y="{gz(-32):.0f}" width="84" height="17"/>
-  <rect class="acc-t fn" x="{WX-35:.0f}" y="{gz(-20):.0f}" width="70" height="5"/>
-  <text class="ta" x="{WX+58:.0f}" y="{gz(-24):.0f}">마이크로 X</text>
-  <rect class="ln-b fp" x="{WX-38:.0f}" y="{gz(-14):.0f}" width="76" height="16"/>
-  <rect class="acc-t fn" x="{WX-31:.0f}" y="{gz(-3):.0f}" width="62" height="5"/>
-  <text class="ta" x="{WX+58:.0f}" y="{gz(-6):.0f}">마이크로 Y · 위빙 전담</text>
-  <text class="tm" x="{WX+58:.0f}" y="{gz(9):.0f}">크로스롤러 ±30, 무씰, 마찰 ≤0.10 N</text>
+  <rect class="ln-b fp" x="{WX-23:.0f}" y="{gz(-32):.0f}" width="47" height="{32*SY:.0f}"/>
+  <text class="ta" x="{WX+40:.0f}" y="{gz(-22):.0f}">E1 페디스털 (강체)</text>
+  <text class="tm" x="{WX+40:.0f}" y="{gz(-6):.0f}">위빙 스테이지가 있던 39 mm. 위빙은</text>
+  <text class="tm" x="{WX+40:.0f}" y="{gz(9):.0f}">재생 로봇이 만든다 — 여기선 재기만 한다.</text>
 
   <rect class="hot" x="{WX-26:.0f}" y="{gz(4):.0f}" width="52" height="15" style="fill:url(#hxh);stroke-width:2.4"/>
   <text class="th" x="{WX+58:.0f}" y="{gz(28):.0f}">G10 절연 블록 — 여기서 전류가 끊긴다</text>
@@ -452,17 +449,17 @@ Y = f'''
 
   <line class="ln-t" x1="660" y1="86" x2="660" y2="620"/>
   <text class="ta" x="700" y="112">왜 90 mm 인가 — 간섭 검사에서 역산했다</text>
-  <text class="tm" x="700" y="136">배럴을 스테이지 축에 그대로 두면 손잡이 243 mm 와 후단이 손목·전완을</text>
+  <text class="tm" x="700" y="136">배럴을 J7 축에 그대로 두면 손잡이 243 mm 와 후단이 손목·전완을</text>
   <text class="tm" x="700" y="154">관통한다. 옆으로 밀어야 하는데, J6·J7 을 전 범위로 훑으며 건과 전완·손목·</text>
-  <text class="tm" x="700" y="172">스테이지의 최소 거리를 재면 이렇게 나온다.</text>
+  <text class="tm" x="700" y="172">페디스털의 최소 거리를 재면 이렇게 나온다.</text>
   <text class="tm" x="700" y="196">    60 mm → 1.9 · 70 mm → 1.5 · 80 mm → 5.1 · <tspan class="ta">90 mm → 14.6</tspan></text>
   <text class="tm" x="700" y="218">80 mm 까지는 스치고 90 mm 에서 처음 여유가 생긴다. 대신 브래킷이</text>
-  <text class="tm" x="700" y="236">캔틸레버가 되어 마이크로 스테이지에 1.59 N·m 편심 모멘트를 준다.</text>
+  <text class="tm" x="700" y="236">캔틸레버가 되어 페디스털 체결부에 1.43 N·m 편심 모멘트를 준다.</text>
 
   <text class="ta" x="700" y="282">쌓는 순서는 그대로다</text>
-  <text class="tm" x="700" y="306">마이크로 스테이지가 손목 아래라야 J5·J6·J7 이 돌 때 위빙 평면이 자동</text>
-  <text class="tm" x="700" y="324">정렬되고, G10 이 스테이지 아래라야 수백 A 가 크로스롤러의 구름 접촉을</text>
-  <text class="tm" x="700" y="342">타지 않는다. 페이로드가 바뀌어도 이 순서는 바뀌지 않는다.</text>
+  <text class="tm" x="700" y="306">G10 이 페디스털과 브래킷 사이에 있어야 수백 A 가 J7 베어링과 엔코더를</text>
+  <text class="tm" x="700" y="324">지나지 않는다. 절연체는 반드시 하중 경로 위에 있어야 하고, 페이로드가</text>
+  <text class="tm" x="700" y="342">바뀌어도 이 순서는 바뀌지 않는다.</text>
 
   <text class="ta" x="700" y="388">550 A 건인데 헤드는 1 kg 이다</text>
   <text class="tm" x="700" y="412">Lincoln 은 건 단품 무게를 공개하지 않는다. 형상과 재질로 역산하면</text>
