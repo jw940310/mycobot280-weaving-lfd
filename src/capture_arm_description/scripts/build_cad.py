@@ -36,6 +36,7 @@ WS = os.path.dirname(os.path.dirname(PKG))
 CAD = os.path.join(PKG, "cad")
 MESH = os.path.join(PKG, "meshes")
 PARTS = os.path.join(MESH, "parts")
+ASMD = os.path.join(MESH, "assembly")
 DOCS = os.path.join(WS, "docs")
 sys.path.insert(0, HERE)
 
@@ -479,8 +480,9 @@ def write_assembly(out, pose="", coarse=False):
     """링크 메시 10 개를 한 자세로 놓고 한 파일에 합친다.
 
     조립 정본은 URDF 다 — STL 은 관절을 담지 못하니 이건 한 자세의 스냅샷일
-    뿐이고, 파생물이라 커밋하지 않는다. 뷰어에 통째로 던져 보거나 형상을
-    남에게 보낼 때 쓴다.
+    뿐이다. 그래도 CAD 뷰어·슬라이서·외부 공유처럼 URDF 를 못 읽는 쪽이
+    있어서 meshes/assembly/ 에 커밋해 둔다. 자세를 바꾸면 다시 만들어야
+    한다 — 파일이 스스로 움직이지 않는다.
     """
     q = [0.0] * 9
     if pose:
@@ -489,6 +491,7 @@ def write_assembly(out, pose="", coarse=False):
             raise SystemExit("--pose 는 값 9 개다: J1..J7[deg],X[mm],Y[mm]")
         q = [math.radians(x) for x in v[:7]] + v[7:]
     src = os.path.join(MESH, "collision") if coarse else MESH
+    os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
     F = fk(q)
     tris, per = [], []
     for lk in LINKS:
@@ -514,7 +517,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="전부 재렌더")
     ap.add_argument("--sweep", action="store_true", help="간섭 스윕")
     ap.add_argument("--asm", nargs="?", const="", metavar="OUT.stl",
-                    help="링크 메시를 한 파일로 합친다 (기본 meshes/parts/assembly.stl)")
+                    help="링크 메시를 한 파일로 합친다 (기본 meshes/assembly/assembly.stl)")
     ap.add_argument("--pose", default="", metavar="J1..J7,X,Y",
                     help="--asm 자세. 관절 [deg], 마이크로 [mm]. 기본 전부 0")
     ap.add_argument("--coarse", action="store_true",
@@ -522,7 +525,7 @@ def main():
     args = ap.parse_args()
 
     if args.asm is not None:
-        write_assembly(args.asm or os.path.join(PARTS, "assembly.stl"),
+        write_assembly(args.asm or os.path.join(ASMD, "assembly.stl"),
                        args.pose, args.coarse)
         return
     os.makedirs(PARTS, exist_ok=True)
