@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(capture_arm_description)
+project(nar_scribe_arm_description)
 
 find_package(ament_cmake REQUIRED)
 

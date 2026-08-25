@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(WS, "src", "capture_arm_description", "scripts"))
+sys.path.insert(0, os.path.join(WS, "src", "nar_scribe_arm_description", "scripts"))
 import build_cad as BC                                            # noqa: E402
 
 B = json.load(open(os.path.join(HERE, "_bodies3.json"), encoding="utf-8"))

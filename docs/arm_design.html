@@ -1,4 +1,4 @@
-<title>토치를 든 계측 암</title>
+<title>NAR Scribe Arm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -175,8 +175,9 @@ section.blk{display:flex; flex-direction:column; gap:20px}
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">위빙 LfD 캡처 리그 · 자체 계측 관절 암 상세설계 REV 2</p>
-  <h1>토치를 든 계측 암</h1>
+  <p class="eyebrow">위빙 LfD 캡처 리그 · 7축 수동 계측 암 상세설계 REV 2</p>
+  <h1>NAR Scribe Arm</h1>
+  <p class="lede"><b>받아 적는 팔이다.</b> 구동축이 하나도 없다 — 위빙은 재생 로봇(myCobot)이 만들고, 이 팔은 사람이 한 것을 재기만 한다. REV 2 에서 마지막 남은 구동계였던 위빙 마이크로 스테이지 2축을 뺀 것도 그래서다. 이름의 <i>Scribe</i> 가 그 성격이다.</p>
   <p class="lede">FARO Quantum X 의 STL 에서 7축 위상과 링크 비율을 읽어내고, 표준 프로브 자리에 실물 용접 건 — Lincoln Magnum PRO 550 (K2655-2) — 을 앉힌 버전으로 치수를 다시 냈다. 링크 비율은 그대로 살아남았고 단면 비율은 버려졌다 — 프로브 0.2 kg 이 말단 3.2 kg 으로 바뀌는 순간, 설계를 지배하는 것이 정확도에서 위빙 대역 공진으로 넘어가기 때문이다.</p>
   <p class="lede">REV 2 에서 위상이 아니라 <b>부품</b>까지 내려갔다. FARO 특허(US 6,904,691 · US 7,032,321)가 기술하는 모듈형 베어링·인코더 카트리지와 듀얼 소켓 조인트를 그대로 재현해 137점을 개별 설계하고 조립했다. 그 과정에서 치수표가 숨기고 있던 것 셋이 드러났다 — 인코더 링이 하우징을 뚫고, 손목 스택이 74 mm 두꺼워지고, 중력 보상 스프링이 물리적으로 만들 수 없는 물건이었다.</p>
   <dl class="specs">
@@ -187,7 +188,7 @@ section.blk{display:flex; flex-direction:column; gap:20px}
     <div><dt>자유도</dt><dd>7 <small>축 · 전 관절 계측</small></dd></div>
     <div><dt>페이로드</dt><dd>K2655-2 <small>Magnum PRO 550</small></dd></div>
     <div><dt>부품</dt><dd>137 <small>점 · 88 종</small></dd></div>
-    <div><dt>총 질량</dt><dd>17.0 <small>kg · 페이로드 포함</small></dd></div>
+    <div><dt>총 질량</dt><dd>16.6 <small>kg · 페이로드 포함</small></dd></div>
   </dl>
 </header>
 
@@ -964,15 +965,15 @@ Rotation     RPY (degree) [0, 60, 0] <span class="c">= 노즐이 KP2869-60 벤�
   </div>
 
 <pre class="calc"><span class="c"># 부품 → 조립품 → 링크 메시 → BOM → URDF 관성 → 검증, 한 번에</span>
-python3 src/capture_arm_description/scripts/build_cad.py
+python3 src/nar_scribe_arm_description/scripts/build_cad.py
 
 <span class="c"># 페이로드 STEP 을 다시 테셀레이트할 때 (몇 분 걸린다)</span>
-python3 src/capture_arm_description/scripts/step_tess.py docs/K2655-2.STEP out.stl --tol 0.5 --split parts/
+python3 src/nar_scribe_arm_description/scripts/step_tess.py docs/K2655-2.STEP out.stl --tol 0.5 --split parts/
 
 <span class="c"># 빌드하고 RViz2 에서 관절 슬라이더로 확인</span>
-colcon build --symlink-install --packages-select capture_arm_description
+colcon build --symlink-install --packages-select nar_scribe_arm_description
 source install/setup.bash
-ros2 launch capture_arm_description display.launch.py
+ros2 launch nar_scribe_arm_description display.launch.py
 </pre>
 
 <div class="prose">

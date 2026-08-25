@@ -1,6 +1,6 @@
 # 조립품 STL
 
-조립 정본은 `urdf/capture_arm.urdf.xacro` 다. STL 은 관절을 담지 못하므로
+조립 정본은 `urdf/nar_scribe_arm.urdf.xacro` 다. STL 은 관절을 담지 못하므로
 여기 있는 파일은 **한 자세로 굳은 스냅샷**이다. 자세를 바꾸려면 다시 만들어야
 한다 — 파일이 스스로 움직이지 않는다. URDF 를 못 읽는 CAD 뷰어·슬라이서에
 통째로 넣거나 형상을 외부에 보낼 때 쓴다.

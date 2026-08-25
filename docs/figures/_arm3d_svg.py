@@ -2,7 +2,7 @@
 """조립품을 문서용 벡터 도면(Z)으로 투영해 _bodies3.json 에 넣는다.
 
 이제 형상은 파라메트릭 근사가 아니라 실제 부품 조립 결과다.
-capture_arm_description/meshes/collision/*.stl 은 build_cad.py 가 부품 STL
+nar_scribe_arm_description/meshes/collision/*.stl 은 build_cad.py 가 부품 STL
 137점을 링크별로 합친 뒤 정점 클러스터링으로 줄인 간이 메시이고, URDF 의
 충돌체와 같은 파일이다. 래스터를 붙이지 않는 이유는 문서 전체가 테마 토큰을
 따라야 하기 때문 — 면은 --panel 불투명으로 깔고 그 위에 --ink 를 램버트
@@ -20,7 +20,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(WS, "src", "capture_arm_description", "scripts"))
+sys.path.insert(0, os.path.join(WS, "src", "nar_scribe_arm_description", "scripts"))
 import build_cad as BC                                            # noqa: E402
 
 B = json.load(open(os.path.join(HERE, "_bodies3.json"), encoding="utf-8"))

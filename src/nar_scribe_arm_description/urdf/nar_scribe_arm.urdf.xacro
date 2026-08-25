@@ -27,11 +27,11 @@
   구동기가 없다. effort/velocity 는 URDF 스키마와 joint_state_publisher_gui 를
   만족시키기 위한 값이며 물리적 의미가 없다.
 -->
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="capture_arm">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nar_scribe_arm">
 
-  <xacro:property name="mesh" value="package://capture_arm_description/meshes"/>
-  <xacro:include filename="$(find capture_arm_description)/urdf/generated_dims.xacro"/>
-  <xacro:include filename="$(find capture_arm_description)/urdf/generated_inertial.xacro"/>
+  <xacro:property name="mesh" value="package://nar_scribe_arm_description/meshes"/>
+  <xacro:include filename="$(find nar_scribe_arm_description)/urdf/generated_dims.xacro"/>
+  <xacro:include filename="$(find nar_scribe_arm_description)/urdf/generated_inertial.xacro"/>
 
   <!-- 수동 암 — 사람 손 속도 기준. 구동 토크가 아니다. -->
   <xacro:property name="vel"  value="3.1416"/>

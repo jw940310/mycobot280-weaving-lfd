@@ -1,7 +1,7 @@
 """토치 계측 암을 RViz2에 표시하는 launch.
 
-  ros2 launch capture_arm_description display.launch.py
-  ros2 launch capture_arm_description display.launch.py gui:=false  # 슬라이더 GUI 없이
+  ros2 launch nar_scribe_arm_description display.launch.py
+  ros2 launch nar_scribe_arm_description display.launch.py gui:=false  # 슬라이더 GUI 없이
 
 관절 슬라이더 9개(J1~J7 + 마이크로 X·Y)가 뜬다. 영점은 팔이 연직으로
 완전히 신장한 자세이고, 도면 W 의 작업 자세는 J2 56° · J4 67° · J6 29° 다.
@@ -18,8 +18,8 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
-    pkg_share = get_package_share_directory('capture_arm_description')
-    xacro_file = os.path.join(pkg_share, 'urdf', 'capture_arm.urdf.xacro')
+    pkg_share = get_package_share_directory('nar_scribe_arm_description')
+    xacro_file = os.path.join(pkg_share, 'urdf', 'nar_scribe_arm.urdf.xacro')
     rviz_config = os.path.join(pkg_share, 'rviz', 'display.rviz')
 
     gui = LaunchConfiguration('gui')

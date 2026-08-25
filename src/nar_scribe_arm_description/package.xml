@@ -1,14 +1,17 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>capture_arm_description</name>
+  <name>nar_scribe_arm_description</name>
   <version>0.1.0</version>
   <description>
-    토치 계측 암 URDF/xacro — 위빙 LfD 캡처 리그의 자체 계측 관절 암.
-    7축 수동 관절(FARO Quantum X 위상 벤치마크) + 위빙 전담 마이크로 스테이지 2축.
-    치수 정본은 docs/arm_design.html, 메시는 scripts/gen_meshes.py 가 파라메트릭
-    으로 생성한다. 재생 대상 로봇(mycobot_280_lfd_description)과 별개의 캡처측
-    모델이며, 궤적 스키마 v1 이 둘 사이의 유일한 계약이다.
+    NAR Scribe Arm — 용접 시연을 받아 적는 7축 수동 계측 암의 URDF/xacro.
+    FARO Quantum X 위상을 벤치마크하고 구조는 FARO 특허(US 7,032,321 ·
+    US 6,904,691)를 재현했다. 구동축이 하나도 없다 — 위빙은 재생 로봇이
+    만들고 이 팔은 사람이 한 것을 재기만 한다.
+    형상 정본은 cad/*.scad 이고 scripts/build_cad.py 가 부품 렌더 → 조립 →
+    BOM → URDF 관성 → 검증을 한 번에 돌린다. 설계 문서는 docs/arm_design.html.
+    재생 대상 로봇(mycobot_280_lfd_description)과 별개의 캡처측 모델이며,
+    궤적 스키마 v1 이 둘 사이의 유일한 계약이다.
   </description>
   <maintainer email="jw940310@gmail.com">jwkim</maintainer>
   <license>Apache-2.0</license>

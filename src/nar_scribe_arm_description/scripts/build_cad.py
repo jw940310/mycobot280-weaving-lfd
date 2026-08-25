@@ -299,7 +299,7 @@ def read_stl(path):
     return d[:, 12:48].copy().view("<f4").reshape(n, 3, 3).astype(float)
 
 
-def write_stl(path, tris, header=b"capture_arm"):
+def write_stl(path, tris, header=b"nar_scribe_arm"):
     v = np.asarray(tris, dtype="<f4")
     nn = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
     ln = np.linalg.norm(nn, axis=1, keepdims=True)
@@ -555,7 +555,7 @@ def write_assembly(out, pose="", coarse=False):
         tris.append(t @ R.T + o)
         per.append((lk, len(t)))
     allt = np.vstack(tris)
-    n = write_stl(out, allt / 1000.0, b"capture_arm assembly")
+    n = write_stl(out, allt / 1000.0, b"nar_scribe_arm assembly")
     R, o = F["torch_mount"]
     tcp = R @ TCP_IN_MOUNT + o
     print(f"조립품 {n} 삼각형 → {out}")
