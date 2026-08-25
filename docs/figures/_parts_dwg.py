@@ -5,8 +5,8 @@ AA 카트리지 단면  — FARO US 7,032,321 구조. 치수는 cad/params.scad 
                    그리므로 파라미터를 고치면 도면이 따라온다.
 AB 듀얼 소켓 위상 — 특허의 짝짓기를 우리 체인에 옮긴 결과와, 그러려고 롤 관절을
                    튜브 먼 쪽으로 옮긴 것이 왜 기구학을 바꾸지 않는지.
-AC 중력 보상      — 캠+케이블. 캠 프로파일은 build_cad.py 가 역산한 실제 곡선을
-                   _cam.json 에서 읽어 그린다 (그림용 근사가 아니다).
+AC 중력 보상      — 무영장력 코일+케이블. 중력 토크와 잔여 토크는 build_cad.py 가
+                   정확 경로장으로 푼 값을 _cam.json 에서 읽어 그린다.
 """
 import json
 import math
@@ -210,61 +210,68 @@ AB = f'''
 '''
 B["AB_듀얼소켓"] = {"vb": "0 0 1080 560", "body": AB}
 
-# ══════════ 도면 AC — 중력 보상 (캠 + 케이블) ══════════
-def cam_plot(key, x0, y0, w, h, title):
+# ══════════ 도면 AC — 중력 보상 (무영장력) ══════════
+def zfl_plot(key, x0, y0, w, h, title):
+    """중력 토크와 그것을 상쇄한 뒤 남는 잔여 토크. 잔여는 10배로 키워 그린다."""
     d = CAM[key]
-    ph, a, tau = d["phi"], d["a"], d["tau"]
-    amax, tmax = max(a), max(tau)
+    ph, tau, res = d["phi"], d["tau"], d["res"]
+    tmax = max(tau)
+    GAIN = 10
     out = [f'<text class="ta" x="{x0}" y="{y0-14}">{title}</text>',
            f'<rect class="fa" x="{x0}" y="{y0}" width="{w}" height="{h}"/>']
-    for frac, lab in ((0.0, "0"), (0.5, "½"), (1.0, "최대")):
+    for frac in (0.0, 0.5, 1.0):
         y = y0 + h - h * frac
         out.append(f'<line class="ln-t" x1="{x0}" y1="{y:.1f}" x2="{x0+w}" y2="{y:.1f}"/>')
-    def pts(vals, vmax):
+    def pts(vals, vmax, base=0.0):
         return " ".join(f"{x0 + w*(p-ph[0])/(ph[-1]-ph[0]):.1f},"
-                        f"{y0 + h - h*v/vmax:.1f}" for p, v in zip(ph, vals))
+                        f"{y0 + h - h*(base + v/vmax):.1f}" for p, v in zip(ph, vals))
     out.append(f'<polyline class="ln-b" fill="none" points="{pts(tau, tmax)}"/>')
     out.append(f'<polyline class="acc" fill="none" stroke-width="2.2" '
-               f'points="{pts(a, amax)}"/>')
+               f'points="{pts([r*GAIN for r in res], tmax)}"/>')
+    # 수용 시험 7 의 판정선 2 N (팁) = 2.42 N·m
+    yb = y0 + h - h*(2.42*GAIN/tmax)
+    out.append(f'<line class="hot" x1="{x0}" y1="{yb:.1f}" x2="{x0+w}" y2="{yb:.1f}" '
+               f'stroke-dasharray="6 4"/>')
     out += [f'<text class="tm" x="{x0}" y="{y0+h+18}">{ph[0]:.0f}°</text>',
             f'<text class="tm" x="{x0+w}" y="{y0+h+18}" text-anchor="end">{ph[-1]:.0f}°</text>',
             f'<text class="tm" x="{x0+w/2}" y="{y0+h+18}" text-anchor="middle">관절각 φ</text>',
             f'<text class="tn" x="{x0+10}" y="{y0+18}">중력 토크 최대 {tmax:.1f} N·m</text>',
-            f'<text class="ta" x="{x0+10}" y="{y0+36}">캠 반경 최대 {amax:.0f} mm (φ→{ph[0]:.0f}° 에서 0 으로 수렴)</text>']
+            f'<text class="ta" x="{x0+10}" y="{y0+36}">잔여 (×{GAIN}) 최대 {d["res_fit"]:.2f} N·m — 30° 위</text>',
+            f'<text class="th" x="{x0+w-10}" y="{yb-8:.1f}" text-anchor="end">판정선 2 N (팁)</text>']
     return "".join(out)
 
 
 j2, j4 = CAM["J2"], CAM["J4"]
 AC = f'''
-  <text class="tb" x="40" y="34">중력 보상 — FARO 는 통쇠 코일, 우리는 캠+케이블</text>
-  <text class="tm" x="40" y="56">특허는 힌지 관절 안에 통쇠에서 깎은 머신드 코일 스프링을 축과 동축으로 넣는다. 우리도 그 부품을 만들었지만 <tspan font-weight="600">달 자리가 없었다</tspan> — 이유는 아래.</text>
+  <text class="tb" x="40" y="34">중력 보상 — 캠을 버리고 무영장력으로 되돌아왔다</text>
+  <text class="tm" x="40" y="56">특허는 힌지 관절 안에 통쇠 머신드 코일을 축과 동축으로 넣는다. 우리도 만들었지만 <tspan font-weight="600">달 자리가 없었고</tspan>, 캠+가스는 <tspan font-weight="600">씰 마찰</tspan>에서 떨어졌다.</text>
 
-  {cam_plot("J2", 80, 128, 380, 190, "J2 어깨")}
-  {cam_plot("J4", 80, 400, 380, 150, "J4 팔꿈치")}
+  {zfl_plot("J2", 80, 128, 380, 190, "J2 어깨")}
+  {zfl_plot("J4", 80, 400, 380, 150, "J4 팔꿈치")}
 
   <line class="ln-t" x1="510" y1="96" x2="510" y2="580"/>
 
-  <text class="ta" x="552" y="128">비틀림 스프링은 sin 을 못 따라간다</text>
-  <text class="tm" x="552" y="154">중력은 τ = m·g·L·sin φ 이고 비틀림 스프링은 τ = k·θ 다. 90° 에서</text>
-  <text class="tm" x="552" y="174">맞추면 30° 에서 <tspan class="th">8.5 N·m</tspan> 가 남는다. FARO 는 프로브가 0.2 kg 이라</text>
-  <text class="tm" x="552" y="194">그 잔차가 손에 안 느껴지지만, 우리는 손목 이후 3.2 kg 이다 — 용접사가</text>
-  <text class="tm" x="552" y="214">시연 내내 팔과 싸우면 재현 정확도가 먼저 죽는다.</text>
+  <text class="ta" x="552" y="128">τ = k·a·b·sin φ 를 기하가 직접 만든다</text>
+  <text class="tm" x="552" y="154">A 를 축에서 연직으로 a, B 를 링크 뒤로 b 잡고 자유장 0 인 스프링으로</text>
+  <text class="tm" x="552" y="174">당기면 F = k·|AB| 라 위 식이 나온다. 캠처럼 깎아서 만드는 것이 아니라</text>
+  <text class="tm" x="552" y="194">두 점의 <tspan font-weight="600">위치</tspan>가 만든다 — 프로파일 오차도, 온도 표류도 없다.</text>
+  <text class="tm" x="552" y="222">J2: a {j2["a"]:.0f} · b {j2["b"]:.0f} mm · k {j2["k"]:.2f} N/mm · 케이블 {j2["F1"]:.0f}→{j2["F2"]:.0f} N</text>
+  <text class="tm" x="552" y="242">J4: a {j4["a"]:.0f} · b {j4["b"]:.0f} mm · k {j4["k"]:.2f} N/mm · 케이블 {j4["F1"]:.0f}→{j4["F2"]:.0f} N</text>
 
-  <text class="ta" x="552" y="256">제로 프리렝스 스프링도 못 쓴다</text>
-  <text class="tm" x="552" y="282">τ = k·a·b·sin φ 는 정확하지만, a·b 와 √(a²+b²) 를 우리 토크에</text>
-  <text class="tm" x="552" y="302">맞추면 a = 150 · b = 120 mm 가 나오고 스프링 길이가 30 → 261 mm</text>
-  <text class="tm" x="552" y="322">로 <tspan class="th">8.7 : 1</tspan> 늘어야 한다. 실제 인장 스프링은 4~5 : 1 이 한계다.</text>
+  <text class="ta" x="552" y="284">자유장 0 은 케이블이 만든다</text>
+  <text class="tm" x="552" y="310">REV 2 초안은 “|AB| 가 30 → 261 mm, 8.7 : 1 로 늘어야 한다” 며 이 방식을</text>
+  <text class="tm" x="552" y="330">버렸다. 그 비는 <tspan font-weight="600">|AB| 의 비이지 코일 몸통의 비가 아니다.</tspan> 코일을 링크</text>
+  <text class="tm" x="552" y="350">옆에 눕히고 케이블 길이를 턴버클로 맞추면 몸통은 L0 + |AB| 이고,</text>
+  <text class="tm" x="552" y="370">L0 = {j2["L0"]:.0f} mm 인 우리 코일에서 신장비는 <tspan class="tn">{(j2["L0"]+j2["Lmax"])/(j2["L0"]+j2["Lmin"]):.1f} : 1</tspan> 이다.</text>
 
-  <text class="ta" x="552" y="364">그래서 캠이 sin 을 만든다</text>
-  <text class="tm" x="552" y="390">케이블 모멘트 팔 a(φ) = τ(φ)/F(x) 를 풀면 캠 반경이 스프링의</text>
-  <text class="tm" x="552" y="410">힘 특성까지 흡수한다. 위 곡선이 그 해다 — 그림용 근사가 아니라</text>
-  <text class="tm" x="552" y="430">build_cad.py 가 적분해 gen_cam.scad 로 내보내는 실제 프로파일이다.</text>
-  <text class="tm" x="552" y="458">J2: 가스 {j2["F0"]:.0f}→{j2["F0"]*j2["k"]:.0f} N · 스트로크 {j2["stroke"]:.0f} · 전장 {2*j2["stroke"]+56:.0f} mm</text>
-  <text class="tm" x="552" y="478">J4: 가스 {j4["F0"]:.0f}→{j4["F0"]*j4["k"]:.0f} N · 스트로크 {j4["stroke"]:.0f} · 전장 {2*j4["stroke"]+56:.0f} mm</text>
-  <text class="th" x="552" y="510">유효 범위는 φ ≥ {j2["phi"][0]:.0f}° 다. 그 아래는 중력 토크가 부호를 바꿔</text>
-  <text class="th" x="552" y="530">케이블로 받을 수 없다 — 스톱(−30°)까지 최대 잔차가 남는다.</text>
-  <text class="tm" x="552" y="558">계측 베어링과 하중경로는 분리한다: 케이블 장력을 캠 전용 핀이 받아</text>
-  <text class="tm" x="552" y="578">인코더·베어링을 지나지 않는다.</text>
+  <text class="ta" x="552" y="412">정확하지는 않다 — 케이블이 꺾여야 한다</text>
+  <text class="tm" x="552" y="438">시브를 감는 호의 길이가 φ 와 함께 변하고, 그 항이 무영장력을 깨뜨린다.</text>
+  <text class="tm" x="552" y="458">남는 잔여가 위 청록 곡선이다 (J2 {j2["res_fit"]:.2f} · J4 {j4["res_fit"]:.2f} N·m, 30° 위).</text>
+  <text class="tm" x="552" y="478">시브를 작게(홈 반경 {j2["rB"]:.0f} mm) 유지해야 그 항이 작아진다 — 강 와이어로프는</text>
+  <text class="tm" x="552" y="498">D/d ≥ 15 라 Ø45 가 되고 잔여가 4.9 N·m 로 오른다. 그래서 <tspan font-weight="600">Ø3 벡트란</tspan>이다.</text>
+  <text class="th" x="552" y="530">가스 스프링은 모델에서 0 이었다. 그 0 은 씰 마찰(힘의 3~10 %)을 세지</text>
+  <text class="th" x="552" y="550">않은 값이고, 실제로는 관절에서 2.4~8.1 N·m 의 히스테리시스가 된다.</text>
+  <text class="tm" x="552" y="578">잔여는 반복되지만 히스테리시스는 반복되지 않는다 — 그것이 되돌린 이유다.</text>
   <text class="ta" x="80" y="606">머신드 코일 스프링은 손목에 못 단다</text>
   <text class="tm" x="80" y="632">J6 토크는 3.2 N·m 로 작아 통쇠 코일이 딱 맞는 크기였다. 그런데 페이로드가 J7 축 둘레로 반경 72 mm 를 쓸어서 피치 축 위에는 무엇도 놓을 수 없다 — 스프링을 밖에 달면 71 mm 튀어나와 부딪히고,</text>
   <text class="tm" x="80" y="652">주철로 감싸면 주철이 그 자리를 차지한다. 간섭 스윕이 두 번 다 잡았다. 특허를 다시 보면 FARO 도 카운터밸런스는 <tspan font-weight="600">어깨 힌지(short joint 18) 하나뿐</tspan>이다. 부품은 남기고 조립에서 뺐다.</text>
