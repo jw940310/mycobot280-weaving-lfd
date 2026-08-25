@@ -257,10 +257,10 @@ AC = f'''
 
   <text class="ta" x="552" y="364">그래서 캠이 sin 을 만든다</text>
   <text class="tm" x="552" y="390">케이블 모멘트 팔 a(φ) = τ(φ)/F(x) 를 풀면 캠 반경이 스프링의</text>
-  <text class="tm" x="552" y="410">선형 특성까지 흡수한다. 위 곡선이 그 해다 — 그림용 근사가 아니라</text>
+  <text class="tm" x="552" y="410">힘 특성까지 흡수한다. 위 곡선이 그 해다 — 그림용 근사가 아니라</text>
   <text class="tm" x="552" y="430">build_cad.py 가 적분해 gen_cam.scad 로 내보내는 실제 프로파일이다.</text>
-  <text class="tm" x="552" y="458">J2: k {j2["k"]/1000:.0f} N/mm · 프리로드 {j2["F0"]:.0f} N · 케이블 행정 {j2["stroke"]:.0f} mm</text>
-  <text class="tm" x="552" y="478">J4: k {j4["k"]/1000:.0f} N/mm · 프리로드 {j4["F0"]:.0f} N · 케이블 행정 {j4["stroke"]:.0f} mm</text>
+  <text class="tm" x="552" y="458">J2: 가스 {j2["F0"]:.0f}→{j2["F0"]*j2["k"]:.0f} N · 스트로크 {j2["stroke"]:.0f} · 전장 {2*j2["stroke"]+56:.0f} mm</text>
+  <text class="tm" x="552" y="478">J4: 가스 {j4["F0"]:.0f}→{j4["F0"]*j4["k"]:.0f} N · 스트로크 {j4["stroke"]:.0f} · 전장 {2*j4["stroke"]+56:.0f} mm</text>
   <text class="th" x="552" y="510">유효 범위는 φ ≥ {j2["phi"][0]:.0f}° 다. 그 아래는 중력 토크가 부호를 바꿔</text>
   <text class="th" x="552" y="530">케이블로 받을 수 없다 — 스톱(−30°)까지 최대 잔차가 남는다.</text>
   <text class="tm" x="552" y="558">계측 베어링과 하중경로는 분리한다: 케이블 장력을 캠 전용 핀이 받아</text>

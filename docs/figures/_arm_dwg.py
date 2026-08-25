@@ -346,7 +346,7 @@ X = f'''
   <line class="hot" x1="{LX:.1f}" y1="{LY+8:.1f}" x2="{LX:.1f}" y2="{LY+66:.1f}" marker-end="url(#ah)"/>
   <text class="th" x="{LX+12:.1f}" y="{LY+48:.1f}">m·g</text>
   <text class="ta" x="40" y="446">τ_스프링 = k·a·b·sinφ   ≡   τ_중력 = m·g·L·sinφ</text>
-  <text class="tm" x="40" y="466">자유장 0 인 스프링만 성립한다. 실물은 인장 스프링 + 케이블·풀리로 등가 무영장력을 만든다.</text>
+  <text class="tm" x="40" y="466">자유장 0 인 스프링만 성립한다. 실물은 <tspan font-weight="600">질소 가스 스프링</tspan> + 캠·케이블로 등가 무영장력을 만든다 — 인장 코일은 힘비 38:1 이 필요해 못 쓴다.</text>
   <rect class="fa" x="40" y="88" width="500" height="72"/>
   <text class="ta" x="62" y="112">J2 어깨  T = 51.0 N·m   a 150 · b 120 → k 2,833 N/m · 최대 544 N</text>
   <text class="ta" x="62" y="134">J4 팔꿈치 T = 23.4 N·m   a 90 · b 80 → k 3,250 N/m · 최대 391 N</text>

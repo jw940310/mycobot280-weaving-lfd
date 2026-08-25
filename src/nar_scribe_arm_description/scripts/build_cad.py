@@ -98,11 +98,11 @@ BODY_PARTS = [
     ("T4", None, "cfrp",   "전완 CFRP 튜브 Ø75 × t3"),
     ("T5", None, "al7075", "전완 하단 테이퍼 슬리브"),
     ("T6", None, "al7075", "전완 상단 테이퍼 슬리브"),
-    ("G1", None, "steel",  "J2 인장 스프링"),
-    ("G2", None, "al7075", "J2 스프링 앵커"),
+    ("G1", None, "steel",  "J2 가스 스프링 (질소 · 힘은 _cam.json)"),
+    ("G2", None, "al7075", "J2 가스 스프링 앵커 브래킷"),
     ("G3", None, "steel",  "J2 중력보상 캠 (프로파일 역산)"),
-    ("G4", None, "steel",  "J4 인장 스프링"),
-    ("G5", None, "al7075", "J4 스프링 앵커"),
+    ("G4", None, "steel",  "J4 가스 스프링 (질소 · 힘은 _cam.json)"),
+    ("G5", None, "al7075", "J4 가스 스프링 앵커 브래킷"),
     ("G6", None, "steel",  "J4 중력보상 캠 (프로파일 역산)"),
     ("G7", None, "17-4ph", "머신드 코일 스프링 (FARO 방식 · 미장착)"),
     ("G8", None, "steel",  "케이블 아이들러 풀리"),
@@ -180,6 +180,8 @@ T1_LO = T2_TOP - UP_SL * 0.62
 J3_SHAFT_TIP = (L2 - J3_Z) - SH_B              # 샤프트 끝 (아래로 매달림)
 T3_LO = J3_SHAFT_TIP - UP_SL * 0.62
 T1_LEN = T3_LO + UP_SL * 0.62 - T1_LO
+GS_OFF2 = P["D2"] / 2 + 14 + 4          # 가스 스프링 축 — 상완 튜브 옆
+GS_OFF4 = P["D3"] / 2 + 11 + 4          # 전완 튜브 옆
 # 전완
 T5_TOP = A2_REACH - 12 + FO_H
 T4_LO = T5_TOP - FO_SL * 0.62
@@ -213,14 +215,19 @@ put_group(rotor("A", True), "base", [("t", [0, 0, cA[1]]), ("r", [180, 0, 0])])
 put("S1", None, "link1", [])
 put_group(stator("A"), "link1", [("t", [0, 0, cA[1]]), ("r", [180, 0, 0])])
 put_group(stator("A"), "link1", [("t", [0, -cA[1] / 2, L1]), ("r", [-90, 0, 0])])
-put("G2", None, "link1", [("t", [0, 30, L1 - 150])])
-put("G1", None, "link1", [("t", [0, 30, L1 - 132])])
-put("G8", None, "link1", [("t", [0, 30, L1 - 16]), ("r", [-90, 0, 0])])
+# J2 캠은 고정측(어깨)에 있다 — 가스 스프링이 상완으로 옮겨갔기 때문이다.
+put("G3", None, "link1", [("t", [0, -cA[1] / 2 - 16, L1]), ("r", [-90, 0, 0]),
+                          ("r", [0, 0, -90])])
 
 # link2 (상완) ─────────────────────────────────────────────────
 put_group(rotor("A", False), "link2", [("t", [0, -cA[1] / 2, 0]), ("r", [-90, 0, 0])])
-put("G3", None, "link2", [("t", [0, -cA[1] / 2 - 16, 0]), ("r", [-90, 0, 0]),
-                          ("r", [0, 0, -90])])
+# 가스 스프링은 튜브 *옆* 이다 (소모품 — 튜브 안에 묻으면 교체 불가).
+# 실린더 쪽을 팔꿈치 끝에 물고 로드가 J2 쪽으로 내려와 캠에 케이블로 붙는다.
+GS_ANC2 = T1_LO + T1_LEN - 34      # 클램프 윗면이 튜브 끝과 나란하다
+put("G2", None, "link2", [("t", [0, 0, GS_ANC2])])
+put("G1", None, "link2", [("t", [0, -GS_OFF2, GS_ANC2 - 14 + 11]),
+                          ("r", [180, 0, 0])])
+put("G8", None, "link2", [("t", [0, -GS_OFF2, 26]), ("r", [-90, 0, 0])])
 put("A1", None, "link2", [])
 put("T2", None, "link2", [("t", [0, 0, T2_TOP]), ("r", [180, 0, 0])])
 put("T1", None, "link2", [("t", [0, 0, T1_LO])])
@@ -232,13 +239,15 @@ put_group(rotor("B", True), "link2",
 put("S2", None, "link3", [])
 put_group(stator("B"), "link3", [("r", [180, 0, 0])])
 put_group(stator("B"), "link3", [("t", [0, -cB[1] / 2, J3_Z]), ("r", [-90, 0, 0])])
-put("G5", None, "link3", [("t", [0, 26, -30])])
-put("G4", None, "link3", [("t", [0, 26, -22])])
+put("G6", None, "link3", [("t", [0, -cB[1] / 2 - 14, J3_Z]), ("r", [-90, 0, 0]),
+                          ("r", [0, 0, -90])])
 
 # link4 (전완) ─────────────────────────────────────────────────
 put_group(rotor("B", False), "link4", [("t", [0, -cB[1] / 2, 0]), ("r", [-90, 0, 0])])
-put("G6", None, "link4", [("t", [0, -cB[1] / 2 - 14, 0]), ("r", [-90, 0, 0]),
-                          ("r", [0, 0, -90])])
+GS_ANC4 = T4_LO + T4_LEN - 34
+put("G5", None, "link4", [("t", [0, 0, GS_ANC4])])
+put("G4", None, "link4", [("t", [0, -GS_OFF4, GS_ANC4 - 14 + 11]),
+                          ("r", [180, 0, 0])])
 put("A2", None, "link4", [])
 put("T5", None, "link4", [("t", [0, 0, T5_TOP]), ("r", [180, 0, 0])])
 put("T4", None, "link4", [("t", [0, 0, T4_LO])])
@@ -433,43 +442,88 @@ def decimate_to(tri, target):
 
 
 # ── 중력보상 캠 프로파일 역산 ────────────────────────────────────
-def cam_profile(tau, k, a_max, ph_lo, ph_hi, n=181):
-    """a(φ) = τ(φ)/F(x), dx/dφ = a. F = F0 + k·x. a 최대값이 a_max 가 되게 F0 을 찾는다.
+def cam_profile(tau, kp, S, ph_lo, ph_hi, n=181):
+    """a(φ) = τ(φ)/F(x), dx/dφ = a. 스트로크가 정확히 S 가 되게 F1 을 찾는다.
 
-    제로 프리렝스 스프링(τ = k·a·b·sinφ)이 이론적으로는 정확하지만, 우리 J2 는
-    스트로크 비가 8.7:1 이라 실제 스프링으로 만들 수 없다. 그래서 캠+케이블로
-    같은 법칙을 만든다 — 캠 반경이 스프링의 선형 특성까지 흡수한다.
+    순서가 뒤집혀 있다. 초안은 캠 반경 상한 90 mm 를 임의로 정하고 거기서
+    스트로크가 168 mm 로 따라 나왔는데, 그러면 가스 스프링 전장이 393 mm 가
+    되어 상완 튜브 자유장 234 mm 에 들어가지 않는다. 스프링이 들어갈 자리는
+    협상 대상이 아니므로 **튜브가 스트로크를 정하고, 스트로크가 힘을, 힘이
+    캠 반경을 정한다.**
+
+    스프링을 코일에서 가스로 바꾼 이유는 힘의 비다. 계산된 코일은 프리로드
+    37 N 에서 최대 1,424 N 까지 38배로 올라간다 — 그런 스프링은 몸통 230 mm
+    에 신장 173 mm(76 %)라 실제로는 영구변형 없이 못 쓰고, 최대 전장 478 mm
+    가 어깨 기둥 200 mm 에 들어가지도 않는다.
+
+    가스 스프링은 밀폐된 질소를 로드가 밀어 넣는 구조라 힘이 등온 압축을
+    따른다:  F(x) = F1 · V0/(V0 − A·x).  전장 스트로크 S 에서의 힘비를
+    진행률 kp = F2/F1 (표준품 1.2~1.5)로 두면
+
+        F(x) = F1 / (1 − (x/S)·(kp−1)/kp)
+
+    힘비가 1.35 뿐이라 캠 반경이 거의 τ(φ) 를 그대로 따라간다. S 는 해와
+    맞물려 있으므로(스트로크가 F 를 정하고 F 가 스트로크를 정한다) 자기무
+    모순이 될 때까지 반복한다.
     """
     ph = np.linspace(ph_lo, ph_hi, n)
 
-    def run(F0):
+    def run(F1, S):
         x, a = 0.0, []
         prev = ph[0]
         for p in ph:
-            F = F0 + k * x
+            F = F1 / max(1e-6, 1.0 - (x / S) * (kp - 1.0) / kp)
             aa = max(0.0, tau(p)) / max(F, 1.0)
             x += aa * (p - prev)
             prev = p
             a.append(aa)
         return np.array(a), x
 
-    lo, hi = 5.0, 2e5
-    for _ in range(70):
-        F0 = 0.5 * (lo + hi)
-        a, _ = run(F0)
-        if a.max() > a_max:
-            lo = F0
+    lo, hi = 5.0, 2e5                         # 힘이 크면 스트로크가 짧아진다
+    for _ in range(80):
+        F1 = 0.5 * (lo + hi)
+        _, x = run(F1, S)
+        if x > S:
+            lo = F1
         else:
-            hi = F0
-    F0 = 0.5 * (lo + hi)
-    a, xend = run(F0)
-    return ph, a, F0, xend
+            hi = F1
+    F1 = 0.5 * (lo + hi)
+    a, xend = run(F1, S)
+    return ph, a, F1, xend
 
 
-def write_cam_scad(cams):
-    """캠 외형을 폴리곤으로 내보낸다. cad/gen_cam.scad 는 자동 생성물이다."""
+GAS_KP = 1.35            # 가스 스프링 진행률 F2/F1 — 표준 질소 가스 스프링
+
+
+# 표준 질소 가스 스프링 등급 — (최대 힘 N, 튜브경, 로드경) [mm]
+GAS_GRADE = [(300, 19, 8), (800, 22, 10), (1500, 28, 14), (2600, 40, 20)]
+
+
+def gas_len(stroke_m, force=0.0):
+    """스트로크 [m] · 힘 [N] → (전장, 압축장, 튜브경, 로드경) [mm].
+
+    전장 ≈ 2·스트로크 + 아이렛·씰 여유는 표준품의 관례다. 튜브·로드 지름은
+    힘 등급에서 온다 — 로드가 기체 압력을 그대로 받는다.
+    """
+    S = stroke_m * 1000.0
+    dt, dr = GAS_GRADE[-1][1:]
+    for f, a, b in GAS_GRADE:
+        if force <= f:
+            dt, dr = a, b
+            break
+    return 2.0 * S + 56.0, S + 56.0, float(dt), float(dr)
+
+
+def write_cam_scad(cams, gas=None):
+    """캠 외형과 가스 스프링 치수를 내보낸다. cad/gen_cam.scad 는 자동 생성물이다."""
     out = ["// 자동 생성 — scripts/build_cad.py 가 중력 토크와 스프링 특성에서",
-           "// 역산한 캠 프로파일. 손으로 고치지 말 것.", ""]
+           "// 역산한 캠 프로파일과 가스 스프링 치수. 손으로 고치지 말 것.", ""]
+    for nm, (st, fo) in (gas or {}).items():
+        L, Lc, dt, dr = gas_len(st, fo)
+        out.append(f"// {nm}: 스트로크 {st*1000:.0f} · 신장 {L:.0f} · 압축 {Lc:.0f} mm")
+        out.append(f"{nm} = [{st*1000:.2f}, {L:.2f}, {dt:.1f}, {dr:.1f}];")
+    if gas:
+        out.append("")
     for name, (ph, a, r_hub) in cams.items():
         pts = []
         rmin = r_hub + 7
@@ -681,10 +735,17 @@ def main():
     tau2, tau4 = mk_tau(m2, c2), mk_tau(m4, c4)
     ph2 = (-math.atan2(c2[0], c2[2]), math.radians(150))
     ph4 = (-math.atan2(c4[0], c4[2]), math.radians(160))
-    K2, K4 = 8000.0, 5000.0                    # 스프링 강성 [N/m]
-    p2, a2, F02, x2 = cam_profile(tau2, K2, 0.090, *ph2)
-    p4, a4, F04, x4 = cam_profile(tau4, K4, 0.072, *ph4)
-    write_cam_scad({"CAM_J2": (p2, a2, cA[2] / 2), "CAM_J4": (p4, a4, cB[2] / 2)})
+    K2 = K4 = GAS_KP                           # 가스 스프링 진행률 F2/F1
+    # 스트로크는 링크가 내주는 자리가 정한다. 가스 스프링은 소모품이라
+    # 접착된 CFRP 튜브 안에 묻으면 교체할 수 없다 — 튜브 *옆* 에 붙이고,
+    # 요크(60)와 반대쪽 카트리지(25) 사이 여유에서 길이를 뽑는다.
+    # 신장 전장 2S+56 에 앵커 브래킷 40 을 더한 것이 그 여유 안에 들어간다.
+    S2 = ((L2 - J3_Z - 85.0) - 104.0) / 2.0 / 1000.0
+    S4 = ((L3 - J5_Z - 85.0) - 104.0) / 2.0 / 1000.0
+    p2, a2, F02, x2 = cam_profile(tau2, K2, S2, *ph2)
+    p4, a4, F04, x4 = cam_profile(tau4, K4, S4, *ph4)
+    write_cam_scad({"CAM_J2": (p2, a2, cA[2] / 2), "CAM_J4": (p4, a4, cB[2] / 2)},
+                   {"GS_J2": (x2, F02 * K2), "GS_J4": (x4, F04 * K4)})
     json.dump({nm: dict(phi=[math.degrees(x) for x in ph], a=[float(x) * 1000 for x in aa],
                         tau=[tf(x) for x in ph], m=mm, cg=list(cc), k=kk,
                         F0=ff, stroke=xx * 1000)
@@ -701,18 +762,30 @@ def main():
         print(f"  {nm}: 하류질량 {m:5.2f} kg · 중심 ({c[0]:+.0f},{c[2]:+.0f}) mm · "
               f"최대토크 {tau(math.radians(90)):5.1f} N·m")
         print(f"      캠 반경 {a.min()*1000:.0f}~{a.max()*1000:.0f} mm · "
-              f"스프링 k {K/1000:.0f} N/mm 프리로드 {F0:.0f} N → "
-              f"최대 {F0+K*x:.0f} N · 케이블 행정 {x*1000:.0f} mm")
+              f"가스 스프링 {F0:.0f} N (신장) → {F0*K:.0f} N (압축) · "
+              f"스트로크 {x*1000:.0f} mm · 전장 {gas_len(x, F0*K)[0]:.0f} mm "
+              f"Ø{gas_len(x, F0*K)[2]:.0f}")
         print(f"      보상 유효 {math.degrees(ph[0]):+.0f}°~{math.degrees(ph[1]):.0f}°")
 
-    if not args.no_scad:                        # 캠은 프로파일이 바뀌었으니 다시
-        for pid in ("G3", "G6"):
+    # 가스 스프링 지름은 힘 등급에서 나오므로 배치는 해를 얻은 뒤에 확정한다.
+    # 부품 렌더(1단계)는 gen_cam.scad 를 읽는데 그 파일은 여기서 쓰인다 —
+    # 그래서 캠과 스프링은 이 시점에 다시 렌더해야 한 빌드 뒤처지지 않는다.
+    for pid, lk, st, fo, dtube in (("G1", "link2", x2, F02 * K2, P["D2"]),
+                                   ("G4", "link4", x4, F04 * K4, P["D3"])):
+        off = dtube / 2 + gas_len(st, fo)[2] / 2 + 4
+        for it in ASM:
+            if it["part"] == pid and it["link"] == lk:
+                it["ops"][0] = ("t", [0, -off, it["ops"][0][1][2]])
+
+    if not args.no_scad:                        # 프로파일이 바뀌었으니 다시
+        for pid in ("G1", "G2", "G3", "G4", "G5", "G6"):
             render(pid, None, True)
-        for pid in ("G3", "G6"):
+        for pid in ("G1", "G2", "G3", "G4", "G5", "G6"):
             tri = read_stl(os.path.join(PARTS, pid + ".stl"))
             vol, cen, I0 = mass_props(tri)
-            PROP[(pid, None)].update(tri=tri, vol=vol, cen=cen, I0=I0,
-                                     mass=vol / 1000.0 * RHO["steel"] / 1000.0)
+            PROP[(pid, None)].update(
+                tri=tri, vol=vol, cen=cen, I0=I0,
+                mass=vol / 1000.0 * RHO[PROP[(pid, None)]["mat"]] / 1000.0)
 
     # ── 5. 링크 메시 + 질량 특성 ─────────────────────────────────
     print("── 링크 메시 ──")
