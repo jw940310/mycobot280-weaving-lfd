@@ -186,7 +186,7 @@ grid += "".join(f'<line class="ln-t" x1="{X0}" y1="{py(f)}" x2="{X1}" y2="{py(f)
 
 V = f'''
   <text class="tb" x="40" y="34">위빙 대역 공진이 작업 반경을 자른다</text>
-  <text class="tm" x="40" y="56">손목 이후 질량 예산 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)이 들어간 값이다. REV 2 실측은 2.85 kg 이라 여유가 있다.</text>
+  <text class="tm" x="40" y="56">손목 이후 질량 예산 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)이 들어간 값이다. REV 2 실측은 2.70 kg 이라 여유가 있다.</text>
   <text class="tm" x="40" y="74">기준선 21 Hz 는 위빙 사양 0.5~3 Hz 에서 weave_params.extract() 진폭 오차 2 % 로 역산한 값 — 결정 근거 문서 §1.</text>
 
   <rect class="fh" x="{X0}" y="{py(21.)}" width="{X1-X0}" height="{Y1-py(21.)}" opacity="0.55"/>
@@ -392,6 +392,7 @@ Y = f'''
   <text class="tb" x="40" y="34">말단 상세 — 손목에서 아크까지 · Lincoln Magnum PRO 550 (K2655-2)</text>
   <text class="tm" x="40" y="56">Scale 1:1.28 · 단위 mm. 형상은 docs/K2655-2.STEP 실측이다 — 배럴 Ø36.2, 건튜브 Ø19.05 가 R136.5 로 60° 꺾인다(KP2869-60).</text>
   <text class="tm" x="40" y="74">계측 경로(청록)와 용접 전류(주황)가 G10 에서 끊긴다. 배럴 축은 J7 축에서 90 mm 옆 — 그래야 손잡이·후단이 전완을 비껴간다.</text>
+  <text class="tm" x="40" y="92">칼라는 손 <tspan font-weight="600">뒤</tspan> 맨살 원통(z −65~−15, Ø36.33)을 문다. 트리거 하우징 Ø62 를 무는 설계는 조립 자체가 불가능하다.</text>
 
   <rect class="ln-b fp" x="{WX-18:.0f}" y="{WY-56:.0f}" width="36" height="42"/>
   <text class="tm" x="{WX+30:.0f}" y="{WY-38:.0f}">전완 Ø75×t3</text>
@@ -411,17 +412,24 @@ Y = f'''
   <rect class="hot" x="{WX-26:.0f}" y="{gz(4):.0f}" width="52" height="15" style="fill:url(#hxh);stroke-width:2.4"/>
   <text class="th" x="{WX+58:.0f}" y="{gz(28):.0f}">G10 절연 블록 — 여기서 전류가 끊긴다</text>
 
-  <rect class="ln-b fp" x="{BX-6:.0f}" y="{gz(22):.0f}" width="{WX-BX+12:.0f}" height="13"/>
-  <text class="ta" x="{BX-34:.0f}" y="{gz(26):.0f}" text-anchor="end">오프셋 브래킷 90</text>
-  <rect class="ln-b fp" x="{BX-26:.0f}" y="{gz(6):.0f}" width="52" height="40"/>
-  <text class="tm" x="{BX-34:.0f}" y="{gz(44):.0f}" text-anchor="end">새들 클램프 · 건 Y=0</text>
+  <rect class="fh" x="{BX-45*SY:.0f}" y="{gz(-5):.0f}" width="{90*SY:.0f}" height="{95*SY:.0f}" opacity="0.30"/>
+  <text class="th" x="{BX-45*SY-10:.0f}" y="{gz(70):.0f}" text-anchor="end">손자리</text>
+  <text class="tm" x="{BX-45*SY-10:.0f}" y="{gz(48):.0f}" text-anchor="end">트리거 하우징 Ø62</text>
+  <text class="tm" x="{BX-45*SY-10:.0f}" y="{gz(26):.0f}" text-anchor="end">반경 45 · z −5~+90</text>
+  <path class="ln-b fp" d="M{WX-24:.0f},{gz(30):.0f} L{WX-12:.0f},{gz(30):.0f}
+     L{BX+27*SY:.0f},{gz(-15):.0f} L{BX+27*SY:.0f},{gz(-65):.0f}
+     L{BX+17*SY:.0f},{gz(-65):.0f} L{BX-24:.0f},{gz(18):.0f} Z"/>
+  <rect class="ln-b fp" x="{BX-27*SY:.0f}" y="{gz(-65):.0f}" width="{54*SY:.0f}" height="{50*SY:.0f}"/>
+  <text class="ta" x="{BX-27*SY-10:.0f}" y="{gz(-58):.0f}" text-anchor="end">분할 클램프 칼라</text>
+  <text class="tm" x="{BX-27*SY-10:.0f}" y="{gz(-42):.0f}" text-anchor="end">z −65~−15 · 맨살 Ø36.33</text>
+  <text class="tm" x="{BX-27*SY-10:.0f}" y="{gz(-26):.0f}" text-anchor="end">손 뒤에서 문다</text>
 
   <rect class="ln-b fp" x="{BX-14:.0f}" y="{gz(-114):.0f}" width="28" height="{(114+3)*SY:.0f}"/>
   <rect class="ln-b fp" x="{BX-20:.0f}" y="{gz(3):.0f}" width="40" height="{105*SY:.0f}"/>
   <rect class="ln-b fp" x="{BX-14:.0f}" y="{gz(108):.0f}" width="28" height="{20*SY:.0f}"/>
   <text class="tm" x="{BX-34:.0f}" y="{gz(-100):.0f}" text-anchor="end">후단 · 케이블</text>
   <text class="tm" x="{BX-34:.0f}" y="{gz(-84):.0f}" text-anchor="end">손목보다 17 아래</text>
-  <text class="tm" x="{BX-34:.0f}" y="{gz(80):.0f}" text-anchor="end">배럴 Ø36.2</text>
+  <text class="tm" x="{WX-46:.0f}" y="{gz(150):.0f}" text-anchor="end">배럴 Ø36.33 (맨살)</text>
 
   <polyline class="tb-o" points="{_neck_d}" stroke-width="{19.05*SY:.1f}"/>
   <polyline class="tb-i" points="{_neck_d}" stroke-width="{13.5*SY:.1f}"/>
@@ -433,8 +441,8 @@ Y = f'''
   <text class="th" x="{TIPX+16:.0f}" y="{TIPY+5:.0f}">TCP · 아크</text>
   <text class="tm" x="{TIPX-64:.0f}" y="{TIPY-30:.0f}" text-anchor="end">노즐 Ø25.4</text>
 
-  <rect class="acc fa" x="{WX+22:.0f}" y="{gz(24):.0f}" width="34" height="16"/>
-  <text class="ta" x="{WX+62:.0f}" y="{gz(46):.0f}">IMU</text>
+  <rect class="acc fa" x="{WX-14:.0f}" y="{gz(30):.0f}" width="30" height="14"/>
+  <text class="ta" x="{WX+24:.0f}" y="{gz(42):.0f}">IMU</text>
 
   <line class="ln-d" x1="{BX:.0f}" y1="{gz(-128):.0f}" x2="{WX:.0f}" y2="{gz(-128):.0f}" marker-start="url(#am)" marker-end="url(#am)"/>
   <text class="tm" x="{(BX+WX)/2:.0f}" y="{gz(-136):.0f}" text-anchor="middle">90</text>

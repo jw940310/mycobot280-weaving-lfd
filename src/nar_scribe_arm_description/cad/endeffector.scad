@@ -13,7 +13,6 @@
 // 60/70/80 mm 는 건 후단이 전완을 2~5 mm 로 스친다.
 include <cartridge.scad>
 
-D_BARREL_CAD = 36.2;      // K2655-2 실측 배럴경 (docs/K2655-2.STEP)
 
 // E1 J7 플랜지 + 페디스털 — 스테이지가 있던 39 mm 를 채우는 강체.
 // 안을 파내 배선을 통과시킨다(슬립링 → 토치 케이블). 벽 7 mm.
@@ -50,51 +49,55 @@ module e8_g10_block() {
 //
 // 좌표는 토치 프레임 그대로다: 원점 = 배럴 축, +Z = 노즐 쪽.
 // 배럴을 페디스털 *위* 에 얹으면 손목 스택이 74 mm 두꺼워져 L4 가 408 → 481
-// 로 늘어난다. 그러면 도달·공진·오차 예산이 전부 다시 계산돼야 한다. 그래서
-// 브래킷을 Z 자로 꺾어 배럴을 페디스털과 *같은 높이* 에서 옆으로 물게 했다.
-// 덕분에 §3 의 L4 = 408.3 이 그대로 유지되고, 편심 모멘트 팔도 짧아진다.
+// 로 늘어난다. 그래서 브래킷을 Z 자로 꺾어 배럴을 페디스털과 *같은 높이*
+// 에서 옆으로 물게 했다.
+//
+// **무는 자리는 손 뒤다.** 트리거 하우징이 z -5~+90 을 차지하고 거기가 곧
+// 손자리다 — 그 위를 물면 용접사가 총을 못 잡고, 애초에 Ø36 보어가 Ø62
+// 하우징을 지나가지 못해 조립도 안 된다. 리브는 z 가 내려가면서 바깥으로
+// 비스듬히 빠져 E1 페디스털을 피하고, 손자리 반경 45 안으로 들어오지 않는다.
 //
 // 전류 경로: 토치 → 칼라 → 리브 → 베이스판 → E8 G10 → E1 페디스털.
 // 절연체가 하중 경로 위에 그대로 있어야 아크 전류가 계측계로 못 들어온다.
 module e9_offset_bracket() {
-  r = D_BARREL_CAD/2; wall = 9; bz0 = 18; bz1 = 30; ch = 76;
+  r = D_BARREL_CAD/2; wall = 9; bz0 = 18; bz1 = 30;
+  ch = CLAMP_Z1 - CLAMP_Z0; cz = (CLAMP_Z0 + CLAMP_Z1)/2;
   difference() {
     union() {
-      translate([-24,-19,bz0]) cube([48, 38, bz1-bz0]);        // G10 위 베이스판
-      for (sy=[-1,1]) translate([0, sy*13-4, 0]) hull() {      // 꺾인 리브 2장
-        translate([-22, 0, bz0]) cube([22, 8, bz1-bz0]);
-        translate([-GUN_OFF+r, 0, -ch/2]) cube([10, 8, ch]);
+      translate([-24,-19,bz0]) cube([48, 38, bz1-bz0]);          // G10 위 베이스판
+      for (sy=[-1,1]) translate([0, sy*13-4, 0]) hull() {        // 비스듬한 리브 2장
+        translate([-24, 0, bz0]) cube([12, 8, bz1-bz0]);
+        translate([-GUN_OFF+r+wall-10, 0, CLAMP_Z0]) cube([10, 8, ch]);
       }
-      translate([-GUN_OFF, -(r+wall), -ch/2])                  // 반쪽 칼라 (+X 측)
+      translate([-GUN_OFF, -(r+wall), CLAMP_Z0])                 // 반쪽 칼라 (+X 측)
         cube([r+wall, 2*(r+wall), ch]);
     }
-    // 클램프 보어는 배럴경과 같으면 두 원통면이 겹친다 — 페이로드는
-    // STEP, 브래킷은 OpenSCAD 라 삼각형 분할까지 달라 더 심하다.
-    translate([-GUN_OFF,0,0])
-      cylinder(h=ch+2, d=D_BARREL_CAD+2*FIT_GAP, center=true);
-    for (sy=[-1,1], sz=[-1,1])                                 // 클램프 볼트 (X 방향)
-      translate([-GUN_OFF-30, sy*(r+6), sz*ch*0.32])
+    // 보어는 맨살 배럴 + FIT_GAP. 칼라는 반드시 분할형이다 — 후단 부트 Ø41
+    // 과 트리거 하우징 Ø62 사이에 갇혀 있어 통짜 링은 끼울 수가 없다.
+    translate([-GUN_OFF,0,CLAMP_Z0-1])
+      cylinder(h=ch+2, d=D_BARREL_CAD+2*FIT_GAP);
+    for (sy=[-1,1], sz=[-1,1])                                   // 클램프 볼트 (X 방향)
+      translate([-GUN_OFF-30, sy*(r+6), cz+sz*ch*0.3])
         rotate([0,90,0]) cylinder(h=52, d=6.4);
     for (sx=[-1,1], sy=[-1,1])
-      translate([sx*17, sy*13, bz0-1]) cylinder(h=bz1-bz0+2, d=5.2);
-    translate([-GUN_OFF-1, -(r+wall+1), -ch/2-1])              // 칼라 살빼기
+      translate([sx*EP_BX, sy*EP_BY, bz0-1]) cylinder(h=bz1-bz0+2, d=5.2);
+    translate([-GUN_OFF-1, -(r+wall+1), CLAMP_Z0-1])             // 칼라 살빼기
       cube([r+wall*0.45, 2*(r+wall+1), ch*0.22]);
   }
 }
 // E10 클램프 캡 — 칼라의 −X 반쪽. 볼트 4개로 배럴을 문다.
 module e10_clamp_cap() {
-  r = D_BARREL_CAD/2; wall = 9; ch = 76;
+  r = D_BARREL_CAD/2; wall = 9;
+  ch = CLAMP_Z1 - CLAMP_Z0; cz = (CLAMP_Z0 + CLAMP_Z1)/2;
   difference() {
-    translate([-GUN_OFF-(r+wall), -(r+wall), -ch/2])
+    translate([-GUN_OFF-(r+wall), -(r+wall), CLAMP_Z0])
       cube([r+wall, 2*(r+wall), ch]);
-    // 클램프 보어는 배럴경과 같으면 두 원통면이 겹친다 — 페이로드는
-    // STEP, 브래킷은 OpenSCAD 라 삼각형 분할까지 달라 더 심하다.
-    translate([-GUN_OFF,0,0])
-      cylinder(h=ch+2, d=D_BARREL_CAD+2*FIT_GAP, center=true);
+    translate([-GUN_OFF,0,CLAMP_Z0-1])
+      cylinder(h=ch+2, d=D_BARREL_CAD+2*FIT_GAP);
     for (sy=[-1,1], sz=[-1,1])
-      translate([-GUN_OFF-30, sy*(r+6), sz*ch*0.32])
+      translate([-GUN_OFF-30, sy*(r+6), cz+sz*ch*0.3])
         rotate([0,90,0]) cylinder(h=52, d=6.4);
-    translate([-GUN_OFF-(r+wall)-1, -(r+wall+1), -ch/2-1])
+    translate([-GUN_OFF-(r+wall)-1, -(r+wall+1), CLAMP_Z0-1])
       cube([wall*0.55, 2*(r+wall+1), ch*0.22]);
   }
 }

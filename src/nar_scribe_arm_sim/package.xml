@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nar_scribe_arm_sim</name>
+  <version>0.1.0</version>
+  <description>
+    NAR Scribe Arm 위빙 시연 시뮬레이션. 이 팔은 구동기가 없는 계측 암이라
+    구동 시뮬레이션이 아니라 시연 시뮬레이션이다 — "용접사가 토치 끝으로 이
+    위빙을 그렸다면 관절 7개가 어떻게 돌고, 인코더가 얼마나 정확히 받아
+    적는가". URDF 에서 뽑은 수치 IK(감쇠최소자승)로 풀어 RViz 에서 재생하고,
+    같은 파이프라인으로 arm_design.html §10 수용 시험 4(위빙 재현) ·
+    4b(위빙 평면 정렬) · 4d(특이점 회피)를 기구 제작 전에 미리 돌린다.
+    위빙 파형과 궤적 CSV 스키마 v1 은 mycobot_280_lfd_data 것을 그대로 쓴다.
+  </description>
+  <maintainer email="jw940310@gmail.com">jwkim</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>nar_scribe_arm_description</exec_depend>
+  <!-- 위빙 파형 정의(synth)와 궤적 스키마 v1, 그리고 되뽑기(weave_params).
+       파형 정의가 워크스페이스에 둘 있으면 언젠가 어긋나고, 어긋나는 순간
+       수용 시험 4 의 "주입 후 되뽑기" 비교가 무의미해진다. -->
+  <exec_depend>mycobot_280_lfd_data</exec_depend>
+  <exec_depend>mycobot_280_lfd_dmp</exec_depend>
+
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -268,7 +268,7 @@ put("E1", None, "link7", [])
 put("E8", None, "torch_mount", [])
 put("E9", None, "torch_mount", [])
 put("E10", None, "torch_mount", [])
-put("E12", None, "torch_mount", [("t", [42, 0, 30])])
+put("E12", None, "torch_mount", [("t", [6, 0, 30])])   # 베이스판 위
 
 LINKS = ["base", "link1", "link2", "link3", "link4", "link5", "link6", "link7",
          "torch_mount"]
@@ -796,6 +796,17 @@ def main():
         ("전완 튜브 자유장 > 0", T4_LEN > 40, f"{T4_LEN:.0f} mm"),
         ("배럴이 페디스털을 안 문다", GUN_OFF - 18.1 > P["EP_W"] / 2,
          f"{GUN_OFF-18.1:.0f} vs {P['EP_W']/2:.0f} mm"),
+        # 파지 — 용접사가 평소 파지법을 유지할 수 있어야 한다.
+        ("클램프가 손자리를 안 문다", P["CLAMP_Z1"] <= P["GRIP_Z0"],
+         f"칼라 끝 {P['CLAMP_Z1']:.0f} vs 손자리 시작 {P['GRIP_Z0']:.0f} mm"),
+        ("클램프가 맨살 원통 안에 있다",
+         P["CLAMP_Z0"] >= -75 and P["CLAMP_Z1"] <= -5,
+         f"{P['CLAMP_Z0']:.0f}~{P['CLAMP_Z1']:.0f} vs 맨살 -75~-5 mm"),
+        ("클램프 보어가 배럴보다 크다",
+         P["D_BARREL_CAD"] + 2 * P["FIT_GAP"] > 36.33,
+         f"보어 {P['D_BARREL_CAD']+2*P['FIT_GAP']:.2f} vs 배럴 36.33 mm"),
+        ("칼라 길이가 배럴경 이상", P["CLAMP_Z1"] - P["CLAMP_Z0"] >= P["D_BARREL_CAD"],
+         f"{P['CLAMP_Z1']-P['CLAMP_Z0']:.0f} vs {P['D_BARREL_CAD']:.0f} mm"),
     ]
     nbad = 0
     for name, good, detail in rules:

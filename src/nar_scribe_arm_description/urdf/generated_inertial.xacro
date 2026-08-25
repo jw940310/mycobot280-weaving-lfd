@@ -6,7 +6,7 @@
     <inertial>
       <origin xyz="0.00000 -0.00000 -0.00048" rpy="0 0 0"/>
       <mass value="2.2870"/>
-      <inertia ixx="4.828659e-03" ixy="5.629142e-20" ixz="4.806015e-09" iyy="4.828636e-03" iyz="1.281368e-19" izz="6.392900e-03"/>
+      <inertia ixx="4.828659e-03" ixy="5.625822e-20" ixz="4.806015e-09" iyy="4.828636e-03" iyz="7.670493e-20" izz="6.392900e-03"/>
     </inertial>
   </xacro:macro>
   <xacro:macro name="inertial_link1">
@@ -18,9 +18,9 @@
   </xacro:macro>
   <xacro:macro name="inertial_link2">
     <inertial>
-      <origin xyz="0.00614 -0.00685 0.11638" rpy="0 0 0"/>
-      <mass value="3.6038"/>
-      <inertia ixx="7.479681e-02" ixy="7.638688e-04" ixz="1.922709e-03" iyy="7.410990e-02" iyz="-1.984862e-03" izz="4.762466e-03"/>
+      <origin xyz="0.00598 -0.00685 0.11653" rpy="0 0 0"/>
+      <mass value="3.6029"/>
+      <inertia ixx="7.471653e-02" ixy="7.439673e-04" ixz="1.870452e-03" iyy="7.399821e-02" iyz="-1.966196e-03" izz="4.729106e-03"/>
     </inertial>
   </xacro:macro>
   <xacro:macro name="inertial_link3">
@@ -32,9 +32,9 @@
   </xacro:macro>
   <xacro:macro name="inertial_link4">
     <inertial>
-      <origin xyz="0.00387 -0.00460 0.12123" rpy="0 0 0"/>
-      <mass value="2.3906"/>
-      <inertia ixx="5.304821e-02" ixy="2.985782e-04" ixz="9.078803e-04" iyy="5.255941e-02" iyz="-1.010644e-03" izz="2.468444e-03"/>
+      <origin xyz="0.00373 -0.00459 0.12137" rpy="0 0 0"/>
+      <mass value="2.3901"/>
+      <inertia ixx="5.299160e-02" ixy="2.880521e-04" ixz="8.734702e-04" iyy="5.248698e-02" iyz="-1.000020e-03" izz="2.451716e-03"/>
     </inertial>
   </xacro:macro>
   <xacro:macro name="inertial_link5">
@@ -55,14 +55,14 @@
     <inertial>
       <origin xyz="0.00018 0.00000 0.00645" rpy="0 0 0"/>
       <mass value="0.4825"/>
-      <inertia ixx="2.529118e-04" ixy="-1.493407e-22" ixz="-1.098803e-06" iyy="2.672913e-04" iyz="4.799789e-21" izz="1.750667e-04"/>
+      <inertia ixx="2.529118e-04" ixy="-1.276977e-22" ixz="-1.098803e-06" iyy="2.672913e-04" iyz="8.661044e-22" izz="1.750667e-04"/>
     </inertial>
   </xacro:macro>
   <xacro:macro name="inertial_torch_mount">
     <inertial>
-      <origin xyz="-0.03252 0.00127 0.04387" rpy="0 0 0"/>
-      <mass value="1.6198"/>
-      <inertia ixx="1.409333e-02" ixy="-1.781899e-04" ixz="-9.091022e-03" iyy="2.181277e-02" iyz="-5.937094e-04" izz="8.052947e-03"/>
+      <origin xyz="-0.02783 0.00140 0.04055" rpy="0 0 0"/>
+      <mass value="1.4674"/>
+      <inertia ixx="1.498010e-02" ixy="-1.685245e-04" ixz="-9.382882e-03" iyy="2.218915e-02" iyz="-6.005574e-04" izz="7.449147e-03"/>
     </inertial>
   </xacro:macro>
 </robot>

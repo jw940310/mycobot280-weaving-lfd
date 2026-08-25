@@ -1,0 +1,90 @@
+# 위빙 시연 재생 뷰. description 패키지의 display.rviz 를 상속하고 —
+# 깜빡임을 막는 두 설정(충돌 메시 끄기 · 근평면 5 cm)이 거기서 왔다 —
+# 작업물 마커와 궤적 두 개를 얹었다.
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /RobotModel1
+      Splitter Ratio: 0.5
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Enabled: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: 작업물
+      Topic:
+        Value: /weave_sim/workpiece
+        Durability Policy: Transient Local
+        Depth: 1
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: 주입 위빙
+      Topic:
+        Value: /weave_sim/weave_path
+        Durability Policy: Transient Local
+        Depth: 1
+      Color: 30; 190; 220
+      Line Style: Lines
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: 토치 궤적
+      Topic:
+        Value: /weave_sim/torch_trace
+        Durability Policy: Volatile
+        Depth: 1
+      Color: 250; 160; 40
+      Line Style: Billboards
+      Line Width: 0.0015
+      Enabled: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Show Names: true
+      Show Axes: true
+      Marker Scale: 0.15
+      Frames:
+        All Enabled: false
+        torch_tcp:
+          Value: true
+        weld_workpiece:
+          Value: true
+        base:
+          Value: true
+      Enabled: true
+  Global Options:
+    Fixed Frame: base
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Near Clip Distance: 0.05
+      Distance: 2.2
+      Focal Point:
+        X: 0.75
+        Y: 0
+        Z: 0.25
+      Pitch: 0.3
+      Yaw: 0.7
+      Name: Current View
+Window Geometry:
+  Height: 900
+  Width: 1400
