@@ -375,13 +375,14 @@ X = f"""
   <circle class="ln-b fn" cx="852" cy="196" r="62"/>
   <circle class="ln-b facc" cx="852" cy="196" r="32"/>
   <text class="tm" x="852" y="278" text-anchor="middle">REV 2·3 — 팔 폭 165 mm</text>
-  <text class="ta" x="948" y="188">REV 4</text>
+  <text class="ta" x="948" y="188">REV 5</text>
   <text class="ta" x="948" y="208">Ø85 그대로</text>
-  <text class="tm" x="774" y="316">시브 암(축 뒤 148) · 튜브 옆 스프링 팩 ·</text>
-  <text class="tm" x="774" y="336">케이블 앵커가 모두 없어졌다. 대신 어깨</text>
-  <text class="tm" x="774" y="356">소켓이 축 방향으로 122 mm 굵어진다 —</text>
-  <text class="tm" x="774" y="376">팔이 아니라 몸통이 자란 것이다.</text>
-  <text class="th" x="774" y="410">대가는 잔여 — 팁에 {J2C["res_fit"]/1.209:.1f} N 이 남는다 (§4).</text>
+  <text class="tm" x="774" y="312">시브 암(축 뒤 148) · 튜브 옆 스프링 팩 ·</text>
+  <text class="tm" x="774" y="332">케이블 앵커가 모두 없어졌다. 어깨 소켓은</text>
+  <text class="tm" x="774" y="352">축 방향으로 122 mm 자라지만, REV 5 에서</text>
+  <text class="tm" x="774" y="372">챔버가 카트리지 Ø88 <tspan font-weight="600">안</tspan>으로 들어가</text>
+  <text class="tm" x="774" y="392">소켓 지름이 128 → 108 mm 로 얇아졌다.</text>
+  <text class="th" x="774" y="426">대가는 잔여 — 팁에 {J2C["res_fit"]/1.209:.1f} N 이 남는다 (§4).</text>
 """
 B["X_힌지코일"] = {"vb": "0 0 1080 506", "body": X}
 

@@ -1060,13 +1060,19 @@ def main():
     DOWN4 = ["link4", "link5", "link6", "link7", "torch_mount"]
 
     def downstream(root, links):
-        """기준 링크에서 본 하류 (질량, 중심). 페이로드를 얹어서 준다."""
+        """기준 링크에서 본 하류 (질량, 중심). **페이로드는 빼고 준다.**
+
+        스프링이 드는 것은 기기 자체 중량뿐이다. 토치는 원래 작업에서도 사람이
+        들고 있었고, 그 무게까지 스프링이 지우면 손에 남는 감각이 실제 작업과
+        달라진다 — 이 리그의 목적이 시연 재현이므로 그건 손해다. FARO 도
+        자기 팔 무게만 든다 (프로브는 0.2 kg 이라 애초에 문제가 아니지만).
+
+        그래서 잔여력 판정도 팔만 본다. 토치 무게는 남는 게 아니라 **남겨야
+        하는 것**이라 잔여에 넣지 않는다.
+        """
         nonlocal LINK_OFF
         LINK_OFF = offsets_from(root)
-        m, c = beyond(links)
-        m += TORCH_KG
-        c = (c * (m - TORCH_KG) + TORCH_KG * (LINK_OFF["torch_mount"] + TORCH_CG)) / m
-        return m, c
+        return beyond(links)
 
     def spring_mass(r):
         """리본 + 양단 링 + 락킹 포스트의 해석 부피 [mm³] → 질량 [kg].
