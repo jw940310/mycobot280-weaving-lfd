@@ -627,6 +627,95 @@ def render(pid, size, force=False):
     return dst, True
 
 
+# ── 표시 전용 부품 URDF (분해 조립도) ────────────────────────────
+# 조립 정본은 nar_scribe_arm.urdf.xacro 다. 여기서 만드는 것은 **기구학이 없는**
+# 표시용 트리로, 부품 하나가 링크 하나가 된다. 그래야 RViz 의 Links 패널이
+# 부품마다 체크박스와 투명도를 준다 — 조립을 들여다보려고 만드는 파일이고,
+# 자세는 굳혀서 넣는다 (관절을 담지 않으므로 슬라이더도 없다).
+URDF_COL = {                       # 재료 → RGBA. 안 그러면 전부 같은 회색이다.
+    "al7075": (0.72, 0.75, 0.78, 1.0), "al6061": (0.66, 0.70, 0.73, 1.0),
+    "steel": (0.45, 0.48, 0.52, 1.0), "17-4ph": (0.52, 0.55, 0.58, 1.0),
+    "marag": (0.78, 0.64, 0.34, 1.0), "cfrp": (0.13, 0.14, 0.15, 1.0),
+    "g10": (0.55, 0.58, 0.36, 1.0), "glass": (0.72, 0.84, 0.87, 0.55),
+    "fr4": (0.20, 0.44, 0.28, 1.0), "brass": (0.78, 0.68, 0.36, 1.0),
+    "nbr": (0.20, 0.21, 0.22, 1.0), "torch": (0.62, 0.42, 0.28, 1.0),
+}
+
+
+def rot_to_rpy(R):
+    """URDF 의 rpy (고정축 · R = Rz(y)·Ry(p)·Rx(r)) 를 회전행렬에서 뽑는다."""
+    sy = max(-1.0, min(1.0, -R[2, 0]))
+    p = math.asin(sy)
+    if abs(sy) > 1 - 1e-9:                              # 짐벌 락
+        return math.atan2(-R[1, 2], R[1, 1]), p, 0.0
+    return math.atan2(R[2, 1], R[2, 2]), p, math.atan2(R[1, 0], R[0, 0])
+
+
+def part_mesh_path(pid, size):
+    if pid.startswith("K"):
+        return f"meshes/parts/torch/solid{int(pid[1:])}.stl"
+    return f"meshes/parts/{pid}{size or ''}.stl"
+
+
+def write_parts_urdf(out, pose="", explode=0.0):
+    """ASM 표를 그대로 URDF 로 옮긴다. 부품 1점 = 링크 1개 = 체크박스 1개."""
+    for k in range(len(TORCH_SOLIDS)):                  # 페이로드는 main 밖이라 여기서
+        put(f"K{k+1}", None, "torch_mount",
+            [("t", [-GUN_OFF, 0, 0]), ("m", GUN_R)], TORCH_SOLIDS[k][0])
+    q = [math.radians(float(v)) for v in pose.split(",")] if pose else [0.0] * 7
+    F = fk(q + [0.0, 0.0])
+    mats = dict(CART_PARTS and [(p, m) for p, m, _ in CART_PARTS])
+    mats.update({p: m for p, _, m, _ in BODY_PARTS})
+    names = dict([(p, n) for p, _, n in CART_PARTS])
+    names.update({p: n for p, _, _, n in BODY_PARTS})
+
+    L = ['<?xml version="1.0"?>',
+         "<!-- 자동 생성 — scripts/build_cad.py --parts-urdf.",
+         "     표시 전용이다. 관절이 없고 자세가 굳어 있다. 조립 정본은",
+         f"     nar_scribe_arm.urdf.xacro. 자세 J1..J7 = {[round(math.degrees(v),1) for v in q]} deg,",
+         f"     분해 계수 {explode:g}. -->",
+         '<robot name="nar_scribe_arm_parts">',
+         '  <link name="base"/>']
+    seen = {}
+    for m, c in URDF_COL.items():
+        L.append(f'  <material name="{m}"><color rgba="{c[0]} {c[1]} {c[2]} {c[3]}"/></material>')
+    for it in ASM:
+        pid, size = it["part"], it["size"]
+        mesh = part_mesh_path(pid, size)
+        if not os.path.exists(os.path.join(PKG, mesh)):
+            continue
+        Rl, tl = F[it["link"]]
+        Rp, tp = compose(it["ops"])
+        # 분해는 **링크 원점에서 바깥으로** 민다. 카트리지처럼 축을 따라
+        # 쌓인 부품이 축 방향으로 벌어지므로 속이 그대로 드러난다.
+        R, t = Rl @ Rp, tl + Rl @ (tp * (1.0 + explode))
+        key = f"{pid}{size or ''}"
+        seen[key] = seen.get(key, 0) + 1
+        ln = f"{key}__{it['link']}" + (f"_{seen[key]}" if seen[key] > 1 else "")
+        r_, p_, y_ = rot_to_rpy(R)
+        mat = mats.get(pid, "steel")
+        nm = names.get(pid, it.get("note") or key)
+        L += [f'  <!-- {nm} -->',
+              f'  <link name="{ln}"><visual>',
+              '    <origin xyz="0 0 0" rpy="0 0 0"/>',
+              f'    <geometry><mesh filename="package://nar_scribe_arm_description/{mesh}"'
+              '            scale="0.001 0.001 0.001"/></geometry>',
+              f'    <material name="{mat}"/>',
+              '  </visual></link>',
+              f'  <joint name="fix_{ln}" type="fixed">',
+              '    <parent link="base"/>',
+              f'    <child link="{ln}"/>',
+              f'    <origin xyz="{t[0]/1000:.6f} {t[1]/1000:.6f} {t[2]/1000:.6f}"'
+              f' rpy="{r_:.6f} {p_:.6f} {y_:.6f}"/>',
+              '  </joint>']
+    L.append("</robot>")
+    open(out, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    n = sum(1 for x in L if x.startswith("  <joint"))
+    print(f"부품 URDF {n} 링크 → {out}")
+    print(f"  자세 J1..J7 [deg] = {[round(math.degrees(v),1) for v in q]} · 분해 {explode:g}")
+    return n
+
+
 # ── 순기구학 ─────────────────────────────────────────────────────
 def fk(q):
     """q = J1..J7 [rad]. 링크별 (R, t) [mm]."""
@@ -698,8 +787,17 @@ def main():
                     help="--asm 자세. 관절 7개 [deg]. 기본 전부 0")
     ap.add_argument("--coarse", action="store_true",
                     help="--asm 에 간이 메시를 쓴다 (6 천 삼각형, 뷰어용)")
+    ap.add_argument("--parts-urdf", nargs="?", const="", metavar="OUT.urdf",
+                    help="부품 1점 = 링크 1개인 표시 전용 URDF (RViz 분해 조립도)")
+    ap.add_argument("--explode", type=float, default=0.0, metavar="F",
+                    help="--parts-urdf 분해 계수. 0 이면 조립 상태, 0.3~0.6 이 볼 만하다")
     args = ap.parse_args()
 
+    if args.parts_urdf is not None:
+        write_parts_urdf(args.parts_urdf
+                         or os.path.join(PKG, "urdf", "nar_scribe_arm_parts.urdf"),
+                         args.pose, args.explode)
+        return
     if args.asm is not None:
         write_assembly(args.asm or os.path.join(ASMD, "assembly.stl"),
                        args.pose, args.coarse)

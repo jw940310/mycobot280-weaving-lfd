@@ -30,3 +30,6 @@ src/filters/
 
 # Python 바이트코드
 __pycache__/
+
+# 조립 뷰어 중간 산출물 (docs/figures/_asm_data.py 가 초 단위로 다시 만든다)
+docs/figures/_asm_view.json

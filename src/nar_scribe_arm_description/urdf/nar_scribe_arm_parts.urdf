@@ -1,0 +1,1538 @@
+<?xml version="1.0"?>
+<!-- 자동 생성 — scripts/build_cad.py --parts-urdf.
+     표시 전용이다. 관절이 없고 자세가 굳어 있다. 조립 정본은
+     nar_scribe_arm.urdf.xacro. 자세 J1..J7 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] deg,
+     분해 계수 0. -->
+<robot name="nar_scribe_arm_parts">
+  <link name="base"/>
+  <material name="al7075"><color rgba="0.72 0.75 0.78 1.0"/></material>
+  <material name="al6061"><color rgba="0.66 0.7 0.73 1.0"/></material>
+  <material name="steel"><color rgba="0.45 0.48 0.52 1.0"/></material>
+  <material name="17-4ph"><color rgba="0.52 0.55 0.58 1.0"/></material>
+  <material name="marag"><color rgba="0.78 0.64 0.34 1.0"/></material>
+  <material name="cfrp"><color rgba="0.13 0.14 0.15 1.0"/></material>
+  <material name="g10"><color rgba="0.55 0.58 0.36 1.0"/></material>
+  <material name="glass"><color rgba="0.72 0.84 0.87 0.55"/></material>
+  <material name="fr4"><color rgba="0.2 0.44 0.28 1.0"/></material>
+  <material name="brass"><color rgba="0.78 0.68 0.36 1.0"/></material>
+  <material name="nbr"><color rgba="0.2 0.21 0.22 1.0"/></material>
+  <material name="torch"><color rgba="0.62 0.42 0.28 1.0"/></material>
+  <!-- 베이스 마운트 플레이트 (3점 키네마틱) -->
+  <link name="B1__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/B1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_B1__base" type="fixed">
+    <parent link="base"/>
+    <child link="B1__base"/>
+    <origin xyz="0.000000 0.000000 -0.026000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 키네마틱 V 시트 -->
+  <link name="B2__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/B2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_B2__base" type="fixed">
+    <parent link="base"/>
+    <child link="B2__base"/>
+    <origin xyz="0.039000 0.067550 -0.036000" rpy="0.000000 -0.000000 1.047198"/>
+  </joint>
+  <!-- 키네마틱 V 시트 -->
+  <link name="B2__base_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/B2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_B2__base_2" type="fixed">
+    <parent link="base"/>
+    <child link="B2__base_2"/>
+    <origin xyz="-0.078000 0.000000 -0.036000" rpy="0.000000 -0.000000 3.141593"/>
+  </joint>
+  <!-- 키네마틱 V 시트 -->
+  <link name="B2__base_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/B2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_B2__base_3" type="fixed">
+    <parent link="base"/>
+    <child link="B2__base_3"/>
+    <origin xyz="0.039000 -0.067550 -0.036000" rpy="0.000000 -0.000000 -1.047198"/>
+  </joint>
+  <!-- J1 샤프트 어댑터 -->
+  <link name="B3__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/B3.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_B3__base" type="fixed">
+    <parent link="base"/>
+    <child link="B3__base"/>
+    <origin xyz="0.000000 0.000000 -0.026000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 롤 -->
+  <link name="C2LA__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2LA.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2LA__base" type="fixed">
+    <parent link="base"/>
+    <child link="C2LA__base"/>
+    <origin xyz="0.000000 0.000000 0.066000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4A__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4A__base" type="fixed">
+    <parent link="base"/>
+    <child link="C4A__base"/>
+    <origin xyz="0.000000 -0.000000 0.047000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6A__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6A__base" type="fixed">
+    <parent link="base"/>
+    <child link="C6A__base"/>
+    <origin xyz="0.000000 -0.000000 0.011000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9A__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9A__base" type="fixed">
+    <parent link="base"/>
+    <child link="C9A__base"/>
+    <origin xyz="0.000000 -0.000000 0.062000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 슬립링 (롤 축 무한 회전) -->
+  <link name="C12A__base"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C12A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="brass"/>
+  </visual></link>
+  <joint name="fix_C12A__base" type="fixed">
+    <parent link="base"/>
+    <child link="C12A__base"/>
+    <origin xyz="0.000000 -0.000000 0.052000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 어깨 듀얼 소켓 조인트 (J1 요 + J2 피치) -->
+  <link name="S1__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/S1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_S1__link1" type="fixed">
+    <parent link="base"/>
+    <child link="S1__link1"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C1A__link1"/>
+    <origin xyz="0.000000 0.000000 0.066000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C3A__link1"/>
+    <origin xyz="0.000000 -0.000000 0.054000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C3A__link1_2"/>
+    <origin xyz="0.000000 -0.000000 0.018000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C5A__link1"/>
+    <origin xyz="0.000000 -0.000000 0.047000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C7A__link1"/>
+    <origin xyz="0.000000 -0.000000 0.004000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C8A__link1"/>
+    <origin xyz="0.000000 -0.000000 0.056000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C8A__link1_2"/>
+    <origin xyz="0.000000 -0.000000 -0.002000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C10A__link1"/>
+    <origin xyz="0.000000 -0.000000 0.059200" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C11A__link1"/>
+    <origin xyz="0.000000 -0.000000 0.052600" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13A__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13A__link1" type="fixed">
+    <parent link="base"/>
+    <child link="C13A__link1"/>
+    <origin xyz="0.000000 0.000000 0.066000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C1A__link1_2"/>
+    <origin xyz="0.000000 -0.033000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3A__link1_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3A__link1_3" type="fixed">
+    <parent link="base"/>
+    <child link="C3A__link1_3"/>
+    <origin xyz="0.000000 -0.021000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3A__link1_4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3A__link1_4" type="fixed">
+    <parent link="base"/>
+    <child link="C3A__link1_4"/>
+    <origin xyz="0.000000 0.015000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C5A__link1_2"/>
+    <origin xyz="0.000000 -0.014000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C7A__link1_2"/>
+    <origin xyz="0.000000 0.029000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8A__link1_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8A__link1_3" type="fixed">
+    <parent link="base"/>
+    <child link="C8A__link1_3"/>
+    <origin xyz="0.000000 -0.023000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8A__link1_4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8A__link1_4" type="fixed">
+    <parent link="base"/>
+    <child link="C8A__link1_4"/>
+    <origin xyz="0.000000 0.035000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C10A__link1_2"/>
+    <origin xyz="0.000000 -0.026200 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C11A__link1_2"/>
+    <origin xyz="0.000000 -0.019600 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13A__link1_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13A__link1_2" type="fixed">
+    <parent link="base"/>
+    <child link="C13A__link1_2"/>
+    <origin xyz="0.000000 -0.033000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J2 와인드업 조정 플레이트 (원호 슬롯 + 접선 나사) -->
+  <link name="G3__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G3.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_G3__link1" type="fixed">
+    <parent link="base"/>
+    <child link="G3__link1"/>
+    <origin xyz="0.000000 0.033000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J2 머신드 코일 토션 스프링 (치수는 _cam.json) -->
+  <link name="G1__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="marag"/>
+  </visual></link>
+  <joint name="fix_G1__link1" type="fixed">
+    <parent link="base"/>
+    <child link="G1__link1"/>
+    <origin xyz="0.000000 0.043000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J2 스프링 챔버 커버 -->
+  <link name="G8__link1"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G8.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_G8__link1" type="fixed">
+    <parent link="base"/>
+    <child link="G8__link1"/>
+    <origin xyz="0.000000 0.148000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 피치 -->
+  <link name="C2SA__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2SA.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2SA__link2" type="fixed">
+    <parent link="base"/>
+    <child link="C2SA__link2"/>
+    <origin xyz="0.000000 -0.033000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4A__link2_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4A__link2_2" type="fixed">
+    <parent link="base"/>
+    <child link="C4A__link2_2"/>
+    <origin xyz="0.000000 -0.014000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6A__link2_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6A__link2_2" type="fixed">
+    <parent link="base"/>
+    <child link="C6A__link2_2"/>
+    <origin xyz="0.000000 0.022000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9A__link2_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9A.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9A__link2_2" type="fixed">
+    <parent link="base"/>
+    <child link="C9A__link2_2"/>
+    <origin xyz="0.000000 -0.029000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J2 스프링 아버 — 샤프트 관통 · 요크 직결 -->
+  <link name="G2__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_G2__link2" type="fixed">
+    <parent link="base"/>
+    <child link="G2__link2"/>
+    <origin xyz="0.000000 0.000000 0.200000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J2 피치 출력 요크 -->
+  <link name="A1__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/A1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_A1__link2" type="fixed">
+    <parent link="base"/>
+    <child link="A1__link2"/>
+    <origin xyz="0.000000 0.000000 0.200000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 상완 하단 테이퍼 슬리브 -->
+  <link name="T2__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/T2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_T2__link2" type="fixed">
+    <parent link="base"/>
+    <child link="T2__link2"/>
+    <origin xyz="0.000000 0.000000 0.312000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 상완 CFRP 튜브 Ø85 × t3 -->
+  <link name="T1__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/T1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="cfrp"/>
+  </visual></link>
+  <joint name="fix_T1__link2" type="fixed">
+    <parent link="base"/>
+    <child link="T1__link2"/>
+    <origin xyz="0.000000 0.000000 0.293400" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 상완 상단 테이퍼 슬리브 -->
+  <link name="T3__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/T3.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_T3__link2" type="fixed">
+    <parent link="base"/>
+    <child link="T3__link2"/>
+    <origin xyz="0.000000 0.000000 0.490400" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 롤 -->
+  <link name="C2LB__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2LB.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2LB__link2" type="fixed">
+    <parent link="base"/>
+    <child link="C2LB__link2"/>
+    <origin xyz="0.000000 0.000000 0.585000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4B__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4B__link2" type="fixed">
+    <parent link="base"/>
+    <child link="C4B__link2"/>
+    <origin xyz="0.000000 -0.000000 0.566000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6B__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6B__link2" type="fixed">
+    <parent link="base"/>
+    <child link="C6B__link2"/>
+    <origin xyz="0.000000 -0.000000 0.536000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9B__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9B__link2" type="fixed">
+    <parent link="base"/>
+    <child link="C9B__link2"/>
+    <origin xyz="0.000000 -0.000000 0.581000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 슬립링 (롤 축 무한 회전) -->
+  <link name="C12B__link2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C12B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="brass"/>
+  </visual></link>
+  <joint name="fix_C12B__link2" type="fixed">
+    <parent link="base"/>
+    <child link="C12B__link2"/>
+    <origin xyz="0.000000 -0.000000 0.571000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 팔꿈치 듀얼 소켓 조인트 (J3 롤 + J4 피치) -->
+  <link name="S2__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/S2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_S2__link3" type="fixed">
+    <parent link="base"/>
+    <child link="S2__link3"/>
+    <origin xyz="0.000000 0.000000 0.585000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C1B__link3"/>
+    <origin xyz="0.000000 0.000000 0.585000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C3B__link3"/>
+    <origin xyz="0.000000 -0.000000 0.573000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C3B__link3_2"/>
+    <origin xyz="0.000000 -0.000000 0.543000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C5B__link3"/>
+    <origin xyz="0.000000 -0.000000 0.566000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C7B__link3"/>
+    <origin xyz="0.000000 -0.000000 0.529000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C8B__link3"/>
+    <origin xyz="0.000000 -0.000000 0.575000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C8B__link3_2"/>
+    <origin xyz="0.000000 -0.000000 0.523000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C10B__link3"/>
+    <origin xyz="0.000000 -0.000000 0.578200" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C11B__link3"/>
+    <origin xyz="0.000000 -0.000000 0.571600" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13B__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13B__link3" type="fixed">
+    <parent link="base"/>
+    <child link="C13B__link3"/>
+    <origin xyz="0.000000 0.000000 0.585000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C1B__link3_2"/>
+    <origin xyz="0.000000 -0.029000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3B__link3_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3B__link3_3" type="fixed">
+    <parent link="base"/>
+    <child link="C3B__link3_3"/>
+    <origin xyz="0.000000 -0.017000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3B__link3_4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3B__link3_4" type="fixed">
+    <parent link="base"/>
+    <child link="C3B__link3_4"/>
+    <origin xyz="0.000000 0.013000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C5B__link3_2"/>
+    <origin xyz="0.000000 -0.010000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C7B__link3_2"/>
+    <origin xyz="0.000000 0.027000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8B__link3_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8B__link3_3" type="fixed">
+    <parent link="base"/>
+    <child link="C8B__link3_3"/>
+    <origin xyz="0.000000 -0.019000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8B__link3_4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8B__link3_4" type="fixed">
+    <parent link="base"/>
+    <child link="C8B__link3_4"/>
+    <origin xyz="0.000000 0.033000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C10B__link3_2"/>
+    <origin xyz="0.000000 -0.022200 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C11B__link3_2"/>
+    <origin xyz="0.000000 -0.015600 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13B__link3_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13B__link3_2" type="fixed">
+    <parent link="base"/>
+    <child link="C13B__link3_2"/>
+    <origin xyz="0.000000 -0.029000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J4 와인드업 조정 플레이트 -->
+  <link name="G6__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G6.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_G6__link3" type="fixed">
+    <parent link="base"/>
+    <child link="G6__link3"/>
+    <origin xyz="0.000000 0.029000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J4 머신드 코일 토션 스프링 (치수는 _cam.json) -->
+  <link name="G4__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G4.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="marag"/>
+  </visual></link>
+  <joint name="fix_G4__link3" type="fixed">
+    <parent link="base"/>
+    <child link="G4__link3"/>
+    <origin xyz="0.000000 0.039000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J4 스프링 챔버 커버 -->
+  <link name="G9__link3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G9.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_G9__link3" type="fixed">
+    <parent link="base"/>
+    <child link="G9__link3"/>
+    <origin xyz="0.000000 0.124000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 피치 -->
+  <link name="C2SB__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2SB.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2SB__link4" type="fixed">
+    <parent link="base"/>
+    <child link="C2SB__link4"/>
+    <origin xyz="0.000000 -0.029000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4B__link4_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4B__link4_2" type="fixed">
+    <parent link="base"/>
+    <child link="C4B__link4_2"/>
+    <origin xyz="0.000000 -0.010000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6B__link4_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6B__link4_2" type="fixed">
+    <parent link="base"/>
+    <child link="C6B__link4_2"/>
+    <origin xyz="0.000000 0.020000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9B__link4_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9B.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9B__link4_2" type="fixed">
+    <parent link="base"/>
+    <child link="C9B__link4_2"/>
+    <origin xyz="0.000000 -0.025000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J4 스프링 아버 -->
+  <link name="G5__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/G5.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_G5__link4" type="fixed">
+    <parent link="base"/>
+    <child link="G5__link4"/>
+    <origin xyz="0.000000 0.000000 0.630000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- J4 피치 출력 요크 -->
+  <link name="A2__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/A2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_A2__link4" type="fixed">
+    <parent link="base"/>
+    <child link="A2__link4"/>
+    <origin xyz="0.000000 0.000000 0.630000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 전완 하단 테이퍼 슬리브 -->
+  <link name="T5__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/T5.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_T5__link4" type="fixed">
+    <parent link="base"/>
+    <child link="T5__link4"/>
+    <origin xyz="0.000000 0.000000 0.730000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 전완 CFRP 튜브 Ø75 × t3 -->
+  <link name="T4__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/T4.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="cfrp"/>
+  </visual></link>
+  <joint name="fix_T4__link4" type="fixed">
+    <parent link="base"/>
+    <child link="T4__link4"/>
+    <origin xyz="0.000000 0.000000 0.713880" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 전완 상단 테이퍼 슬리브 -->
+  <link name="T6__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/T6.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_T6__link4" type="fixed">
+    <parent link="base"/>
+    <child link="T6__link4"/>
+    <origin xyz="0.000000 0.000000 0.929000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 롤 -->
+  <link name="C2LC__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2LC.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2LC__link4" type="fixed">
+    <parent link="base"/>
+    <child link="C2LC__link4"/>
+    <origin xyz="0.000000 0.000000 1.035000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4C__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4C__link4" type="fixed">
+    <parent link="base"/>
+    <child link="C4C__link4"/>
+    <origin xyz="0.000000 -0.000000 1.016000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6C__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6C__link4" type="fixed">
+    <parent link="base"/>
+    <child link="C6C__link4"/>
+    <origin xyz="0.000000 -0.000000 0.992000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9C__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9C__link4" type="fixed">
+    <parent link="base"/>
+    <child link="C9C__link4"/>
+    <origin xyz="0.000000 -0.000000 1.031000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 슬립링 (롤 축 무한 회전) -->
+  <link name="C12C__link4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C12C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="brass"/>
+  </visual></link>
+  <joint name="fix_C12C__link4" type="fixed">
+    <parent link="base"/>
+    <child link="C12C__link4"/>
+    <origin xyz="0.000000 -0.000000 1.021000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 손목 듀얼 소켓 조인트 (J5 롤 + J6 피치) -->
+  <link name="S3__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/S3.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_S3__link5" type="fixed">
+    <parent link="base"/>
+    <child link="S3__link5"/>
+    <origin xyz="0.000000 0.000000 1.035000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C1C__link5"/>
+    <origin xyz="0.000000 0.000000 1.035000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C3C__link5"/>
+    <origin xyz="0.000000 -0.000000 1.023000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C3C__link5_2"/>
+    <origin xyz="0.000000 -0.000000 0.999000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C5C__link5"/>
+    <origin xyz="0.000000 -0.000000 1.016000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C7C__link5"/>
+    <origin xyz="0.000000 -0.000000 0.985000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C8C__link5"/>
+    <origin xyz="0.000000 -0.000000 1.025000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C8C__link5_2"/>
+    <origin xyz="0.000000 -0.000000 0.979000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C10C__link5"/>
+    <origin xyz="0.000000 -0.000000 1.028200" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C11C__link5"/>
+    <origin xyz="0.000000 -0.000000 1.021600" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13C__link5"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13C__link5" type="fixed">
+    <parent link="base"/>
+    <child link="C13C__link5"/>
+    <origin xyz="0.000000 0.000000 1.035000" rpy="3.141593 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C1C__link5_2"/>
+    <origin xyz="0.000000 -0.024000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3C__link5_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3C__link5_3" type="fixed">
+    <parent link="base"/>
+    <child link="C3C__link5_3"/>
+    <origin xyz="0.000000 -0.012000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3C__link5_4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3C__link5_4" type="fixed">
+    <parent link="base"/>
+    <child link="C3C__link5_4"/>
+    <origin xyz="0.000000 0.012000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C5C__link5_2"/>
+    <origin xyz="0.000000 -0.005000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C7C__link5_2"/>
+    <origin xyz="0.000000 0.026000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8C__link5_3"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8C__link5_3" type="fixed">
+    <parent link="base"/>
+    <child link="C8C__link5_3"/>
+    <origin xyz="0.000000 -0.014000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8C__link5_4"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8C__link5_4" type="fixed">
+    <parent link="base"/>
+    <child link="C8C__link5_4"/>
+    <origin xyz="0.000000 0.032000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C10C__link5_2"/>
+    <origin xyz="0.000000 -0.017200 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C11C__link5_2"/>
+    <origin xyz="0.000000 -0.010600 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13C__link5_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13C__link5_2" type="fixed">
+    <parent link="base"/>
+    <child link="C13C__link5_2"/>
+    <origin xyz="0.000000 -0.024000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 손목 출력 + J7 롤 소켓 -->
+  <link name="S4__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/S4.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_S4__link6" type="fixed">
+    <parent link="base"/>
+    <child link="S4__link6"/>
+    <origin xyz="0.000000 0.000000 1.085000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 피치 -->
+  <link name="C2SC__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2SC.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2SC__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C2SC__link6"/>
+    <origin xyz="0.000000 -0.024000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4C__link6_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4C__link6_2" type="fixed">
+    <parent link="base"/>
+    <child link="C4C__link6_2"/>
+    <origin xyz="0.000000 -0.005000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6C__link6_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6C__link6_2" type="fixed">
+    <parent link="base"/>
+    <child link="C6C__link6_2"/>
+    <origin xyz="0.000000 0.019000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9C__link6_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9C.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9C__link6_2" type="fixed">
+    <parent link="base"/>
+    <child link="C9C__link6_2"/>
+    <origin xyz="0.000000 -0.020000 1.085000" rpy="-1.570796 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 하우징 (특허 64) -->
+  <link name="C1D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C1D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_C1D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C1D__link6"/>
+    <origin xyz="0.000000 0.000000 1.107000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C3D__link6"/>
+    <origin xyz="0.000000 0.000000 1.119000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 앵귤러 콘택트 볼베어링 (듀플렉스) -->
+  <link name="C3D__link6_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C3D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C3D__link6_2" type="fixed">
+    <parent link="base"/>
+    <child link="C3D__link6_2"/>
+    <origin xyz="0.000000 0.000000 1.141000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 프리로드 슬리브 (56) -->
+  <link name="C5D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C5D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C5D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C5D__link6"/>
+    <origin xyz="0.000000 0.000000 1.126000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 외측 너트 (68) -->
+  <link name="C7D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C7D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C7D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C7D__link6"/>
+    <origin xyz="0.000000 0.000000 1.155000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C8D__link6"/>
+    <origin xyz="0.000000 0.000000 1.117000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 시일 (58) -->
+  <link name="C8D__link6_2"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C8D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C8D__link6_2" type="fixed">
+    <parent link="base"/>
+    <child link="C8D__link6_2"/>
+    <origin xyz="0.000000 0.000000 1.161000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 기판 + 리드헤드 2개 (96·92) -->
+  <link name="C10D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C10D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="fr4"/>
+  </visual></link>
+  <joint name="fix_C10D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C10D__link6"/>
+    <origin xyz="0.000000 0.000000 1.113800" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 리드헤드 마운팅 플레이트 (100) -->
+  <link name="C11D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C11D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C11D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C11D__link6"/>
+    <origin xyz="0.000000 0.000000 1.120400" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 배선 커버 (88) -->
+  <link name="C13D__link6"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C13D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="nbr"/>
+  </visual></link>
+  <joint name="fix_C13D__link6" type="fixed">
+    <parent link="base"/>
+    <child link="C13D__link6"/>
+    <origin xyz="0.000000 0.000000 1.107000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 카트리지 샤프트 · 중공 (60) — 롤 -->
+  <link name="C2LD__link7"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C2LD.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C2LD__link7" type="fixed">
+    <parent link="base"/>
+    <child link="C2LD__link7"/>
+    <origin xyz="0.000000 0.000000 1.107000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 프리로드 슬리브 (54) -->
+  <link name="C4D__link7"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C4D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_C4D__link7" type="fixed">
+    <parent link="base"/>
+    <child link="C4D__link7"/>
+    <origin xyz="0.000000 0.000000 1.126000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 내측 너트 (66) -->
+  <link name="C6D__link7"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C6D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_C6D__link7" type="fixed">
+    <parent link="base"/>
+    <child link="C6D__link7"/>
+    <origin xyz="0.000000 0.000000 1.148000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 인코더 그레이팅 디스크 (94) -->
+  <link name="C9D__link7"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C9D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="glass"/>
+  </visual></link>
+  <joint name="fix_C9D__link7" type="fixed">
+    <parent link="base"/>
+    <child link="C9D__link7"/>
+    <origin xyz="0.000000 0.000000 1.111000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 슬립링 (롤 축 무한 회전) -->
+  <link name="C12D__link7"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/C12D.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="brass"/>
+  </visual></link>
+  <joint name="fix_C12D__link7" type="fixed">
+    <parent link="base"/>
+    <child link="C12D__link7"/>
+    <origin xyz="0.000000 0.000000 1.121000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- J7 플랜지 + 페디스털 -->
+  <link name="E1__link7"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/E1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_E1__link7" type="fixed">
+    <parent link="base"/>
+    <child link="E1__link7"/>
+    <origin xyz="0.000000 0.000000 1.143000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- G10 절연 블록 -->
+  <link name="E8__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/E8.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="g10"/>
+  </visual></link>
+  <joint name="fix_E8__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="E8__torch_mount"/>
+    <origin xyz="0.000000 0.000000 1.182000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 오프셋 브래킷 (Z 형) + 칼라 반쪽 -->
+  <link name="E9__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/E9.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_E9__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="E9__torch_mount"/>
+    <origin xyz="0.000000 0.000000 1.182000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 클램프 캡 -->
+  <link name="E10__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/E10.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al7075"/>
+  </visual></link>
+  <joint name="fix_E10__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="E10__torch_mount"/>
+    <origin xyz="0.000000 0.000000 1.182000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- IMU 하우징 -->
+  <link name="E12__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/E12.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="al6061"/>
+  </visual></link>
+  <joint name="fix_E12__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="E12__torch_mount"/>
+    <origin xyz="0.006000 0.000000 1.212000" rpy="0.000000 -0.000000 0.000000"/>
+  </joint>
+  <!-- 가스 노즐 (K2655-2) -->
+  <link name="K1__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/torch/solid1.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_K1__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="K1__torch_mount"/>
+    <origin xyz="-0.090000 0.000000 1.182000" rpy="-1.570796 -0.000000 -1.570796"/>
+  </joint>
+  <!-- 건 튜브 스완넥 R136.5 × 60° -->
+  <link name="K2__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/torch/solid2.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_K2__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="K2__torch_mount"/>
+    <origin xyz="-0.090000 0.000000 1.182000" rpy="-1.570796 -0.000000 -1.570796"/>
+  </joint>
+  <!-- 트리거 -->
+  <link name="K3__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/torch/solid3.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_K3__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="K3__torch_mount"/>
+    <origin xyz="-0.090000 0.000000 1.182000" rpy="-1.570796 -0.000000 -1.570796"/>
+  </joint>
+  <!-- 트리거 레버 -->
+  <link name="K4__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/torch/solid4.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_K4__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="K4__torch_mount"/>
+    <origin xyz="-0.090000 0.000000 1.182000" rpy="-1.570796 -0.000000 -1.570796"/>
+  </joint>
+  <!-- 배럴 + 핸들 (Ø36.2 × 243) -->
+  <link name="K5__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/torch/solid5.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_K5__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="K5__torch_mount"/>
+    <origin xyz="-0.090000 0.000000 1.182000" rpy="-1.570796 -0.000000 -1.570796"/>
+  </joint>
+  <!-- 디퓨저 · 콘택트팁 홀더 -->
+  <link name="K6__torch_mount"><visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry><mesh filename="package://nar_scribe_arm_description/meshes/parts/torch/solid6.stl"            scale="0.001 0.001 0.001"/></geometry>
+    <material name="steel"/>
+  </visual></link>
+  <joint name="fix_K6__torch_mount" type="fixed">
+    <parent link="base"/>
+    <child link="K6__torch_mount"/>
+    <origin xyz="-0.090000 0.000000 1.182000" rpy="-1.570796 -0.000000 -1.570796"/>
+  </joint>
+</robot>
