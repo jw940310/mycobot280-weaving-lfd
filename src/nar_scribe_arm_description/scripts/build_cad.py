@@ -5,6 +5,7 @@
   python3 build_cad.py --no-scad  # OpenSCAD 재렌더 건너뛰고 조립만
   python3 build_cad.py --sweep    # 간섭 스윕까지
   python3 build_cad.py --asm      # 링크 메시를 한 파일로 합친다
+  python3 build_cad.py --inventor # 조립 좌표로 옮긴 부품 메시 반출 (인벤터)
 
 설계 흐름이 한 방향이다. cad/params.scad 가 치수 정본이고, cad/*.scad 가
 부품 하나하나를, 이 파일의 ASM 표가 조립을 정한다. 질량·관성은 손으로 적지
@@ -18,9 +19,10 @@ FARO 구조 재현 (US 6,904,691 · US 7,032,321):
   · 롤 축에 슬립링, 리드헤드 2개 180° 대향, 관절마다 온도센서
   · 프리로드는 내측 슬리브를 0.0127 mm 짧게 깎아 너트 조임으로 만든다
   · J6 카운터밸런스는 통쇠 절삭 머신드 코일 스프링 (특허 그대로)
-바뀐 것 하나: J2·J4 는 캠+케이블+인장 스프링이다. 이유는 counterbalance.scad.
+  · J2·J4 도 같은 머신드 코일이다 (REV 4 에서 되돌렸다 — counterbalance.scad)
 """
 import argparse
+import csv
 import json
 import math
 import os
@@ -716,6 +718,168 @@ def write_parts_urdf(out, pose="", explode=0.0):
     return n
 
 
+# ── 인벤터 반출 ──────────────────────────────────────────────────
+# OpenSCAD 는 STEP 을 못 뽑고 이 환경에 커널(OCC/FreeCAD)이 없다. 그래서
+# 넘기는 것은 메시다 — 대신 **부품마다 제자리로 옮겨서** 내보낸다. 인벤터에서
+# 전부 원점 고정으로 앉히면 조립이 그대로 선다 (구속을 걸 필요가 없다).
+INV_GROUPS = [("B", "1_base", "베이스 · 키네마틱 마운트"),
+              ("S", "2_socket", "듀얼 소켓 골격"),
+              ("C", "3_cartridge", "베어링 · 인코더 카트리지"),
+              ("A", "4_yoke", "피치 출력 요크"),
+              ("T", "5_tube", "CFRP 튜브 · 테이퍼 슬리브"),
+              ("G", "6_counterbalance", "카운터밸런스 (머신드 코일)"),
+              ("E", "7_end", "말단 · 절연 · 토치 클램프"),
+              ("K", "8_payload", "페이로드 (K2655-2 토치)")]
+
+
+def write_inventor(outdir, pose="", explode=0.0, cap=0):
+    """부품을 조립 좌표로 옮겨 STL 138 점 · OBJ 1 점 · 부품표로 반출한다."""
+    for k in range(len(TORCH_SOLIDS)):                  # 페이로드는 main 밖이라
+        put(f"K{k+1}", None, "torch_mount",
+            [("t", [-GUN_OFF, 0, 0]), ("m", GUN_R)], TORCH_SOLIDS[k][0])
+    q = [math.radians(float(v)) for v in pose.split(",")] if pose else [0.0] * 7
+    F = fk(q + [0.0, 0.0])
+    mats = dict((p, m) for p, m, _ in CART_PARTS)
+    mats.update({p: m for p, _, m, _ in BODY_PARTS})
+    names = dict((p, n) for p, _, n in CART_PARTS)
+    names.update({p: n for p, _, _, n in BODY_PARTS})
+    kgo = {}                                            # 페이로드는 실측 질량이다
+    for k, (nm, _, kg) in enumerate(TORCH_SOLIDS):
+        mats[f"K{k+1}"], names[f"K{k+1}"] = "torch", nm
+        kgo[f"K{k+1}"] = kg
+    gdir = {g: d for g, d, _ in INV_GROUPS}
+    gname = {g: n for g, _, n in INV_GROUPS}
+
+    pdir = os.path.join(outdir, "parts")
+    for _, d, _ in INV_GROUPS:
+        os.makedirs(os.path.join(pdir, d), exist_ok=True)
+    os.makedirs(os.path.join(outdir, "groups"), exist_ok=True)
+
+    cache, seen, rows, gtri = {}, {}, [], {}
+    ov, of, vbase = [], [], 0                           # OBJ 누적
+    lo = np.full(3, 1e9)
+    hi = np.full(3, -1e9)
+    for it in ASM:
+        pid, size = it["part"], it["size"]
+        key = pid + (size or "")
+        rel = part_mesh_path(pid, size)
+        if not os.path.exists(os.path.join(PKG, rel)):
+            continue
+        if key not in cache:
+            t0 = read_stl(os.path.join(PKG, rel))
+            cache[key] = decimate_to(t0, cap) if cap and len(t0) > cap else t0
+        loc = cache[key]
+        Rl, tl = F[it["link"]]
+        Rp, tp = compose(it["ops"])
+        R, t = Rl @ Rp, tl + Rl @ (tp * (1.0 + explode))
+        tri = loc @ R.T + t
+        seen[key] = seen.get(key, 0) + 1
+        nm = f"{key}__{it['link']}" + (f"_{seen[key]}" if seen[key] > 1 else "")
+        g = pid[0]
+        write_stl(os.path.join(pdir, gdir[g], nm + ".stl"), tri, nm.encode()[:80])
+        gtri.setdefault(g, []).append(tri)
+        lo, hi = np.minimum(lo, tri.reshape(-1, 3).min(0)), \
+            np.maximum(hi, tri.reshape(-1, 3).max(0))
+
+        # OBJ — 인스턴스 안에서 정점을 합쳐 파일을 반으로 줄인다 (0.001 mm 반올림)
+        uq, inv = np.unique(np.round(tri.reshape(-1, 3), 3), axis=0,
+                            return_inverse=True)
+        mat = mats.get(pid, "steel")
+        ov.append("\n".join("v %.3f %.3f %.3f" % tuple(p) for p in uq))
+        of.append(f"o {nm}\nusemtl {mat}\ns off\n" + "\n".join(
+            "f %d %d %d" % tuple(x) for x in inv.reshape(-1, 3) + vbase + 1))
+        vbase += len(uq)
+
+        vol, cen, _ = mass_props(loc)
+        r_, p_, y_ = rot_to_rpy(R)
+        rows.append([len(rows) + 1, g, gname[g], key, names.get(pid, key), mat,
+                     f"{kgo[pid] * 1000 if pid in kgo else vol * RHO[mat] / 1000:.1f}",
+                     len(tri),
+                     f"{t[0]:.3f}", f"{t[1]:.3f}", f"{t[2]:.3f}",
+                     f"{math.degrees(r_):.3f}", f"{math.degrees(p_):.3f}",
+                     f"{math.degrees(y_):.3f}",
+                     f"parts/{gdir[g]}/{nm}.stl"])
+
+    for g, tl_ in gtri.items():                         # 소분류 한 덩어리씩
+        write_stl(os.path.join(outdir, "groups", gdir[g] + ".stl"),
+                  np.concatenate(tl_), gdir[g].encode())
+
+    # OBJ + MTL — 명명된 오브젝트 138 개가 한 파일에 들어간다
+    obj = ["# nar_scribe_arm — 단위 mm. 자동 생성: build_cad.py --inventor",
+           "mtllib nar_scribe_arm.mtl"] + ov + of
+    open(os.path.join(outdir, "nar_scribe_arm.obj"), "w").write("\n".join(obj) + "\n")
+    mtl = []
+    for m, c in URDF_COL.items():
+        mtl += [f"newmtl {m}", f"Kd {c[0]:.3f} {c[1]:.3f} {c[2]:.3f}",
+                "Ka 0.1 0.1 0.1", "Ks 0.3 0.3 0.3", "Ns 40",
+                f"d {c[3]:.2f}", ""]
+    open(os.path.join(outdir, "nar_scribe_arm.mtl"), "w").write("\n".join(mtl))
+
+    hdr = ["순번", "그룹", "소분류", "부품ID", "이름", "재료", "질량_g", "삼각형",
+           "X_mm", "Y_mm", "Z_mm", "Roll_deg", "Pitch_deg", "Yaw_deg", "파일"]
+    with open(os.path.join(outdir, "부품표.csv"), "w",
+              encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(hdr)
+        w.writerows(rows)
+
+    tot = sum(int(r[7]) for r in rows)
+    box = hi - lo
+    open(os.path.join(outdir, "읽어보기.txt"), "w", encoding="utf-8-sig").write(
+        INV_README.format(n=len(rows), tri=tot, ex=explode,
+                          pose=[round(math.degrees(v), 1) for v in q],
+                          bx=box[0], by=box[1], bz=box[2]))
+    print(f"인벤터 반출 {len(rows)} 점 · {tot:,} 삼각형"
+          + (f" (간이 {cap}/종류)" if cap else "") + f" → {outdir}")
+    print(f"  경계상자 {box[0]:.0f} × {box[1]:.0f} × {box[2]:.0f} mm · "
+          f"자세 {[round(math.degrees(v),1) for v in q]} · 분해 {explode:g}")
+    return outdir
+
+
+INV_README = """NAR Scribe Arm — 인벤터 반출 (부품 {n} 점 · 삼각형 {tri:,})
+
+단위는 **밀리미터**다. 가져오기 대화상자에서 반드시 밀리미터를 고를 것.
+맞게 들어왔으면 전체 경계상자가 {bx:.0f} × {by:.0f} × {bz:.0f} mm 다.
+자세 J1..J7 = {pose} deg · 분해 계수 {ex:g}.
+
+부품은 **이미 조립 좌표로 옮겨져 있다**. 그래서 원점에 고정으로 앉히기만
+하면 제자리에 선다 — 구속을 걸 필요가 없다.
+
+── 방법 1 · 부품 하나씩 (확실하다, 대신 손이 간다)
+  1. 파일 > 열기 > 파일 형식 STL > parts/ 아래에서 하나 고르고 옵션에서
+     단위 밀리미터 · 솔리드로 가져오기.
+  2. 열린 부품을 .ipt 로 저장.
+  3. 새 어셈블리에서 배치(Place) > 그 .ipt > 원점에 두고 마우스 오른쪽 >
+     고정(Grounded).
+  2~3 을 필요한 부품만큼 반복한다. 138 점 전부는 과하니 보통은
+  groups/ 의 소분류 8 덩어리로 넣고, 뜯어볼 곳만 parts/ 에서 낱개로 더한다.
+
+── 방법 2 · 한 파일 (인벤터 2019 이상)
+  3D 모델 탭 > 가져오기 > nar_scribe_arm.obj (단위 밀리미터).
+  OBJ 안에 부품 {n} 개가 각자 이름을 달고 들어 있다. 인벤터가 이름별로
+  바디를 쪼개주면 검색기의 솔리드 바디 아래에서 부품마다 켜고 끌 수 있다.
+  같은 폴더의 .mtl 이 재료별 색을 준다. 쪼개지지 않으면 방법 1 로 갈 것.
+
+── 폴더
+  parts/     부품 낱개 STL. 소분류별 하위 폴더, 이름은 부품ID__링크.
+  groups/    소분류 8 덩어리 STL. 통째로 보거나 껍데기를 걷을 때.
+  부품표.csv  부품ID · 이름 · 재료 · 질량 · 위치(mm) · 자세(deg) · 파일 경로.
+             엑셀에서 바로 열린다 (UTF-8 BOM).
+
+── 알아둘 것
+  · 메시다. 치수 구속이나 스케치 편집은 안 된다 — 보고 재고 단면 내는 용도다.
+    측정(Measure)과 단면(Section View)은 메시 바디에서도 된다.
+  · 나사산·라운드는 애초에 CAD 에 없다 (형상 검토용 모델이다).
+  · 머신드 코일 스프링(G1·G4·G7)은 나선을 다각형으로 근사한 것이라
+    메시 질량이 해석값보다 몇 % 낮다. 정본 수치는 문서의 스프링 표다.
+  · 페이로드(8_payload)가 삼각형의 40 % 를 먹는다. 무거우면 빼고 열 것.
+    전체가 무거우면 --coarse 로 부품마다 1,400 삼각형까지 줄여 다시 뽑는다.
+  · 자세나 분해를 바꾸려면 다시 뽑는다:
+      python3 scripts/build_cad.py --inventor --explode 0.4
+      python3 scripts/build_cad.py --inventor --pose 0,-35,0,70,0,25,0
+"""
+
+
 # ── 순기구학 ─────────────────────────────────────────────────────
 def fk(q):
     """q = J1..J7 [rad]. 링크별 (R, t) [mm]."""
@@ -786,13 +950,19 @@ def main():
     ap.add_argument("--pose", default="", metavar="J1..J7",
                     help="--asm 자세. 관절 7개 [deg]. 기본 전부 0")
     ap.add_argument("--coarse", action="store_true",
-                    help="--asm 에 간이 메시를 쓴다 (6 천 삼각형, 뷰어용)")
+                    help="간이 메시 — --asm 은 6 천, --inventor 는 부품당 1,400 삼각형")
     ap.add_argument("--parts-urdf", nargs="?", const="", metavar="OUT.urdf",
                     help="부품 1점 = 링크 1개인 표시 전용 URDF (RViz 분해 조립도)")
     ap.add_argument("--explode", type=float, default=0.0, metavar="F",
-                    help="--parts-urdf 분해 계수. 0 이면 조립 상태, 0.3~0.6 이 볼 만하다")
+                    help="--parts-urdf · --inventor 분해 계수. 0 이면 조립 상태")
+    ap.add_argument("--inventor", nargs="?", const="", metavar="OUTDIR",
+                    help="인벤터용 반출 — 조립 좌표로 옮긴 부품 STL + OBJ + 부품표")
     args = ap.parse_args()
 
+    if args.inventor is not None:
+        write_inventor(args.inventor or os.path.join(WS, "exports", "inventor"),
+                       args.pose, args.explode, 1400 if args.coarse else 0)
+        return
     if args.parts_urdf is not None:
         write_parts_urdf(args.parts_urdf
                          or os.path.join(PKG, "urdf", "nar_scribe_arm_parts.urdf"),
