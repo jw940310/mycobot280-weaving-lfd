@@ -47,15 +47,14 @@ module render_part(p, s) {
   else if (p=="T6") t6_fore_sleeve_top();
   // ── 중력 보상 ──
   else if (p=="G1") g1_spring_j2();
-  else if (p=="G2") g2_bracket_j2();
-  else if (p=="G3") g3_sheave_arm_j2();
+  else if (p=="G2") g2_arbor_j2();
+  else if (p=="G3") g3_wind_plate_j2();
   else if (p=="G4") g4_spring_j4();
-  else if (p=="G5") g5_bracket_j4();
-  else if (p=="G6") g6_sheave_arm_j4();
+  else if (p=="G5") g5_arbor_j4();
+  else if (p=="G6") g6_wind_plate_j4();
   else if (p=="G7") g7_machined_spring_j6();
-  else if (p=="G8") g8_sheave();
-  else if (p=="G9") g9_anchor_j2();
-  else if (p=="GA") g9_anchor_j4();
+  else if (p=="G8") g8_cover_j2();
+  else if (p=="G9") g9_cover_j4();
   // ── 엔드 이펙터 ──
   else if (p=="E1") e1_j7_flange();
   else if (p=="E8") e8_g10_block();

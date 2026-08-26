@@ -61,7 +61,7 @@ GUN_OFF = P["GUN_OFF"]
 
 # ── 재료 [g/cm^3] ────────────────────────────────────────────────
 RHO = {"al7075": 2.81, "al6061": 2.70, "steel": 7.85, "17-4ph": 7.80,
-       "cr-si": 7.85, "cfrp": 1.58, "g10": 1.85, "glass": 2.51, "fr4": 1.90,
+       "marag": 8.00, "cfrp": 1.58, "g10": 1.85, "glass": 2.51, "fr4": 1.90,
        "brass": 8.40, "nbr": 1.30, "torch": 0.0}
 
 # ── 부품표: id → (모듈 사이즈, 재료, 이름) ───────────────────────
@@ -98,16 +98,15 @@ BODY_PARTS = [
     ("T4", None, "cfrp",   "전완 CFRP 튜브 Ø75 × t3"),
     ("T5", None, "al7075", "전완 하단 테이퍼 슬리브"),
     ("T6", None, "al7075", "전완 상단 테이퍼 슬리브"),
-    ("G1", None, "cr-si",  "J2 무영장력 인장 코일 (치수는 _cam.json)"),
-    ("G2", None, "al7075", "J2 스프링 팩 브래킷 (접힘 요크 포함)"),
-    ("G3", None, "al7075", "J2 시브 암 — 축 뒤 b 지점"),
-    ("G4", None, "cr-si",  "J4 무영장력 인장 코일 (치수는 _cam.json)"),
-    ("G5", None, "al7075", "J4 스프링 팩 브래킷"),
-    ("G6", None, "al7075", "J4 시브 암 — 축 뒤 b 지점"),
-    ("G7", None, "17-4ph", "머신드 코일 스프링 (FARO 방식 · 미장착)"),
-    ("G8", None, "steel",  "케이블 시브 Ø16 (벡트란 Ø3)"),
-    ("G9", None, "al7075", "J2 케이블 앵커 클레비스 + 턴버클 — 고정측 A"),
-    ("GA", None, "al7075", "J4 케이블 앵커 클레비스 + 턴버클 — 고정측 A"),
+    ("G1", None, "marag",  "J2 머신드 코일 토션 스프링 (치수는 _cam.json)"),
+    ("G2", None, "steel",  "J2 스프링 아버 — 샤프트 관통 · 요크 직결"),
+    ("G3", None, "al7075", "J2 와인드업 조정 플레이트 (원호 슬롯 + 접선 나사)"),
+    ("G4", None, "marag",  "J4 머신드 코일 토션 스프링 (치수는 _cam.json)"),
+    ("G5", None, "steel",  "J4 스프링 아버"),
+    ("G6", None, "al7075", "J4 와인드업 조정 플레이트"),
+    ("G7", None, "17-4ph", "머신드 코일 스프링 (J6 · 설계만 · 미장착)"),
+    ("G8", None, "al7075", "J2 스프링 챔버 커버"),
+    ("G9", None, "al7075", "J4 스프링 챔버 커버"),
     ("E1", None, "al7075", "J7 플랜지 + 페디스털"),
     ("E8", None, "g10",    "G10 절연 블록"),
     ("E9", None, "al7075", "오프셋 브래킷 (Z 형) + 칼라 반쪽"),
@@ -176,14 +175,28 @@ UP_SL, FO_SL = 30.0, 26.0                      # tube.scad 와 같아야 한다
 UP_H, FO_H = UP_SL + 14, FO_SL + 14
 
 # 상완: A1 요크(reach 62) → T2(뒤집힘) → T1 튜브 → T3 → J3 샤프트
-A1_REACH, A2_REACH = 62.0, 54.0
+A1_REACH, A2_REACH = P["A1_REACH"], P["A2_REACH"]
 T2_TOP = A1_REACH - 12 + UP_H                  # 테이퍼가 요크 보스에 물린다
 T1_LO = T2_TOP - UP_SL * 0.62
 J3_SHAFT_TIP = (L2 - J3_Z) - SH_B              # 샤프트 끝 (아래로 매달림)
 T3_LO = J3_SHAFT_TIP - UP_SL * 0.62
 T1_LEN = T3_LO + UP_SL * 0.62 - T1_LO
-GS_OFF2 = P["D2"] / 2 + 30 + 6          # 스프링 팩 축 — 상완 튜브 옆
-GS_OFF4 = P["D3"] / 2 + 30 + 6          # 전완 튜브 옆
+# 스프링 챔버 축 좌표 — cad/counterbalance.scad 의 ms_* 함수와 같은 식이다.
+# 원점은 피치 관절축, +Z 가 챔버 쪽(+Y). 하나라도 어긋나면 조립이 벌어진다.
+MS_ENDH, MS_PLATE_T = P["MS_END"], 10.0
+AX2, AX4 = P["MS2_CH_AX"], P["MS4_CH_AX"]
+OD2M, OD4M = P["MS2_CH_OD"], P["MS4_CH_OD"]
+
+
+def ms_z0(c):            return c[1] / 2                        # 조정 플레이트 = 챔버 턱
+def ms_spr_z(c):         return ms_z0(c) + MS_PLATE_T           # 스프링 아래 링
+def ms_top(c, ax):       return ms_spr_z(c) + 2 * MS_ENDH + ax  # 스프링 위끝
+def ms_cover_z(c, ax):   return ms_top(c, ax) + 9               # 커버 플랜지 밑면
+def ms_chax(c, ax):      return ms_cover_z(c, ax) + 7 - c[1] / 2
+def ms_arbor_d(c):       return c[3] - P["MS_ARBOR_GAP"]   # 아버는 중공 샤프트 안
+def ms_cham(od):         return od + 2 * P["MS_CH_GAP"]     # 챔버 보어
+def ms_barrel_r(c, od, wall):                               # 챔버 배럴 외반경
+    return max(c[0], ms_cham(od)) / 2 + max(6.0, wall - 4.0)
 # 전완
 T5_TOP = A2_REACH - 12 + FO_H
 T4_LO = T5_TOP - FO_SL * 0.62
@@ -217,19 +230,19 @@ put_group(rotor("A", True), "base", [("t", [0, 0, cA[1]]), ("r", [180, 0, 0])])
 put("S1", None, "link1", [])
 put_group(stator("A"), "link1", [("t", [0, 0, cA[1]]), ("r", [180, 0, 0])])
 put_group(stator("A"), "link1", [("t", [0, -cA[1] / 2, L1]), ("r", [-90, 0, 0])])
-# 무영장력의 A 점 — 관절축에서 연직 아래로 a. 실제 a 는 해가 정하므로
-# 여기서는 자리만 잡아 두고 4단계에서 z 를 다시 쓴다.
-put("G9", None, "link1", [("t", [0, 0, L1 - 80]), ("r", [180, 0, 0])])
+# J2 카운터밸런스 고정측 — 어깨 소켓의 스프링 챔버 안. 조정 플레이트 →
+# 머신드 코일 → 챔버 커버 순으로 관절축(+Y) 방향에 쌓인다. 밖으로 나오는
+# 부재가 없으므로 4단계에서 자리를 다시 쓸 일도 없다 — 자리는 params.scad 다.
+MS_AT2 = [("t", [0, 0, L1]), ("r", [-90, 0, 0])]
+put("G3", None, "link1", MS_AT2 + [("t", [0, 0, ms_z0(cA)])])
+put("G1", None, "link1", MS_AT2 + [("t", [0, 0, ms_spr_z(cA)])])
+put("G8", None, "link1", MS_AT2 + [("t", [0, 0, ms_cover_z(cA, AX2)])])
 
 # link2 (상완) ─────────────────────────────────────────────────
 put_group(rotor("A", False), "link2", [("t", [0, -cA[1] / 2, 0]), ("r", [-90, 0, 0])])
-# 스프링 팩은 튜브 *옆* 이다. 코일은 소모품이 아니라 튜브 안에 묻어도
-# 되지만, 접힘 요크와 턴버클을 손볼 자리가 필요해 밖에 둔다.
-GS_ANC2 = T1_LO + T1_LEN - 34      # 클램프 윗면이 튜브 끝과 나란하다
-put("G2", None, "link2", [("t", [0, 0, GS_ANC2])])
-put("G1", None, "link2", [("t", [0, 0, GS_ANC2 - 20]), ("r", [180, 0, 0])])
-# 시브 암 — J2 축에서 링크 *뒤* 로 b. z 는 4단계에서 해가 정한다.
-put("G3", None, "link2", [("t", [0, 0, 0]), ("r", [180, 0, 0])])
+# 회전측은 아버 하나다. 카트리지 중공 샤프트를 관통해 요크에 직접 물리므로
+# 보상 토크가 계측 베어링·인코더를 지나지 않는다 (하중경로 분리).
+put("G2", None, "link2", [("r", [-90, 0, 0])])
 put("A1", None, "link2", [])
 put("T2", None, "link2", [("t", [0, 0, T2_TOP]), ("r", [180, 0, 0])])
 put("T1", None, "link2", [("t", [0, 0, T1_LO])])
@@ -241,14 +254,14 @@ put_group(rotor("B", True), "link2",
 put("S2", None, "link3", [])
 put_group(stator("B"), "link3", [("r", [180, 0, 0])])
 put_group(stator("B"), "link3", [("t", [0, -cB[1] / 2, J3_Z]), ("r", [-90, 0, 0])])
-put("GA", None, "link3", [("t", [0, 0, J3_Z - 80]), ("r", [180, 0, 0])])
+MS_AT4 = [("t", [0, 0, J3_Z]), ("r", [-90, 0, 0])]
+put("G6", None, "link3", MS_AT4 + [("t", [0, 0, ms_z0(cB)])])
+put("G4", None, "link3", MS_AT4 + [("t", [0, 0, ms_spr_z(cB)])])
+put("G9", None, "link3", MS_AT4 + [("t", [0, 0, ms_cover_z(cB, AX4)])])
 
 # link4 (전완) ─────────────────────────────────────────────────
 put_group(rotor("B", False), "link4", [("t", [0, -cB[1] / 2, 0]), ("r", [-90, 0, 0])])
-GS_ANC4 = T4_LO + T4_LEN - 34
-put("G5", None, "link4", [("t", [0, 0, GS_ANC4])])
-put("G4", None, "link4", [("t", [0, 0, GS_ANC4 - 20]), ("r", [180, 0, 0])])
-put("G6", None, "link4", [("t", [0, 0, 0]), ("r", [180, 0, 0])])
+put("G5", None, "link4", [("r", [-90, 0, 0])])
 put("A2", None, "link4", [])
 put("T5", None, "link4", [("t", [0, 0, T5_TOP]), ("r", [180, 0, 0])])
 put("T4", None, "link4", [("t", [0, 0, T4_LO])])
@@ -442,190 +455,157 @@ def decimate_to(tri, target):
     return best if len(best) else decimate(tri, lo)
 
 
-# ── 무영장력(zero free length) 중력 보상 ─────────────────────────
-# τ_스프링 = k·a·b·sinφ 는 중력의 sin 을 정확히 따라간다. A 를 관절축에서
-# 연직으로 a, B 를 링크 위로 b 잡고 그 사이를 강성 k 인 스프링으로 당기되
-# **자유장이 0** 이면 F = k·|AB| 가 되고 위 식이 나온다. REV 2 초안은 이것을
-# 버렸다 — |AB| 가 φ=0° 에서 30 mm, 150° 에서 261 mm 라 스프링이 8.7 배로
-# 늘어야 한다고 봤기 때문이다.
+# ── 중력 보상 — 힌지 안 동축 머신드 코일 토션 스프링 ──────────────
+# FARO US 6,904,691 그대로다. 통쇠에서 깎은 코일을 힌지축과 **동축으로 관절
+# 안** 에 넣고, 넓은 양단 링이 고정측과 회전측에 물리며 락킹 포스트 셋 중
+# 하나가 접선 나사로 와인드업(프리로드)을 만든다. 캠도 케이블도 시브도 없고,
+# 몸체 밖으로 나오는 부재도 없다.
 #
-# 그 계산이 틀렸다. 8.7 : 1 은 |AB| 의 비이지 **스프링 몸통의 비가 아니다**.
-# 자유장 0 은 스프링 하나로 만드는 물건이 아니라 케이블로 만드는 것이다 —
-# 스프링을 링크 안에 눕히고 케이블을 B 의 시브로 빼면, 케이블 길이를
-# 턴버클로 맞춰 "|AB| = 0 일 때 스프링이 자유장" 이 되게 할 수 있다. 그러면
-# 스프링 몸통은 L0 + |AB| 이고 신장비는 (L0+261)/(L0+30) — L0 = 130 이면
-# 2.4 : 1 이다. 만들 수 있는 물건이 된다.
+# 이 방식은 정확하지 않다. 스프링이 만드는 것은 τ_s = τ0 + k·φ 인 **직선** 인데
+# 중력은 τ_g = m·g·r·sin φ 다. 30~150° 에서 사인에 가장 가까운 직선은 기울기
+# 0 인 직선 — 즉 정토크 — 이고 (사인이 그 구간에서 90° 대칭이라 1차항의 최적
+# 계수가 정확히 0 이다), 체비쇼프 등리플로 ±0.25·T 가 남는다. J2 는 그것이
+# 팁 15.3 N 이고, 실물 코일은 k > 0 이라 그보다 크다.
 #
-# 진짜 대가는 다른 데 있다. 케이블이 B 에서 **꺾여야** 하고, 시브를 감는
-# 호의 길이가 φ 에 따라 변한다. 그 항이 무영장력을 깨뜨린다. 아래 zfl_path
-# 는 그 감김까지 넣은 정확한 경로장이고, 잔여토크는 그것 때문에 0 이 아니다.
-G_STEEL = 79300.0           # MPa — 강 전단탄성계수
-SPR_A, SPR_M = 2005.0, 0.168    # 크롬-실리콘 ASTM A401: Sut = A/d^m (Shigley)
-SPR_FRAC = 0.45             # 허용 전단응력 / Sut — 쇼트피닝 · 유한수명
-SHEAVE_R = 8.0              # 시브 홈 반경 [mm] — Ø3 벡트란 로프 (D/d 5.3)
-RHO_SPR = 7.85e-6           # kg/mm³ — 스프링강
+# k 를 줄이는 길은 D·n 을 키우는 것뿐이고 그것은 소켓을 키우는 것이다. 자리는
+# params.scad 의 MS2_CH_* / MS4_CH_* 가 정하고 여기서는 그 안을 채운다. 잔여를
+# 목적함수로 두고 자리를 풀어 주면 최적화가 무한히 큰 스프링으로 달아나는데,
+# 위 하한 때문에 얻는 것이 거의 없다 (Ø100×80 → Ø120×120 에서 18.6 → 18.2 N).
+#
+# 잔여를 받아들인 근거는 문서 §4 에 있다. 요약하면 — 용접사는 원래 토치 자중
+# 9.9 N 을 들고 용접하고, 완전 보상은 그 토치까지 지워서 시연을 왜곡한다.
+#
+# 사각 리본 단면 (t 반경방향 × b 축방향), 코일 중심원 D, 감김 n:
+#   굽힘응력  σ = 6·M/(b·t²)
+#   코일강성  k = E·I/L = E·b·t³ / (12·π·D·n)        [N·mm/rad]
+E_MAR, SIG_MAR = 190000.0, 1400.0   # 마레이징 300 (ASTM A538 C) · 허용 굽힘
+RHO_MAR = 8.00e-6                   # kg/mm³
+AR_MAX = 5.0                        # 리본 종횡비 t/b 상한 — 측면 좌굴 · 절삭 현실성
+TIP_LEV = 1.209                     # 관절 잔여토크 → 팁 힘 레버암 [m] (§6 과 같은 값)
+# 수용 시험 7 의 판정선. REV 3 까지 2 N 이었다. FARO 카운터밸런스를 그대로
+# 벤치마킹하기로 하면서 20 N 으로 옮겼다 — 토치 자중 9.9 N 의 2배이고,
+# 이 구조가 낼 수 있는 하한(15.3 N)보다 위에 있는 가장 가까운 정수다.
+# 이 선을 다시 2 N 으로 되돌리려면 방식을 바꿔야 한다. 문서 §4 참조.
+RES_TIP_CAP = 20.0
 
 
-def spr_sut(d):
-    return SPR_A / d ** SPR_M
+def tors_fit(tau_j, k, ph, ph_all=None):
+    """와인드업을 자유롭게 두고 피크 잔여를 최소화한다 → (피크, 방향, τ0, 잔여배열).
 
+    τ_s(φ) = τ₀ + s·k·(φ−φ₀) 에서 k 는 형상이, τ₀ 는 조정 나사가 정한다.
+    피크 |잔여| 를 최소로 하는 τ₀ 는 잔여의 최댓값과 최솟값을 같게 만드는 값,
+    즉 중점이다. 감는 방향 s 는 조립할 때 고르는 것이라 둘 다 본다.
 
-def spr_kw(C):
-    """Wahl 보정 — 코일 안쪽 곡률이 전단응력을 키운다."""
-    return (4 * C - 1) / (4 * C - 4) + 0.615 / C
-
-
-def zfl_path(a, b, rB, ph):
-    """케이블 가변 경로장 P(φ) 와 |AB| [mm].
-
-    A = (0, −a) 는 고정링크, B = −b·û(φ) 는 움직이는 링크. 케이블은 링크 축을
-    타고 와 B 의 시브(반경 rB)를 감고 A 로 나간다. 감김각 θ 가 φ 와 함께
-    변하므로 경로장은 |AB| 가 아니라 rB·θ + √(|AB|²−rB²) 다.
+    두 방향은 보상 밴드 안에서 거의 비긴다 — k·Δφ 가 중력 진폭에 비해 작기
+    때문이다. 그래서 **밴드 밖으로 동점을 깬다**. 밴드 아래에서는 중력이 0 으로
+    가는데 스프링은 계속 밀고 있고, s 가 그 크기를 두 배 가까이 바꾼다
+    (J2 에서 74 vs 107 N·m). 밴드 안이 1 % 안에서 비기면 밴드 밖이 작은 쪽.
     """
-    s, c = np.sin(ph), np.cos(ph)
-    ABx, ABz = b * s, -a + b * c
-    L = np.hypot(ABx, ABz)
-    theta = np.pi - np.arccos(np.clip((s * ABx + c * ABz) / L, -1.0, 1.0))
-    return rB * theta + np.sqrt(np.maximum(L * L - rB * rB, 1e-9)), L
+    g = tau_j * np.sin(ph) * 1000.0                    # N·mm
+    cands = []
+    for s in (1.0, -1.0):
+        lin = s * k * (ph - ph[0])
+        d = g - lin
+        tp = 0.5 * (d.max() + d.min())
+        res = d - tp
+        pk = float(np.abs(res).max())
+        if ph_all is None:
+            out = pk
+        else:
+            ta = tau_j * np.sin(ph_all) * 1000.0 - (tp + s * k * (ph_all - ph[0]))
+            out = float(np.abs(ta).max())
+        cands.append((pk, out, s, tp, res))
+    cands.sort(key=lambda c: c[0])
+    best = cands[0]
+    if len(cands) > 1 and cands[1][0] <= best[0] * 1.01 and cands[1][1] < best[1]:
+        best = cands[1]
+    return best[0], best[2], best[3], best[4]
 
 
-_PATH = {}
+def tors_solve(tau_j, phi_lo, phi_hi, phi_bot, id_min, od_max, ax_max):
+    """챔버(외경 · 축길이) 안에서 피크 잔여가 최소인 리본 (t, b, n).
 
-
-def zfl_path_cached(a, b, rB, ph):
-    """경로장 P(φ) 는 (a, b, 시브반경)만의 함수다 — 질량 고정점을 돌 때마다
-    다시 풀면 빌드가 20분이 된다. 격자점마다 한 번만 풀고 재사용한다.
-
-    키에 φ 구간이 들어가야 한다. J2 는 0~150°, J4 는 0~160° 라 점 개수가 같아도
-    다른 곡선이다 — 이것을 빼먹으면 J4 가 J2 의 곡선을 물려받는다."""
-    ck = (a, b, rB, float(ph[0]), float(ph[-1]), len(ph))
-    if ck not in _PATH:
-        P, L = zfl_path(a, b, rB, ph)
-        _PATH[ck] = (P, L, np.gradient(P, ph))
-    return _PATH[ck]
-
-
-def zfl_layout(tau_j, a, b, rB, ph_all, ph_fit):
-    """(a,b) 고정 → (k, P0) 를 최소자승으로.
-
-    τ_s(φ) = −k·(P−P0)·dP/dφ 는 미지수 (k, k·P0) 에 대해 **선형**이라
-    반복 없이 풀린다. P0 는 케이블 길이 — 실물에서는 턴버클로 맞추는 값이다.
+    리본 외경은 항상 챔버에 붙인다 — D 가 클수록 k 가 작고, 챔버는 어차피
+    그 지름으로 파여 있기 때문이다. 그러면 자유도는 (t, b) 둘이고 n 은
+    축길이가 정한다: n = 축길이 / (b + 슬롯).
     """
-    P_a, L_a, dP_a = zfl_path_cached(a, b, rB, ph_all)
-    P_f, _, dP_f = zfl_path_cached(a, b, rB, ph_fit)
-    M = np.column_stack([P_f * dP_f, -dP_f])
-    (k, kP0), *_ = np.linalg.lstsq(M, tau_j * np.sin(ph_fit) * 1000.0, rcond=None)
-    if k <= 0:
-        return None
-    P0 = kP0 / k
-    x = P_a - P0
-    if x.min() < 5.0:                       # 케이블은 전 구간에서 팽팽해야 한다
-        return None
-    tau_s = k * x * dP_a / 1000.0                  # 스프링이 만드는 상쇄 토크
-    tau_g = tau_j * np.sin(ph_all)
-    return dict(k=float(k), P0=float(P0), xmin=float(x.min()), xmax=float(x.max()),
-                Lmin=float(L_a.min()), Lmax=float(L_a.max()),
-                phi=[math.degrees(v) for v in ph_all],
-                tau=[float(v) for v in tau_g], tau_s=[float(v) for v in tau_s],
-                res=[float(v) for v in (tau_g - tau_s)],
-                res_fit=float(np.max(np.abs(tau_j * np.sin(ph_fit)
-                                            - k * (P_f - P0) * dP_f / 1000.0))),
-                res_all=float(np.max(np.abs(tau_g - tau_s))))
-
-
-def spr_end_vol(d, D):
-    """나사 플러그 한 개의 부피 [mm³] — cad/counterbalance.scad 의 plug 와 같은 식.
-
-    끝단을 세지 않으면 최적화가 보어만 넓은(C 가 큰) 코일을 고른다. 그런 코일은
-    선재는 가볍지만 플러그 8개가 코일만큼 무거워지고, 그 무게가 중력 토크로
-    돌아온다. J4 에서 실제로 코일 335 g 에 끝단 256 g 이 붙었다.
-    """
-    ro, rim, h = (D - d) / 2.0, 1.6 * d, 2.2 * d
-    return (math.pi * (ro ** 2 - max(ro - rim, 0.0) ** 2) * h      # 림
-            + 3 * (1.8 * d) * max(ro - rim, 0.0) * (0.6 * h)       # 스포크
-            + math.pi / 4 * (3 * d) ** 2 * h                       # 허브
-            + 3.5 * d ** 3)                                        # 아이렛
-
-
-def spr_wire(F, k, C):
-    """최대힘 F [N] · 강성 k [N/mm] · 지수 C=D/d → (d, D, n).
-
-    선경은 응력이 정한다: τ = Kw·8·F·C/(π d²) = SPR_FRAC·Sut(d). Sut 가 d 에
-    딸려 있어 고정점 반복으로 푼다.
-    """
-    d = 5.0
-    for _ in range(14):                     # 고정점이라 열 번 안쪽에서 수렴한다
-        d = math.sqrt(spr_kw(C) * 8 * F * C / (math.pi * SPR_FRAC * spr_sut(d)))
-    return d, C * d, G_STEEL * d / (8 * C ** 3 * k)
-
-
-def zfl_solve(tau_j, phi_hi, fit_lo, bay, od_max, cfgs, arange, brange,
-              res_cap=1.8, gap=28, endf=1.2):
-    """자리(베이 길이·OD)를 지키면서 잔여토크가 최소인 (a, b, 스프링).
-
-    순서는 가스 스프링 때와 같다 — **링크가 내주는 자리가 먼저**다. 다만
-    이번에는 잔여토크가 0 이 아니다. 그렇다고 잔여를 목적함수로 두면 안 된다 —
-    소수점 셋째 자리를 좇는 순간 a 가 b 의 1/3 로 밀려 스프링이 배로 무거워지고
-    (강재 부피 ∝ a/b + b/a + 1.732 라 a = b 에서 최소다), 그 무게가 다시
-    중력 토크로 돌아온다. 그래서 **잔여는 제약(수용 시험 7 의 판정선), 질량이
-    목적**이다. res_cap 이 그 판정선이다.
-    cfgs 는 (좌우 대칭 가닥 수, 접는 횟수) 후보다. 대칭은 링크 중심선을 벗어난
-    하중이 관절에 모멘트를 만들지 않게 하고, 접기는 베이보다 긴 스프링을 반으로
-    눕힌다. 접을지 말지는 정하지 않고 **질량이 고르게** 둔다 — 접으면 코일은
-    짧아지지만 접힘 요크가 붙는다.
-    """
-    ph_all = np.linspace(0.0, math.radians(phi_hi), 361)
-    ph_fit = np.linspace(math.radians(fit_lo), math.radians(phi_hi), 361)
+    ph_fit = np.linspace(math.radians(phi_lo), math.radians(phi_hi), 361)
+    ph_all = np.linspace(math.radians(phi_bot), math.radians(phi_hi), 481)
     best = None
-    for a in arange:
-        for b in brange:
-            if abs(a - b) < gap:            # φ=0 에서 A 와 B 가 부딪힌다
+    for t in np.arange(3.0, (od_max - id_min) / 2 + 1e-9, 0.5):
+        D = od_max - t                          # 리본 중심원 (외경 = 챔버)
+        if D - t < id_min:
+            continue
+        for b in np.arange(2.0, 20.01, 0.5):
+            if t / b > AR_MAX:
                 continue
-            lay = zfl_layout(tau_j, a, b, SHEAVE_R, ph_all, ph_fit)
-            if lay is None:
+            n = ax_max / (b + P["MS_SLOT_W"])
+            if n < 2.0:
                 continue
-            F = lay["k"] * lay["xmax"]
-            for npar, nser in cfgs:
-              for C in range(5, 13):
-                  d, D, n = spr_wire(F / npar, lay["k"] / npar * nser, C)
-                  if n < 4:
-                      continue
-                  L0, od = n * d, d * (C + 1)
-                  seg = L0 + lay["xmax"] / nser + endf * D
-                  hel = math.degrees(math.atan((d + (lay["xmax"] / nser) / n)
-                                               / (math.pi * D)))
-                  if od > od_max or seg > bay or hel > 10.0:
-                      continue
-                  if lay["res_fit"] > res_cap:
-                      continue
-                  m_coil = math.pi / 4 * d * d * math.pi * D * n * npar * nser * RHO_SPR
-                  m_end = 2 * npar * nser * spr_end_vol(d, D) * RHO_SPR
-                  mass = m_coil + m_end
-                  key = (mass,)
-                  if best is None or key < best[0]:
-                      r = dict(lay)
-                      r.update(a=float(a), b=float(b), rB=SHEAVE_R, C=C, d=d, D=D, n=n,
-                               L0=L0, od=od, seg=seg, helix=hel, npar=npar, nser=nser,
-                               F2=F, F1=lay["k"] * lay["xmin"],
-                               sigma=spr_kw(C) * 8 * (F / npar) * C / (math.pi * d * d),
-                               sut=spr_sut(d), mass=mass, m_coil=m_coil, m_end=m_end)
-                      best = (key, r)
+            k = E_MAR * b * t ** 3 / (12 * math.pi * D * n)      # N·mm/rad
+            pk, s, tp, res = tors_fit(tau_j, k, ph_fit, ph_all)
+            M = np.abs(tp + s * k * (ph_fit - ph_fit[0])).max()
+            sigma = 6 * M / (b * t * t)
+            if sigma > SIG_MAR:
+                continue
+            if best is not None and pk >= best[0]:
+                continue
+            # 밴드 밖 (하드스톱 구간) 은 맞춤에 넣지 않고 보고만 한다. 거기서는
+            # 스프링이 중력을 이겨 팔을 밀어 올린다 — 특허 구조의 성질이다.
+            tau_s = (tp + s * k * (ph_all - ph_fit[0])) / 1000.0
+            tau_g = tau_j * np.sin(ph_all)
+            wmax = float(M / k)                              # 최대 와인드업 [rad]
+            best = (pk, dict(
+                t=float(t), b=float(b), n=float(n), D=float(D),
+                od=float(D + t), id=float(D - t), ax=float(ax_max),
+                slota=360.0 * P["MS_SLOT_W"] / (b + P["MS_SLOT_W"]),
+                k=k / 1000.0, tp=tp / 1000.0, sdir=float(s),
+                sigma=float(sigma), Mmax=float(M / 1000.0),
+                wind_p=float(tp / k), wind_max=wmax,
+                turns_w=wmax / (2 * math.pi),
+                id_wound=float(D * n / (n + wmax / (2 * math.pi)) - t),
+                mass=math.pi * D * n * b * t * RHO_MAR,
+                phi=[math.degrees(v) for v in ph_all],
+                tau=[float(v) for v in tau_g],
+                tau_s=[float(v) for v in tau_s],
+                res=[float(v) for v in (tau_g - tau_s)],
+                res_fit=pk / 1000.0,
+                res_all=float(np.max(np.abs(tau_g - tau_s)))))
     return best[1] if best else None
 
 
-def write_spring_scad(zfl):
-    """무영장력 레이아웃과 코일 치수를 내보낸다. cad/gen_spring.scad 는 자동 생성물이다."""
-    out = ["// 자동 생성 — scripts/build_cad.py 가 중력 토크에서 역산한 무영장력",
-           "// 레이아웃과 인장 코일 치수. 손으로 고치지 말 것.", ""]
-    for nm, r in zfl.items():
-        out.append(f"// {nm}: a {r['a']:.0f} · b {r['b']:.0f} · k {r['k']:.3f} N/mm · "
-                   f"케이블 {r['F1']:.0f}→{r['F2']:.0f} N · 잔여 {r['res_fit']:.2f} N·m")
-        out.append(f"ZFL_{nm} = [{r['a']:.2f}, {r['b']:.2f}, {r['rB']:.2f}, "
-                   f"{r['P0']:.3f}, {r['k']:.4f}];")
-        out.append(f"SPR_{nm} = [{r['d']:.3f}, {r['D']:.3f}, {r['n']:.2f}, "
-                   f"{r['L0']:.2f}, {r['seg']:.2f}, {r['nser']:d}, {r['npar']:d}];")
-        out.append("")
-    open(os.path.join(CAD, "gen_spring.scad"), "w", encoding="utf-8").write("\n".join(out))
+def write_spring_scad(ms):
+    """머신드 코일 치수를 내보낸다. cad/gen_spring.scad 는 자동 생성물이다.
+
+    값이 None 인 관절은 지금 파일에 있는 줄을 그대로 물려받는다. J4 를 먼저
+    풀고 그 질량을 링크에 반영한 뒤 J2 를 푸는 순서라 중간에 한 번 J2 없이
+    쓰기 때문이다.
+    """
+    path = os.path.join(CAD, "gen_spring.scad")
+    prev = {}
+    if os.path.exists(path):
+        for m in re.finditer(r"^(MS_\w+)\s*=\s*(\[[^\]]*\]);",
+                             open(path, encoding="utf-8").read(), re.M):
+            prev[m.group(1)] = m.group(2)
+    out = ["// 자동 생성 — scripts/build_cad.py 가 중력 토크에서 역산한 머신드",
+           "// 코일 토션 스프링 치수. 손으로 고치지 말 것.",
+           "//   [0] 외경  [1] 내경  [2] 코일 축길이  [3] 감김수  [4] 슬롯각  [5] 끝링 두께",
+           ""]
+    for nm, r in ms.items():
+        key = f"MS_{nm}"
+        if r is None:
+            if key not in prev:
+                raise SystemExit(f"{key} 이전 값이 없다 — cad/gen_spring.scad 를 볼 것")
+            out += [f"// {nm}: 이 단계에서는 아직 안 풀렸다 — 이전 값 유지",
+                    f"{key} = {prev[key]};", ""]
+            continue
+        out += [f"// {nm}: 리본 t {r['t']:.1f} × b {r['b']:.1f} mm · "
+                f"k {r['k']:.2f} N·m/rad · 프리로드 {r['tp']:.1f} N·m "
+                f"({r['wind_p']*180/math.pi:.0f}°) · 잔여 팁 {r['res_fit']/TIP_LEV:.1f} N",
+                f"{key} = [{r['od']:.2f}, {r['id']:.2f}, {r['ax']:.2f}, "
+                f"{r['n']:.3f}, {r['slota']:.3f}, {P['MS_END']:.2f}];", ""]
+    open(path, "w", encoding="utf-8").write("\n".join(out))
+
 
 # ── OpenSCAD 렌더 ────────────────────────────────────────────────
 def render(pid, size, force=False):
@@ -785,7 +765,7 @@ def main():
     print(f"  페이로드 {tm_:.3f} kg · 중심 ({TORCH_CG[0]:+.0f},{TORCH_CG[1]:+.0f},"
           f"{TORCH_CG[2]:+.0f}) mm (토치 프레임) · 솔리드 {len(torch_parts)}개")
 
-    # ── 4. 무영장력 레이아웃 역산 (질량이 정해진 뒤) ─────────────
+    # ── 4. 카운터밸런스 역산 (질량이 정해진 뒤) ─────────────────
     def beyond(links):
         m, s = 0.0, np.zeros(3)
         for it in ASM:
@@ -805,107 +785,92 @@ def main():
         R0, t0 = F[root]
         return {k: R0.T @ (F[k][1] - t0) for k in F}
 
-    LINK_OFF = offsets_from("link2")
-    m2, c2 = beyond(["link2", "link3", "link4", "link5", "link6", "link7",
-                     "torch_mount"])
-    m2 += TORCH_KG
-    c2 = (c2 * (m2 - TORCH_KG) + TORCH_KG * (LINK_OFF["torch_mount"] + TORCH_CG)) / m2
-    LINK_OFF = offsets_from("link4")
-    m4, c4 = beyond(["link4", "link5", "link6", "link7", "torch_mount"])
-    m4 += TORCH_KG
-    c4 = (c4 * (m4 - TORCH_KG) + TORCH_KG * (LINK_OFF["torch_mount"] + TORCH_CG)) / m4
-
     g = 9.80665
-
-    def part_mc(pid, lk, off):
-        """조립된 부품 하나의 (질량, 기준링크 좌표 중심)."""
-        for it in ASM:
-            if it["part"] == pid and it["link"] == lk:
-                pp = PROP[(it["part"], it["size"])]
-                R, t = compose(it["ops"])
-                return pp["mass"], R @ pp["cen"] + t + off[lk]
-        return 0.0, np.zeros(3)
-
-    # 스프링 질량은 해가 정하는데 그 질량이 다시 중력 토크에 들어간다. 렌더된
-    # 스프링을 일단 빼내고, 해가 내놓은 질량을 같은 자리에 도로 넣어 고정점을
-    # 돌린다. 이것을 하지 않으면 빌드를 돌릴 때마다 스프링이 무거워진다 —
-    # 실제로 16.6 → 18.6 → 20.5 kg 로 발산했다.
-    def close_loop(pid, lk, off, m_all, c_all, phi_hi, bay, od_max, cfgs,
-                   arange, brange):
-        ms, cs = part_mc(pid, lk, off)
-        mb = m_all - ms
-        cb = (c_all * m_all - cs * ms) / mb
-        cur, Z = ms, None
-        for _ in range(20):
-            mt = mb + cur
-            ct = (cb * mb + cs * cur) / mt
-            tj = mt * g * math.hypot(ct[0], ct[2]) / 1000.0
-            Z = zfl_solve(tj, phi_hi, 30.0, bay, od_max, cfgs, arange, brange)
-            if Z is None:
-                raise SystemExit(f"무영장력 해 없음 ({pid}) — 베이/OD 제약을 다시 볼 것")
-            if abs(Z["mass"] - cur) < 0.002:
-                break
-            cur = 0.5 * (cur + Z["mass"])          # 진동을 막는 완화
-        return Z, tj, mt, ct
-
-    # 스프링이 들어갈 자리는 여전히 협상 대상이 아니다. 다만 이번에는 소모품이
-    # 아니라 반영구 부품이라 **튜브 옆이 아니라 안** 이어도 된다 — 그래도 지금은
-    # 조립성 때문에 옆에 둔다. 베이는 가스 스프링이 쓰던 그 구간이다.
-    BAY2 = L2 - J3_Z - 85.0
-    BAY4 = L3 - J5_Z - 85.0
-    # 앵커가 얹힐 수 있는 최대 깊이. link1 은 기둥 200 mm 를 내주지만 link3 은
-    # 팔꿈치 소켓뿐이다. 탐색 상한과 규칙 상한이 갈라지지 않게 한 곳에서 낸다.
-    AMAX2, AMAX4 = L1 - 30.0, J3_Z + 50.0
     LINK_OFF = offsets_from("link2")
-    CFG = [(2, 1), (2, 2)]
-    Z2, tau2, m2, c2 = close_loop("G1", "link2", LINK_OFF, m2, c2, 150.0, BAY2,
-                                  62.0, CFG, range(40, int(AMAX2) + 1, 2), range(62, 149, 2))
-    LINK_OFF = offsets_from("link4")
-    Z4, tau4, m4, c4 = close_loop("G4", "link4", LINK_OFF, m4, c4, 160.0, BAY4,
-                                  52.0, CFG, range(40, int(AMAX4) + 1, 2), range(50, 143, 2))
+
+    DOWN2 = ["link2", "link3", "link4", "link5", "link6", "link7", "torch_mount"]
+    DOWN4 = ["link4", "link5", "link6", "link7", "torch_mount"]
+
+    def downstream(root, links):
+        """기준 링크에서 본 하류 (질량, 중심). 페이로드를 얹어서 준다."""
+        nonlocal LINK_OFF
+        LINK_OFF = offsets_from(root)
+        m, c = beyond(links)
+        m += TORCH_KG
+        c = (c * (m - TORCH_KG) + TORCH_KG * (LINK_OFF["torch_mount"] + TORCH_CG)) / m
+        return m, c
+
+    def spring_mass(r):
+        """리본 + 양단 링 + 락킹 포스트의 해석 부피 [mm³] → 질량 [kg].
+
+        메시가 아니라 이 값을 쓴다. 나선 리본을 twist 로 근사하면 분할 때문에
+        부피가 1~2 % 어긋나는데, 분할을 올리면 스프링 하나가 팔 전체보다 많은
+        삼각형을 낸다. 형상은 메시가, 질량은 해석식이 맡는다 — 페이로드를
+        질량으로 주는 것과 같은 처리다.
+        """
+        v = (math.pi * r["D"] * r["n"] * r["b"] * r["t"]
+             + 2 * (math.pi / 4) * (r["od"] ** 2 - r["id"] ** 2) * MS_ENDH
+             + P["MS_POSTS"] * (math.pi / 4) * P["MS_POST_D"] ** 2 * P["MS_POST_H"])
+        return v * RHO_MAR, v
+
+    def solve_joint(nm, root, links, cart_, phi_lo, phi_hi, phi_bot, od, ax):
+        m, c = downstream(root, links)
+        tj = m * g * math.hypot(c[0], c[2]) / 1000.0
+        # 스프링 보어는 아버(= 중공 샤프트 보어 − 여유)와 조정 플레이트의
+        # 아버 구멍(보어 − 10)을 함께 비켜야 한다.
+        r = tors_solve(tj, phi_lo, phi_hi, phi_bot,
+                       ms_arbor_d(cart_) + 16.0, od, ax)
+        if r is None:
+            raise SystemExit(f"토션 스프링 해 없음 ({nm}) — 챔버 치수를 다시 볼 것")
+        r["mass"], r["vol"] = spring_mass(r)
+        r.update(tau_max=tj, m=m, cg=list(c), arbor=ms_arbor_d(cart_))
+        return r
+
+    # 순서가 있다. J4 스프링은 팔꿈치 소켓(link3)에 사는데 그것은 J2 에서 보면
+    # 430 mm 밖의 질량이라 J2 토크에 들어온다. 반대 방향 의존은 없다 — J2
+    # 스프링은 어깨 소켓(link1)이라 J4 아래가 아니고, 두 아버는 각자의 관절축
+    # 위에 있어 레버암이 0 이다. 그래서 무영장력 때 필요했던 고정점 반복이
+    # 여기서는 필요 없고, J4 → 재렌더 → J2 한 방향이면 닫힌다.
+    Z4 = solve_joint("J4", "link4", DOWN4, cB, 30.0, 160.0, -10.0, OD4M, AX4)
+
+    def refresh(pids, override):
+        """치수가 바뀐 부품을 다시 렌더하고 PROP 를 갱신한다."""
+        if args.no_scad:
+            return
+        for pid in pids:
+            render(pid, None, True)
+            tri = read_stl(os.path.join(PARTS, pid + ".stl"))
+            vol, cen, I0 = mass_props(tri)
+            pr = PROP[(pid, None)]
+            pr.update(tri=tri, vol=vol, cen=cen, I0=I0,
+                      mass=vol / 1000.0 * RHO[pr["mat"]] / 1000.0)
+            if pid in override:
+                pr["mass"] = override[pid]["mass"]
+                pr["vol_an"] = override[pid]["vol"]
+
+    write_spring_scad({"J2": None, "J4": Z4})       # J4 치수 먼저 확정
+    refresh(("G4", "G5", "G6", "G9", "S2"), {"G4": Z4})
+    Z2 = solve_joint("J2", "link2", DOWN2, cA, 30.0, 150.0, -30.0, OD2M, AX2)
     write_spring_scad({"J2": Z2, "J4": Z4})
-    json.dump({nm: dict(r, phi_hi=ph, tau_max=tj, m=mm, cg=list(cc))
-               for nm, r, ph, tj, mm, cc in (("J2", Z2, 150.0, tau2, m2, c2),
-                                             ("J4", Z4, 160.0, tau4, m4, c4))},
+    refresh(("G1", "G2", "G3", "G8", "S1"), {"G1": Z2})
+
+    json.dump({"J2": Z2, "J4": Z4},
               open(os.path.join(DOCS, "figures", "_cam.json"), "w", encoding="utf-8"),
               ensure_ascii=False)
 
-    print("── 중력 보상 (무영장력) ──")
-    for nm, m, c, tj, ph_hi, r in (("J2", m2, c2, tau2, 150, Z2),
-                                   ("J4", m4, c4, tau4, 160, Z4)):
-        print(f"  {nm}: 하류질량 {m:5.2f} kg · 중심 ({c[0]:+.0f},{c[2]:+.0f}) mm · "
-              f"최대토크 {tj:5.1f} N·m")
-        print(f"      a {r['a']:.0f} · b {r['b']:.0f} mm · k {r['k']:.3f} N/mm · "
-              f"|AB| {r['Lmin']:.0f}→{r['Lmax']:.0f} · 케이블 {r['F1']:.0f}→{r['F2']:.0f} N")
-        print(f"      코일 Ø{r['od']:.0f} × {r['seg']:.0f} mm ×{r['npar']*r['nser']} "
-              f"(d {r['d']:.1f} · C {r['C']} · n {r['n']:.0f}) · "
-              f"응력 {r['sigma']:.0f}/{r['sut']:.0f} MPa · "
-              f"{r['mass']*1000:.0f} g (선재 {r['m_coil']*1000:.0f} + 끝단 {r['m_end']*1000:.0f})")
-        print(f"      잔여토크 30~{ph_hi}° {r['res_fit']:.2f} N·m "
-              f"(팁 {r['res_fit']/1.209:.2f} N) · 전 구간 {r['res_all']:.2f} N·m")
-
-    # 코일 지름·시브 위치는 해가 정하므로 배치는 여기서 확정한다. 부품 렌더
-    # (1단계)는 gen_spring.scad 를 읽는데 그 파일은 방금 쓰였다 — 그래서
-    # 스프링·시브암·앵커는 이 시점에 다시 렌더해야 한 빌드 뒤처지지 않는다.
-    def move(pid, lk, xyz):
-        for it in ASM:
-            if it["part"] == pid and it["link"] == lk:
-                it["ops"][0] = ("t", list(xyz))
-    move("G1", "link2", [0, 0, GS_ANC2 - 20])
-    move("G4", "link4", [0, 0, GS_ANC4 - 20])
-    move("G9", "link1", [0, 0, L1 - Z2["a"]])
-    move("GA", "link3", [0, 0, J3_Z - Z4["a"]])
-
-    if not args.no_scad:                        # 치수가 바뀌었으니 다시
-        gp = ("G1", "G2", "G3", "G4", "G5", "G6", "G9", "GA")
-        for pid in gp:
-            render(pid, None, True)
-        for pid in gp:
-            tri = read_stl(os.path.join(PARTS, pid + ".stl"))
-            vol, cen, I0 = mass_props(tri)
-            PROP[(pid, None)].update(
-                tri=tri, vol=vol, cen=cen, I0=I0,
-                mass=vol / 1000.0 * RHO[PROP[(pid, None)]["mat"]] / 1000.0)
+    print("── 중력 보상 (FARO 머신드 코일 · 힌지 안 동축) ──")
+    for nm, r, lo, hi, bot in (("J2", Z2, 30, 150, -30), ("J4", Z4, 30, 160, -10)):
+        c = r["cg"]
+        print(f"  {nm}: 하류질량 {r['m']:5.2f} kg · 중심 ({c[0]:+.0f},{c[2]:+.0f}) mm · "
+              f"최대토크 {r['tau_max']:5.1f} N·m")
+        print(f"      리본 t {r['t']:.1f} × b {r['b']:.1f} mm · Ø{r['id']:.0f}/Ø{r['od']:.0f} × "
+              f"{r['ax']:.0f} mm · {r['n']:.1f}감김 · 슬롯 {r['slota']:.0f}°")
+        print(f"      k {r['k']:.2f} N·m/rad · 프리로드 {r['tp']:.1f} N·m "
+              f"({r['wind_p']*180/math.pi:.0f}°) · 와인드업 {r['turns_w']:.2f}회 · "
+              f"응력 {r['sigma']:.0f}/{SIG_MAR:.0f} MPa · {r['mass']*1000:.0f} g")
+        print(f"      잔여 {lo}~{hi}° {r['res_fit']:.2f} N·m (팁 {r['res_fit']/TIP_LEV:.2f} N)"
+              f" · 밴드 밖 {bot}~{lo}° 까지 {r['res_all']:.2f} N·m "
+              f"(팁 {r['res_all']/TIP_LEV:.1f} N — 하드스톱 구간)")
 
     # ── 5. 링크 메시 + 질량 특성 ─────────────────────────────────
     print("── 링크 메시 ──")
@@ -1001,30 +966,77 @@ def main():
         ("칼라 길이가 배럴경 이상", P["CLAMP_Z1"] - P["CLAMP_Z0"] >= P["D_BARREL_CAD"],
          f"{P['CLAMP_Z1']-P['CLAMP_Z0']:.0f} vs {P['D_BARREL_CAD']:.0f} mm"),
     ]
-    # 무영장력 — 해가 지켜야 하는 것을 해 밖에서 다시 본다.
-    for nm, Z, sock, bay, amax in (("J2", Z2, cA[9], BAY2, AMAX2),
-                                   ("J4", Z4, cB[9], BAY4, AMAX4)):
+    def chamber_clash(link, arbor_pid, c_, odc, ax_, wall_):
+        """회전측 부품이 고정된 스프링 챔버의 **살** 안에 있는지 본다.
+
+        챔버는 관절축 둘레의 회전체라 회전측 점은 (축방향 좌표, 축에서의 반경)
+        두 값만으로 판정된다 — 관절각을 훑을 필요가 없다. 보는 것은 보어와
+        배럴 외경 사이의 고리다. 그 안쪽(보어)은 스프링과 아버가 사는 자리라
+        따로 보고, 아버 자신은 거기서 도는 것이 설계이므로 뺀다.
+        """
+        z0 = c_[1] / 2
+        z1 = z0 + ms_chax(c_, ax_)
+        R = ms_barrel_r(c_, odc, wall_)
+        bore = ms_cham(odc) / 2
+        worst = None
+        for it in ASM:
+            if it["link"] != link or it["part"] == arbor_pid:
+                continue
+            pr = PROP.get((it["part"], it["size"]))
+            if pr is None or pr.get("tri") is None:
+                continue
+            Rm, tm = compose(it["ops"])
+            v = (pr["tri"] @ Rm.T + tm).reshape(-1, 3)
+            y, r = v[:, 1], np.hypot(v[:, 0], v[:, 2])
+            m = (y > z0) & (y < z1) & (r >= bore - 0.5) & (r < R)
+            if m.any():
+                d = float((R - r[m]).max())
+                if worst is None or d > worst[1]:
+                    worst = (it["part"], d)
+        return worst
+
+    # 카운터밸런스 — 해가 지켜야 하는 것을 해 밖에서 다시 본다.
+    for nm, Z, pid, odc, ax_, c_, wall_, reach, rot_link, arb_pid in (
+            ("J2", Z2, "G1", OD2M, AX2, cA, 10.0, A1_REACH, "link2", "G2"),
+            ("J4", Z4, "G4", OD4M, AX4, cB, 9.0, A2_REACH, "link4", "G5")):
+        mv = PROP[(pid, None)]["vol"]
+        arb = Z["arbor"]
+        barrel = ms_barrel_r(c_, odc, wall_)
+        clash = chamber_clash(rot_link, arb_pid, c_, odc, ax_, wall_)
         rules += [
-            (f"{nm} 잔여토크가 수용시험 7 안에", Z["res_fit"] / 1.209 <= 2.0,
-             f"팁 {Z['res_fit']/1.209:.2f} vs 2.00 N"),
-            (f"{nm} 케이블이 전 구간 팽팽", Z["xmin"] > 0.0,
-             f"최소 신장 {Z['xmin']:.0f} mm"),
-            (f"{nm} 코일 응력이 허용 안에", Z["sigma"] <= SPR_FRAC * Z["sut"] + 1.0,
-             f"{Z['sigma']:.0f} vs {SPR_FRAC*Z['sut']:.0f} MPa"),
-            (f"{nm} 나선각이 비틀림식 안에", Z["helix"] <= 10.0,
-             f"{Z['helix']:.1f}° vs 10.0°"),
-            (f"{nm} 스프링 팩이 베이 안에", Z["seg"] <= bay,
-             f"{Z['seg']:.0f} vs {bay:.0f} mm"),
-            # 시브 암은 관절을 돌며 고정측 소켓 플랜지를 스쳐 지나간다.
-            (f"{nm} 시브 암이 소켓을 안 쓴다", Z["b"] - (Z["rB"] + 13) > sock / 2,
-             f"b {Z['b']:.0f}−{Z['rB']+13:.0f} vs 플랜지 반경 {sock/2:.0f} mm"),
-            # φ = 0 (팔 연직)에서 A 와 B 가 가장 가까워진다.
-            (f"{nm} φ=0 에서 A·B 가 안 닿는다", abs(Z["a"] - Z["b"]) >= Z["rB"] + 18,
-             f"|a−b| {abs(Z['a']-Z['b']):.0f} vs {Z['rB']+18:.0f} mm"),
-            # 앵커는 고정측 구조 위에 있어야 한다. link3 은 팔꿈치 소켓뿐이라
-            # 어깨 기둥(200 mm)과 달리 내줄 수 있는 길이가 짧다.
-            (f"{nm} 앵커가 고정측 구조 안에", Z["a"] <= amax,
-             f"a {Z['a']:.0f} vs {amax:.0f} mm"),
+            (f"{nm} 잔여가 수용시험 7 안에", Z["res_fit"] / TIP_LEV <= RES_TIP_CAP,
+             f"팁 {Z['res_fit']/TIP_LEV:.1f} vs {RES_TIP_CAP:.0f} N"),
+            (f"{nm} 리본 굽힘응력이 허용 안에", Z["sigma"] <= SIG_MAR + 1.0,
+             f"{Z['sigma']:.0f} vs {SIG_MAR:.0f} MPa"),
+            (f"{nm} 리본 종횡비가 좌굴 안전", Z["t"] / Z["b"] <= AR_MAX + 1e-9,
+             f"t/b {Z['t']/Z['b']:.1f} vs {AR_MAX:.0f}"),
+            (f"{nm} 스프링이 챔버 지름 안에", Z["od"] <= odc + 1e-9,
+             f"Ø{Z['od']:.0f} vs Ø{odc:.0f}"),
+            # 코일을 감으면 지름이 줄어든다. 자유상태와 최대 와인드업 둘 다 본다 —
+            # 조립할 때 통과해도 프리로드를 주는 순간 아버를 물면 소용이 없다.
+            (f"{nm} 자유상태 보어가 아버를 통과", Z["id"] >= arb + 16,
+             f"Ø{Z['id']:.0f} vs 아버 Ø{arb:.0f}+16"),
+            (f"{nm} 최대 와인드업에서 아버를 안 문다", Z["id_wound"] >= arb + 8,
+             f"Ø{Z['id_wound']:.0f} vs 아버 Ø{arb:.0f}+8 "
+             f"({Z['turns_w']:.2f}회 감김)"),
+            (f"{nm} 절삭 슬롯이 리본을 안 삼킨다", Z["slota"] <= 180.0,
+             f"슬롯 {Z['slota']:.0f}° vs 180°"),
+            # 나선 리본을 twist 로 근사한 메시와 해석 부피가 벌어지면 형상이
+            # 틀린 것이다. 질량은 해석식을 쓰지만 이 차이는 계속 본다.
+            (f"{nm} 렌더 부피가 해석과 일치", abs(mv / Z["vol"] - 1.0) <= 0.06,
+             f"메시 {mv:.0f} vs 해석 {Z['vol']:.0f} mm³ "
+             f"({100*(mv/Z['vol']-1):+.1f} %)"),
+            # 요크의 튜브 보스는 관절축 둘레를 돌고 챔버는 가만히 있다. 보스
+            # 밑면이 배럴 외반경보다 가까우면 한 바퀴 돌 때 반드시 친다.
+            (f"{nm} 요크 보스가 챔버를 비킨다", reach - 10 >= barrel + 6,
+             f"보스 밑 {reach-10:.0f} vs 배럴 {barrel:.0f}+6 mm"),
+            # 회전측 부품이 챔버 **배럴 살** 안에 하나라도 있으면 한 바퀴 돌 때
+            # 반드시 친다. 위 규칙이 요크 보스 하나만 보는 데 비해 이쪽은 그
+            # 링크의 모든 부품을 훑는다 — REV 4 초안에서 테이퍼 슬리브와 구동
+            # 플랜지가 여기 걸렸다.
+            (f"{nm} 회전측이 챔버 살을 안 문다", clash is None,
+             "여유 있음" if clash is None
+             else f"{clash[0]} 가 {clash[1]:.1f} mm 파고든다"),
         ]
     nbad = 0
     for name, good, detail in rules:

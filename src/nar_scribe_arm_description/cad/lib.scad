@@ -33,23 +33,35 @@ module bearing(d, D, B) {
 
 // 머신드 코일 스프링. C 형 단면을 트위스트 압출하면 틈이 나선을 그리며
 // 벽을 관통해 — 통쇠를 깎아 만든 코일이 정확히 이 형상이다.
+// 부채꼴 — 원점에서 0°~a 를 덮는다. 삼각형 하나로 자르면 a > 90° 에서 호
+// 안쪽이 남는다: 꼭짓점 두 개를 잇는 직선이 부채꼴 바깥으로 빠지기 때문이다.
+// J4 슬롯 135° 에서 렌더 부피가 해석보다 18 % 넘친 것이 이 자국이었다.
+module wedge2d(r, a, seg=12) {
+  n = max(2, ceil(a/seg));
+  polygon(concat([[0,0]], [for (i=[0:n]) [r*cos(a*i/n), r*sin(a*i/n)]]));
+}
+
 module machined_spring(od=MS_OD, id=MS_ID, endh=MS_END, coilh=MS_COIL,
-                       turns=MS_TURNS, slot=MS_SLOT) {
+                       turns=MS_TURNS, slota=MS_SLOTA, posts=MS_POSTS) {
+  // 리본은 원환 섹터를 twist 로 밀어 올린 것이다. 섹터가 차지하는 각도가
+  // (360 − slota) 이므로 리본의 축방향 폭은 피치 × (360−slota)/360 이고,
+  // 남은 slota 가 절삭 슬롯이 된다. build_cad.py 가 (t, b) 에서 slota 를
+  // 역산해 넘기므로 여기서 각도를 손으로 맞출 일은 없다.
   module ring() tube(endh, od, id);
   ring();
   translate([0,0,endh])
-    linear_extrude(height=coilh, twist=-360*turns, slices=ceil(turns*max(24,$fn*0.7)),
+    linear_extrude(height=coilh, twist=-360*turns, slices=ceil(turns*max(14,$fn*0.5)),
                    convexity=10)
       difference() {
         difference() { circle(d=od); circle(d=id); }
-        polygon([[0,0], [od, 0],
-                 [od*cos(slot), od*sin(slot)]]);
+        wedge2d(od, slota);
       }
   translate([0,0,endh+coilh]) ring();
-  // 락킹 포스트 3개 — 특허대로 한쪽 2개(고정), 반대쪽 1개(조정)
-  for (a=[0,120]) rotate([0,0,a]) translate([(od+id)/4,0,-MS_POST_H])
+  // 락킹 포스트 — 특허대로 아래 링에 (posts−1)개(고정), 위 링에 1개(조정).
+  // 조정 포스트가 소켓의 원호 슬롯 안에서 접선 나사에 밀려 와인드업을 만든다.
+  for (i=[0:posts-2]) rotate([0,0,360/posts*i]) translate([(od+id)/4,0,-MS_POST_H])
     cylinder(h=MS_POST_H+0.1, d=MS_POST_D);
-  translate([0,0,endh+coilh]) rotate([0,0,240])
+  translate([0,0,endh+coilh]) rotate([0,0,360/posts*(posts-1)])
     translate([(od+id)/4,0,endh-0.1]) cylinder(h=MS_POST_H+0.1, d=MS_POST_D);
 }
 

@@ -124,7 +124,7 @@ VZ = View(6, -60).fit(Z_PARTS, 790, 150, 872, 470)
 ntri = sum(len(t) for _, t in Z_PARTS)
 body = f'''
   <text class="tb" x="40" y="34">조립품 — 부품 137점 · 링크 9개 · 관절 7축</text>
-  <text class="tm" x="40" y="56">파라메트릭 근사가 아니라 부품 STL 을 조립한 결과다. 카트리지 4사이즈 · 듀얼 소켓 3개 · CFRP 튜브 2본 · 무영장력 스프링 팩 2벌 · 강체 토치 마운트,</text>
+  <text class="tm" x="40" y="56">파라메트릭 근사가 아니라 부품 STL 을 조립한 결과다. 카트리지 4사이즈 · 듀얼 소켓 3개 · CFRP 튜브 2본 · 힌지 안 머신드 코일 2벌 · 강체 토치 마운트,</text>
   <text class="tm" x="40" y="74">그리고 사용자 STEP 을 직접 테셀레이트한 K2655-2. 도면은 URDF 충돌체와 같은 간이 메시({ntri:,} 삼각형)를 쓴다.</text>
 
   <text class="ta" x="40" y="112">작업 자세 — J2 56° · J4 67° · J6 −28°</text>

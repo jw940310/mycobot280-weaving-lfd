@@ -25,7 +25,7 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
 <pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
 </defs><rect x="-18.0" y="-18.0" width="1156.0" height="564.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1148.0" height="556.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
   <text class="tb" x="40" y="34">위빙 대역 공진이 작업 반경을 자른다</text>
-  <text class="tm" x="40" y="56">손목 이후 이동질량 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)과 마이크로 스테이지가 들어간 값이다.</text>
+  <text class="tm" x="40" y="56">손목 이후 질량 예산 3.70 kg — FARO 표준 프로브 0.2 kg 자리에 Lincoln Magnum PRO 550(K2655-2)이 들어간 값이다. REV 2 실측은 2.70 kg 이라 여유가 있다.</text>
   <text class="tm" x="40" y="74">기준선 21 Hz 는 위빙 사양 0.5~3 Hz 에서 weave_params.extract() 진폭 오차 2 % 로 역산한 값 — 결정 근거 문서 §1.</text>
 
   <rect class="fh" x="300" y="337.5" width="700" height="62.5" opacity="0.55"/>

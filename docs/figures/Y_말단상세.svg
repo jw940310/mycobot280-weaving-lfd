@@ -26,40 +26,45 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
 </defs><rect x="-18.0" y="-18.0" width="1296.0" height="696.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1288.0" height="688.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
   <text class="tb" x="40" y="34">말단 상세 — 손목에서 아크까지 · Lincoln Magnum PRO 550 (K2655-2)</text>
   <text class="tm" x="40" y="56">Scale 1:1.28 · 단위 mm. 형상은 docs/K2655-2.STEP 실측이다 — 배럴 Ø36.2, 건튜브 Ø19.05 가 R136.5 로 60° 꺾인다(KP2869-60).</text>
-  <text class="tm" x="40" y="74">계측 경로(청록)와 용접 전류(주황)가 G10 에서 끊긴다. 배럴 축은 스테이지 축에서 90 mm 옆 — 그래야 손잡이·후단이 전완을 비껴간다.</text>
+  <text class="tm" x="40" y="74">계측 경로(청록)와 용접 전류(주황)가 G10 에서 끊긴다. 배럴 축은 J7 축에서 90 mm 옆 — 그래야 손잡이·후단이 전완을 비껴간다.</text>
+  <text class="tm" x="40" y="92">칼라는 손 <tspan font-weight="600">뒤</tspan> 맨살 원통(z −65~−15, Ø36.33)을 문다. 트리거 하우징 Ø62 를 무는 설계는 조립 자체가 불가능하다.</text>
 
   <rect class="ln-b fp" x="354" y="76" width="36" height="42"/>
   <text class="tm" x="402" y="94">전완 Ø75×t3</text>
   <circle class="ln-b fp" cx="372" cy="132" r="21"/>
   <circle class="acc fa" cx="372" cy="132" r="11"/>
   <text class="ta" x="342" y="136" text-anchor="end">J6</text>
-  <circle class="ln-b fp" cx="372" cy="167" r="17"/>
-  <circle class="acc fa" cx="372" cy="167" r="9"/>
-  <text class="ta" x="346" y="171" text-anchor="end">J7</text>
+  <circle class="ln-b fp" cx="372" cy="177" r="17"/>
+  <circle class="acc fa" cx="372" cy="177" r="9"/>
+  <text class="ta" x="346" y="181" text-anchor="end">J7</text>
   <line class="ln-c" x1="372" y1="62" x2="372" y2="473"/>
 
-  <rect class="ln-b fp" x="330" y="183" width="84" height="17"/>
-  <rect class="acc-t fn" x="337" y="192" width="70" height="5"/>
-  <text class="ta" x="430" y="189">마이크로 X</text>
-  <rect class="ln-b fp" x="334" y="197" width="76" height="16"/>
-  <rect class="acc-t fn" x="341" y="205" width="62" height="5"/>
-  <text class="ta" x="430" y="203">마이크로 Y · 위빙 전담</text>
-  <text class="tm" x="430" y="215">크로스롤러 ±30, 무씰, 마찰 ≤0.10 N</text>
+  <rect class="ln-b fp" x="349" y="183" width="47" height="25"/>
+  <text class="ta" x="412" y="190">E1 페디스털 (강체)</text>
+  <text class="tm" x="412" y="203">위빙 스테이지가 있던 39 mm. 위빙은</text>
+  <text class="tm" x="412" y="215">재생 로봇이 만든다 — 여기선 재기만 한다.</text>
 
   <rect class="hot" x="346" y="211" width="52" height="15" style="fill:url(#hxh);stroke-width:2.4"/>
   <text class="th" x="430" y="230">G10 절연 블록 — 여기서 전류가 끊긴다</text>
 
-  <rect class="ln-b fp" x="296" y="225" width="82" height="13"/>
-  <text class="ta" x="268" y="228" text-anchor="end">오프셋 브래킷 90</text>
-  <rect class="ln-b fp" x="276" y="212" width="52" height="40"/>
-  <text class="tm" x="268" y="242" text-anchor="end">새들 클램프 · 건 Y=0</text>
+  <rect class="fh" x="267" y="204" width="70" height="74" opacity="0.30"/>
+  <text class="th" x="257" y="262" text-anchor="end">손자리</text>
+  <text class="tm" x="257" y="245" text-anchor="end">트리거 하우징 Ø62</text>
+  <text class="tm" x="257" y="228" text-anchor="end">반경 45 · z −5~+90</text>
+  <path class="ln-b fp" d="M348,231 L360,231
+     L323,196 L323,157
+     L315,157 L278,222 Z"/>
+  <rect class="ln-b fp" x="281" y="157" width="42" height="39"/>
+  <text class="ta" x="271" y="162" text-anchor="end">분할 클램프 칼라</text>
+  <text class="tm" x="271" y="175" text-anchor="end">z −65~−15 · 맨살 Ø36.33</text>
+  <text class="tm" x="271" y="187" text-anchor="end">손 뒤에서 문다</text>
 
   <rect class="ln-b fp" x="288" y="119" width="28" height="91"/>
   <rect class="ln-b fp" x="282" y="210" width="40" height="82"/>
   <rect class="ln-b fp" x="288" y="292" width="28" height="16"/>
   <text class="tm" x="268" y="130" text-anchor="end">후단 · 케이블</text>
   <text class="tm" x="268" y="142" text-anchor="end">손목보다 17 아래</text>
-  <text class="tm" x="268" y="270" text-anchor="end">배럴 Ø36.2</text>
+  <text class="tm" x="326" y="325" text-anchor="end">배럴 Ø36.33 (맨살)</text>
 
   <polyline class="tb-o" points="301.8,307.7 302.2,317.0 303.4,326.2 305.4,335.3 308.2,344.1 311.8,352.7 316.1,361.0 321.1,368.8 326.7,376.2 333.0,383.0 339.8,389.3 347.2,394.9 355.0,399.9 432.5,444.7" stroke-width="14.9"/>
   <polyline class="tb-i" points="301.8,307.7 302.2,317.0 303.4,326.2 305.4,335.3 308.2,344.1 311.8,352.7 316.1,361.0 321.1,368.8 326.7,376.2 333.0,383.0 339.8,389.3 347.2,394.9 355.0,399.9 432.5,444.7" stroke-width="10.5"/>
@@ -71,8 +76,8 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
   <text class="th" x="449" y="450">TCP · 아크</text>
   <text class="tm" x="369" y="415" text-anchor="end">노즐 Ø25.4</text>
 
-  <rect class="acc fa" x="394" y="226" width="34" height="16"/>
-  <text class="ta" x="434" y="244">IMU</text>
+  <rect class="acc fa" x="358" y="231" width="30" height="14"/>
+  <text class="ta" x="396" y="240">IMU</text>
 
   <line class="ln-d" x1="302" y1="108" x2="372" y2="108" marker-start="url(#am)" marker-end="url(#am)"/>
   <text class="tm" x="337" y="102" text-anchor="middle">90</text>
@@ -87,17 +92,17 @@ text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-s
 
   <line class="ln-t" x1="660" y1="86" x2="660" y2="620"/>
   <text class="ta" x="700" y="112">왜 90 mm 인가 — 간섭 검사에서 역산했다</text>
-  <text class="tm" x="700" y="136">배럴을 스테이지 축에 그대로 두면 손잡이 243 mm 와 후단이 손목·전완을</text>
+  <text class="tm" x="700" y="136">배럴을 J7 축에 그대로 두면 손잡이 243 mm 와 후단이 손목·전완을</text>
   <text class="tm" x="700" y="154">관통한다. 옆으로 밀어야 하는데, J6·J7 을 전 범위로 훑으며 건과 전완·손목·</text>
-  <text class="tm" x="700" y="172">스테이지의 최소 거리를 재면 이렇게 나온다.</text>
+  <text class="tm" x="700" y="172">페디스털의 최소 거리를 재면 이렇게 나온다.</text>
   <text class="tm" x="700" y="196">    60 mm → 1.9 · 70 mm → 1.5 · 80 mm → 5.1 · <tspan class="ta">90 mm → 14.6</tspan></text>
   <text class="tm" x="700" y="218">80 mm 까지는 스치고 90 mm 에서 처음 여유가 생긴다. 대신 브래킷이</text>
-  <text class="tm" x="700" y="236">캔틸레버가 되어 마이크로 스테이지에 1.59 N·m 편심 모멘트를 준다.</text>
+  <text class="tm" x="700" y="236">캔틸레버가 되어 페디스털 체결부에 1.43 N·m 편심 모멘트를 준다.</text>
 
   <text class="ta" x="700" y="282">쌓는 순서는 그대로다</text>
-  <text class="tm" x="700" y="306">마이크로 스테이지가 손목 아래라야 J5·J6·J7 이 돌 때 위빙 평면이 자동</text>
-  <text class="tm" x="700" y="324">정렬되고, G10 이 스테이지 아래라야 수백 A 가 크로스롤러의 구름 접촉을</text>
-  <text class="tm" x="700" y="342">타지 않는다. 페이로드가 바뀌어도 이 순서는 바뀌지 않는다.</text>
+  <text class="tm" x="700" y="306">G10 이 페디스털과 브래킷 사이에 있어야 수백 A 가 J7 베어링과 엔코더를</text>
+  <text class="tm" x="700" y="324">지나지 않는다. 절연체는 반드시 하중 경로 위에 있어야 하고, 페이로드가</text>
+  <text class="tm" x="700" y="342">바뀌어도 이 순서는 바뀌지 않는다.</text>
 
   <text class="ta" x="700" y="388">550 A 건인데 헤드는 1 kg 이다</text>
   <text class="tm" x="700" y="412">Lincoln 은 건 단품 무게를 공개하지 않는다. 형상과 재질로 역산하면</text>

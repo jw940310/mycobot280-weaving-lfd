@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """토치 계측 암 문서용 도면 U·V·W·X·Y 를 _bodies3.json 에 만든다.
 
+도면 X(힌지 안 머신드 코일)의 치수는 _cam.json 에서 읽는다 — 스프링 리본은
+build_cad.py 가 중력 토크에서 역산하므로 도면에 손으로 적지 않는다.
+
 도면 V(공진 포락선)의 곡선은 그림용 근사가 아니라 본문 계산과 같은
 캔틸레버 식에서 그대로 뽑는다. 숫자를 고치려면 stiff() 를 고친다.
 """
 import json, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))
+CAM = json.load(open(os.path.join(HERE, "_cam.json"), encoding="utf-8"))
 B = {}
 
 
@@ -303,71 +307,83 @@ W = f'''
 B["W_전체조립"] = {"vb": "0 0 1060 620", "body": W}
 
 
-# ══════════════ 도면 X — 무영장력 중력 보상 ══════════════
-PX, PY, RL = 250, 330, 200                       # 피벗 · 링크 길이(px)
-phi = 52
-LX, LY = PX+RL*math.cos(math.radians(phi)), PY-RL*math.sin(math.radians(phi))
-AX, AY = PX, PY-118                              # 앵커: 피벗 바로 위 a
-BX, BY = PX+96*math.cos(math.radians(phi)), PY-96*math.sin(math.radians(phi))
-coil = " ".join(f"{AX+(BX-AX)*i/14+(10 if i % 2 else -10)*math.cos(math.radians(phi)):.1f},"
-                f"{AY+(BY-AY)*i/14+(10 if i % 2 else -10)*math.sin(math.radians(phi)):.1f}"
-                for i in range(1, 14))
+# ══════════════ 도면 X — 힌지 안 머신드 코일 ══════════════
+# 관절축을 따라 자른 반단면. 카운터밸런스가 어디까지 관절 안에 들어가는지가
+# 이 도면의 전부다 — REV 2·3 이 밖에 매달았던 것을 여기 담았다.
+J2C = CAM["J2"]
+_cA = [88, 66, 50, 32]                        # CART_A [OD, L, 샤프트OD, 보어]
+SS = 2.35                                     # px/mm
+_z = lambda v: 128 + SS * (v + 47)            # 관절축 (+ = 챔버 쪽)
+_r = lambda v: 356 - SS * v                   # 반경 (위쪽 반단면)
 
-# 잔여 불균형 곡선
-CX0, CX1, CY0, CY1 = 640, 1030, 150, 358
-T = 51.0
-qx = lambda d: CX0+(d-30)/120*(CX1-CX0)
-qy = lambda t: CY1-t/T*(CY1-CY0)
-none_ = " ".join(f"{qx(d):.1f},{qy(T*math.sin(math.radians(d))):.1f}" for d in range(30, 151, 5))
-const = " ".join(f"{qx(d):.1f},{qy(abs(T*math.sin(math.radians(d))-0.75*T)):.1f}" for d in range(30, 151, 5))
-zero_ = f"{qx(30)},{qy(0)} {qx(150)},{qy(0)}"
 
-X = f'''
-  <text class="tb" x="40" y="34">무영장력 기하 — sin 을 정확히 내는 유일한 스프링</text>
-  <text class="tm" x="40" y="56">중력 토크는 m·g·L·sinφ 인데 선형 토션 스프링은 직선이라 한 점에서만 맞는다. 고정점을 피벗 바로 위에 두면 스프링 토크도 sinφ 가 된다.</text>
+def _bx(z0, z1, r0, r1, cls="ln-b fp"):
+    return (f'<rect class="{cls}" x="{_z(z0):.1f}" y="{_r(r1):.1f}" '
+            f'width="{SS*(z1-z0):.1f}" height="{SS*(r1-r0):.1f}"/>')
 
-  {ground(140, 360, 400)}
-  <rect class="ln-b fp" x="{PX-26}" y="330" width="52" height="70"/>
-  <line class="ln-c" x1="{PX}" y1="{PY+40}" x2="{PX}" y2="{AY-40}"/>
-  <line class="ln-c" x1="{PX-40}" y1="{PY}" x2="{PX+250}" y2="{PY}"/>
-  {bar(PX, PY, LX, LY, 16)}
-  {pitch(PX, PY, 14)}
-  <circle class="ln-b fp" cx="{AX}" cy="{AY}" r="6"/>
-  <circle class="ln-b fp" cx="{BX:.1f}" cy="{BY:.1f}" r="6"/>
-  <polyline class="acc" points="{AX},{AY} {coil} {BX:.1f},{BY:.1f}"/>
-  <path class="ln-d" d="M {PX+66} {PY} A 66 66 0 0 0 {PX+66*math.cos(math.radians(phi)):.1f} {PY-66*math.sin(math.radians(phi)):.1f}" marker-end="url(#am)"/>
-  <text class="tm" x="{PX+76}" y="{PY-16}">φ</text>
-  <line class="ln-d" x1="{PX-50}" y1="{PY}" x2="{PX-50}" y2="{AY}" marker-start="url(#am)" marker-end="url(#am)"/>
-  <text class="tm" x="{PX-58}" y="{(PY+AY)/2+4}" text-anchor="end">a</text>
-  <line class="ln-d" x1="{PX+20}" y1="{PY+22}" x2="{BX+20:.1f}" y2="{BY+22:.1f}" marker-start="url(#am)" marker-end="url(#am)"/>
-  <text class="tm" x="{(PX+BX)/2+26:.1f}" y="{(PY+BY)/2+40:.1f}">b</text>
-  <text class="tm" x="{(AX+BX)/2-16:.1f}" y="{(AY+BY)/2-14:.1f}" text-anchor="end">k</text>
-  <circle class="fhot" cx="{LX:.1f}" cy="{LY:.1f}" r="7"/>
-  <line class="hot" x1="{LX:.1f}" y1="{LY+8:.1f}" x2="{LX:.1f}" y2="{LY+66:.1f}" marker-end="url(#ah)"/>
-  <text class="th" x="{LX+12:.1f}" y="{LY+48:.1f}">m·g</text>
-  <text class="ta" x="40" y="446">τ_스프링 = k·a·b·sinφ   ≡   τ_중력 = m·g·L·sinφ</text>
-  <text class="tm" x="40" y="466">자유장 0 은 <tspan font-weight="600">케이블이 만든다</tspan> — 코일을 링크 옆에 눕히고 턴버클로 “|AB| = 0 일 때 자유장” 을 맞추면 몸통은 L0 + |AB| 다. 신장비는 8.7 : 1 이 아니라 2.4 : 1 이다.</text>
-  <rect class="fa" x="40" y="88" width="500" height="72"/>
-  <text class="ta" x="62" y="112">J2 어깨  T = 51.0 N·m   a 150 · b 120 → k 2,833 N/m · 최대 544 N</text>
-  <text class="ta" x="62" y="134">J4 팔꿈치 T = 23.4 N·m   a 90 · b 80 → k 3,250 N/m · 최대 391 N</text>
-  <text class="tm" x="62" y="154">스프링 하중은 계측 베어링을 우회해 외측 슬리브로 흘린다 — §4.</text>
 
-  <line class="ln-t" x1="580" y1="86" x2="580" y2="486"/>
-  <text class="ta" x="{CX0}" y="112">작업 범위 φ = 30°~150° 잔여 불균형 [N·m]</text>
-  <rect class="ln-t fn" x="{CX0}" y="{CY0}" width="{CX1-CX0}" height="{CY1-CY0}"/>
-  <polyline class="hot" points="{none_}"/>
-  <polyline class="ln" points="{const}" stroke-dasharray="7 4"/>
-  <polyline class="acc" points="{zero_}" stroke-width="3"/>
-  <text class="th" x="{qx(90)}" y="{qy(T)-12}" text-anchor="middle">보상 없음 · 최대 51.0</text>
-  <text class="tm" x="{qx(90)}" y="{qy(0.25*T)-12}" text-anchor="middle">정력 장치 · 최대 12.6</text>
-  <text class="ta" x="{qx(34)}" y="{qy(0)-12}">무영장력 · 0.0</text>
-  <text class="tm" x="{CX0}" y="{CY1+22}">30°</text>
-  <text class="tm" x="{(CX0+CX1)/2}" y="{CY1+22}" text-anchor="middle">90°</text>
-  <text class="tm" x="{CX1}" y="{CY1+22}" text-anchor="end">150°</text>
-  <text class="tm" x="{CX0}" y="{CY1+58}">잔여 불균형은 용접사의 손이 받는다. 12.6 N·m 는</text>
-  <text class="tm" x="{CX0}" y="{CY1+76}">팁 환산 10.2 N — 시연 자세를 바꿀 만한 크기다.</text>
-'''
-B["X_무영장력"] = {"vb": "0 0 1080 500", "body": X}
+def _lead(zt, rt, tx, ty, label, anchor="middle", cls="tm"):
+    return (f'<line class="ln-t" x1="{_z(zt):.1f}" y1="{_r(rt):.1f}" x2="{tx}" y2="{ty+5}"/>'
+            f'<circle class="fi" cx="{_z(zt):.1f}" cy="{_r(rt):.1f}" r="2.5"/>'
+            f'<text class="{cls}" x="{tx}" y="{ty}" text-anchor="{anchor}">{label}</text>')
+
+
+_ax, _od, _id = J2C["ax"], J2C["od"], J2C["id"]
+_pl = _cA[1] / 2                                   # 조정 플레이트 밑면 = 챔버 턱
+_sp = _pl + 10                                     # 스프링 아래 링 밑면
+_tp = _sp + 16 + _ax                               # 스프링 위끝
+_cv = _tp + 9                                      # 커버
+_ar = _cA[3] - 2                                   # 아버 지름
+_rib = "".join(_bx(_sp + 8 + i * (_ax / 9), _sp + 8 + i * (_ax / 9) + _ax / 20,
+                   _id / 2, _od / 2, "ln facc") for i in range(9))
+
+X = f"""
+  <text class="tb" x="40" y="34">힌지 안 머신드 코일 — 몸체 밖으로 나오는 부재가 없다</text>
+  <text class="tm" x="40" y="56">J2 관절축을 따라 자른 반단면. 스프링은 축과 <tspan font-weight="600">동축</tspan>으로 소켓 챔버 안에 있고, 토크는 중공 샤프트를 관통한 아버가 요크로 직접 넘긴다 (US 6,904,691).</text>
+
+  {_bx(-47, -33, 0, 40)}
+  {_bx(-33, 33, 0, _cA[0]/2)}
+  {_bx(33, 141, 54, 60)}
+  {_bx(141, 155, 54, 64)}
+  {_bx(_pl, _pl+10, 35.5, 53.5)}
+  {_bx(_sp, _sp+8, _id/2, _od/2, "ln-b facc")}
+  {_bx(_tp-8, _tp, _id/2, _od/2, "ln-b facc")}
+  {_rib}
+  {_bx(-41, 51, _cA[3]/2, _cA[2]/2, "ln fm")}
+  {_bx(-47, _tp+8, 0, _ar/2, "ln-b fp")}
+  {_bx(_tp, _tp+8, 0, 50, "ln-b fp")}
+  {_bx(_cv, _cv+7, 0, 62)}
+  <line class="ln-c" x1="{_z(-58):.1f}" y1="{_r(0)}" x2="{_z(172):.1f}" y2="{_r(0)}"/>
+
+  <line class="ln-d" x1="{_z(33):.1f}" y1="{_r(70):.1f}" x2="{_z(155):.1f}" y2="{_r(70):.1f}" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text class="tm" x="{_z(94):.1f}" y="{_r(73):.1f}" text-anchor="middle">스프링 챔버 122</text>
+
+  {_lead(-40, 30, _z(-40), _r(90), "요크")}
+  {_lead(0, 40, _z(6), _r(66), "카트리지")}
+  {_lead(_sp+40, (_id+_od)/4, _z(_sp+40), _r(98), f'머신드 코일 · 리본 t {J2C["t"]:.1f} × b {J2C["b"]:.1f}', cls="ta")}
+  <text class="tm" x="{_z(_sp+40):.1f}" y="{_r(90):.1f}" text-anchor="middle">Ø{_id:.0f}/Ø{_od:.0f} × {_ax:.0f} · {J2C["n"]:.1f}감김 · 마레이징 300</text>
+  {_lead(_pl+5, 44, _z(_pl-10), 392, "조정 플레이트", anchor="end")}
+  {_lead(24, 12, _z(30), 418, f"아버 Ø{_ar:.0f} — 중공 샤프트 안")}
+  {_lead(_tp+4, 24, _z(_tp+6), 392, "구동 플랜지")}
+  {_lead(_cv+3, 46, _z(_cv+14), 418, "커버", anchor="start")}
+
+  <text class="ta" x="40" y="462">하중경로: 스프링 → 아버 → 요크. <tspan font-weight="600">계측 베어링과 인코더를 지나지 않는다.</tspan></text>
+  <text class="tm" x="40" y="484">고정측 반력은 챔버 턱에 볼트로 앉은 조정 플레이트가 받고, 그 원호 슬롯 + 접선 나사가 와인드업 {J2C["wind_p"]*57.2958:.0f}° 를 만든다 — 특허가 남긴 유일한 조정 자유도다.</text>
+
+  <line class="ln-t" x1="742" y1="86" x2="742" y2="424"/>
+  <text class="ta" x="774" y="112">팔 단면 — 관절축에서 본 것</text>
+  <circle class="ln-b fn" cx="852" cy="196" r="62"/>
+  <circle class="ln-b facc" cx="852" cy="196" r="32"/>
+  <text class="tm" x="852" y="278" text-anchor="middle">REV 2·3 — 팔 폭 165 mm</text>
+  <text class="ta" x="948" y="188">REV 4</text>
+  <text class="ta" x="948" y="208">Ø85 그대로</text>
+  <text class="tm" x="774" y="316">시브 암(축 뒤 148) · 튜브 옆 스프링 팩 ·</text>
+  <text class="tm" x="774" y="336">케이블 앵커가 모두 없어졌다. 대신 어깨</text>
+  <text class="tm" x="774" y="356">소켓이 축 방향으로 122 mm 굵어진다 —</text>
+  <text class="tm" x="774" y="376">팔이 아니라 몸통이 자란 것이다.</text>
+  <text class="th" x="774" y="410">대가는 잔여 — 팁에 {J2C["res_fit"]/1.209:.1f} N 이 남는다 (§4).</text>
+"""
+B["X_힌지코일"] = {"vb": "0 0 1080 506", "body": X}
 
 
 # ══════════════ 도면 Y — 말단 상세 (K2655-2) ══════════════

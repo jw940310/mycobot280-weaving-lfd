@@ -686,7 +686,7 @@ section.blk{display:flex; flex-direction:column; gap:20px}
 
 <figure class="sheet"><div class="sheet-inner">
   <div class="sheet-head"><span class="dwg-id">도면 S</span><span class="dwg-name">상용 암 기반 구성</span><span class="dwg-meta">무엇을 사고 무엇을 만드는가</span></div>
-  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 536" role="img" aria-label="상용 7축 관절형 계측 암을 삼각대에 세우고 팁에 마이크로 스테이지와 절연 블록을 거쳐 CO2 토치를 단다. 파워케이블은 암이 아니라 별도 밸런서가 지지한다. 어깨와 팔꿈치 관절에 1.8 kg 토치용 무영장력 중력 보상을 넣는다.">
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 536" role="img" aria-label="상용 7축 관절형 계측 암을 삼각대에 세우고 팁에 마이크로 스테이지와 절연 블록을 거쳐 CO2 토치를 단다. 파워케이블은 암이 아니라 별도 밸런서가 지지한다. 어깨와 팔꿈치 관절에 1.8 kg 토치용 중력 보상을 넣는다.">
 <text class="tb" x="40" y="34">상용 관절형 암 기반 구성 — 무엇을 사고 무엇을 만드는가</text>
   <text class="tm" x="40" y="56">청록 = 계측 · 우리가 만드는 것,  회색 = 상용품 그대로,  주황 = 용접 전류·위빙</text>
 
@@ -734,7 +734,7 @@ section.blk{display:flex; flex-direction:column; gap:20px}
   <rect class="ln-t fp" x="640" y="500" width="262" height="20"/>
   <text class="tn" x="652" y="515">DWG S · 상용 암 기반 구성</text>
   </svg></div>
-  <ol class="legend"><li><b>1</b><span><strong>7축 계측 암</strong> — 상용품. 진행·자세의 DC 담당</span></li><li><b>2</b><span><strong>J2 중력 보상</strong> — 1.8 kg 토치용 재설계. 무영장력 기하</span></li><li><b>3</b><span><strong>J4 중력 보상</strong> — 동일</span></li><li><b>4</b><span><strong>마이크로 스테이지 2축</strong> — 위빙 AC 전담. 위상과 무관하게 필요</span></li><li><b>5</b><span><strong>G10 절연 블록</strong> — 용접 전류 차단. 기존 설계 그대로</span></li><li><b>6</b><span><strong>케이블 밸런서</strong> — 파워케이블을 암에서 분리. 필수 조건</span></li></ol>
+  <ol class="legend"><li><b>1</b><span><strong>7축 계측 암</strong> — 상용품. 진행·자세의 DC 담당</span></li><li><b>2</b><span><strong>J2 중력 보상</strong> — 1.8 kg 토치용 재설계 (기하는 상세설계 §4)</span></li><li><b>3</b><span><strong>J4 중력 보상</strong> — 동일</span></li><li><b>4</b><span><strong>마이크로 스테이지 2축</strong> — 위빙 AC 전담. 위상과 무관하게 필요</span></li><li><b>5</b><span><strong>G10 절연 블록</strong> — 용접 전류 차단. 기존 설계 그대로</span></li><li><b>6</b><span><strong>케이블 밸런서</strong> — 파워케이블을 암에서 분리. 필수 조건</span></li></ol>
   <figcaption><b>계측은 사고 인터페이스는 만든다.</b> 회색은 상용품 그대로, 청록은 우리가 만드는 것이다. 앞의 여섯 위상 검토에서 세운 판정 기준 — <b>“계측되지 않는 변형을 만들지 않는다”</b> — 이 그대로 적용되어 ④ 마이크로 스테이지와 ⑥ 케이블 외부 지지가 필수 조건으로 나온다.</figcaption>
 </div></figure>
 
@@ -770,6 +770,7 @@ section.blk{display:flex; flex-direction:column; gap:20px}
 <div class="tbl-wrap"><table style="min-width:460px"><thead><tr><th>보상 방식</th><th>최대 잔여</th><th>팁 환산력</th></tr></thead><tbody><tr><td class="rowlab">보상 없음</td><td class="num">52.5 N·m</td><td class="num">42.0 N</td></tr><tr><td class="rowlab">선형 토션 스프링</td><td class="num">17.7 N·m</td><td class="num">14.2 N</td></tr><tr><td class="rowlab">정력 (constant torque)</td><td class="num">13.1 N·m</td><td class="num">10.5 N</td></tr><tr><td class="rowlab"><strong>무영장력 스프링</strong></td><td class="num"><strong>0.0 N·m</strong></td><td class="num"><strong>0.0 N</strong></td></tr></tbody></table></div>
 
   <p class="note">넓은 범위에서는 <strong>선형 토션 스프링이 정력 장치보다도 못하다</strong>. 피벗 바로 위에 고정점을 두는 <strong>무영장력 스프링 기하</strong>는 sin을 정확히 낸다 — 앵글포이즈 램프, LaCoste 중력계, 정밀 관절암이 모두 이 방식이고 §3에서 진자 힌지를 검토할 때 쓴 것과 같은 원리다.</p>
+  <p class="note"><strong>이 표는 실제 설계에서 채택되지 않았다.</strong> 상세설계 문서(<code>arm_design.html</code>) §4 가 무영장력을 <strong>배치</strong> 때문에 버렸다 — 시브 암·튜브 옆 스프링 팩·케이블 앵커가 모두 몸체 밖으로 나와 팔 단면이 Ø85 에서 165 mm 가 됐기 때문이다. 채택된 것은 이 표의 <strong>선형 토션 스프링</strong>, 즉 FARO 특허가 힌지 안에 넣는 머신드 코일이고, 잔여는 용접사가 든다. 근거는 이 표가 세지 않은 항 하나다 — 용접사는 원래 토치 자중을 들고 용접한다.</p>
   <p class="prose">더 중요한 것은 <strong>스프링이 푸는 문제가 무엇인가</strong>이다.</p>
 
 <div class="tbl-wrap"><table style="min-width:860px"><thead><tr><th>원인</th><th>크기</th><th>성질</th><th>스프링</th><th>비고</th></tr></thead><tbody><tr><td class="rowlab"><strong>용접사 지지 피로</strong></td><td class="num">52 N·m</td><td>결정론적</td><td><span class="chip ok">해결</span></td><td><strong>이것이 스프링의 진짜 값이다</strong></td></tr><tr><td class="rowlab">페이로드 자중 링크 휨</td><td class="num">12.8 N → 111 µm</td><td>자세의 함수</td><td><span class="chip no">못함</span></td><td>스프링은 <em>관절</em>에, 휨은 <em>링크</em>에 있다. <strong>토치를 단 상태로 재캘리브레이션</strong>하면 모델에 흡수된다</td></tr><tr><td class="rowlab">케이블 드래그</td><td class="num">5~20 N → 44~175 µm</td><td>비결정론적</td><td><span class="chip no">못함</span></td><td>캘리브레이션으로도 못 지운다. 외부 지지 필수</td></tr><tr><td class="rowlab">위빙 관성</td><td class="num">1.8 kg × ω²A</td><td>동적</td><td><span class="chip no">못함</span></td><td><strong>중력 보상은 무게를 없애지 질량을 없애지 못한다</strong> — 상세설계 문서 원칙 1과 같은 얘기</td></tr><tr><td class="rowlab">관절 마찰 · 히스테리시스</td><td class="num">—</td><td>—</td><td><span class="chip no">악화</span></td><td>스프링 앵커가 스틱슬립을 더한다. FARO의 24 µm 반복도는 관절 마찰이 낮고 일정해서 나오는 값이다</td></tr></tbody></table></div>

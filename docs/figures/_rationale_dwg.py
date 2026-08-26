@@ -286,7 +286,7 @@ S = f'''
   {spring(356,206,386,226,5,6)}
   <line class="ln-t" x1="248" y1="392" x2="192" y2="304"/>
   <line class="ln-t" x1="330" y1="386" x2="368" y2="222"/>
-  <text class="ta" x="246" y="410">무영장력 중력 보상</text>
+  <text class="ta" x="246" y="410">관절 안 중력 보상</text>
   <text class="tm" x="246" y="427">J2 · J4 — 1.8 kg 토치용 재설계</text>
 
   <rect class="ln-b fp" x="596" y="306" width="80" height="22"/>

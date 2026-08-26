@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="971" viewBox="-18.0 -18.0 1116.0 542.0"><style>
+.ln{fill:none;stroke:#141A1B;stroke-width:1.5} .ln-b{fill:none;stroke:#141A1B;stroke-width:2.4}
+.ln-t{fill:none;stroke:#C2CDCE;stroke-width:1} .ln-c{fill:none;stroke:#5C6A6C;stroke-width:1;stroke-dasharray:15 4 3 4}
+.ln-h{fill:none;stroke:#5C6A6C;stroke-width:1.2;stroke-dasharray:8 5} .ln-d{fill:none;stroke:#5C6A6C;stroke-width:1}
+.acc{fill:none;stroke:#0C6C84;stroke-width:2.4} .acc-t{fill:none;stroke:#0C6C84;stroke-width:1.4}
+.hot{fill:none;stroke:#BC4E16;stroke-width:2.4} .hot-t{fill:none;stroke:#BC4E16;stroke-width:1.4}
+.hot-x{fill:none;stroke:#BC4E16;stroke-width:3.4;stroke-linecap:round}
+.bar-o{fill:none;stroke:#141A1B;stroke-width:20;stroke-linecap:round}
+.bar-i{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round}
+.m-b{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:.6}
+.tb-o{fill:none;stroke:#141A1B;stroke-linecap:round;stroke-linejoin:round}
+.tb-i{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+.fp{fill:#FFFFFF} .fa{fill:#DCECF0} .fh{fill:#F7E4D8} .fn{fill:none}
+.fm{fill:#5C6A6C} .fi{fill:#141A1B} .fhot{fill:#BC4E16} .facc{fill:#0C6C84}
+text{font-family:"Noto Sans CJK KR","Noto Sans",sans-serif}
+text.t{fill:#141A1B;font-size:13px;font-weight:500} text.tb{fill:#141A1B;font-size:14.5px;font-weight:600}
+text.tm{fill:#5C6A6C;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:11.5px} text.tn{fill:#141A1B;font-family:"DejaVu Sans Mono","Noto Sans CJK KR",monospace;font-size:12px;font-weight:500}
+text.ta{fill:#0C6C84;font-size:13px;font-weight:600} text.th{fill:#BC4E16;font-size:13px;font-weight:600}
+</style><defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#141A1B"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#5C6A6C"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#0C6C84"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#BC4E16"/></marker>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#B4C0C1" stroke-width="1.1"/></pattern>
+<pattern id="hxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#BC4E16" stroke-width="1.1"/></pattern>
+</defs><rect x="-18.0" y="-18.0" width="1116.0" height="542.0" fill="#FFFFFF"/><rect x="-14.0" y="-14.0" width="1108.0" height="534.0" fill="none" stroke="#C2CDCE" stroke-width="1"/>
+  <text class="tb" x="40" y="34">힌지 안 머신드 코일 — 몸체 밖으로 나오는 부재가 없다</text>
+  <text class="tm" x="40" y="56">J2 관절축을 따라 자른 반단면. 스프링은 축과 <tspan font-weight="600">동축</tspan>으로 소켓 챔버 안에 있고, 토크는 중공 샤프트를 관통한 아버가 요크로 직접 넘긴다 (US 6,904,691).</text>
+
+  <rect class="ln-b fp" x="128.0" y="262.0" width="32.9" height="94.0"/>
+  <rect class="ln-b fp" x="160.9" y="252.6" width="155.1" height="103.4"/>
+  <rect class="ln-b fp" x="316.0" y="215.0" width="253.8" height="14.1"/>
+  <rect class="ln-b fp" x="569.8" y="205.6" width="32.9" height="23.5"/>
+  <rect class="ln-b fp" x="316.0" y="230.3" width="23.5" height="42.3"/>
+  <rect class="ln-b facc" x="339.5" y="238.5" width="18.8" height="22.3"/>
+  <rect class="ln-b facc" x="546.3" y="238.5" width="18.8" height="22.3"/>
+  <rect class="ln facc" x="358.3" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="379.2" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="400.1" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="421.0" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="441.9" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="462.7" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="483.6" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="504.5" y="238.5" width="9.4" height="22.3"/><rect class="ln facc" x="525.4" y="238.5" width="9.4" height="22.3"/>
+  <rect class="ln fm" x="142.1" y="297.2" width="216.2" height="21.2"/>
+  <rect class="ln-b fp" x="128.0" y="320.8" width="455.9" height="35.2"/>
+  <rect class="ln-b fp" x="565.1" y="238.5" width="18.8" height="117.5"/>
+  <rect class="ln-b fp" x="586.2" y="210.3" width="16.4" height="145.7"/>
+  <line class="ln-c" x1="102.2" y1="356.0" x2="642.6" y2="356.0"/>
+
+  <line class="ln-d" x1="316.0" y1="191.5" x2="602.7" y2="191.5" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text class="tm" x="459.4" y="184.4" text-anchor="middle">스프링 챔버 122</text>
+
+  <line class="ln-t" x1="144.4" y1="285.5" x2="144.45" y2="149.5"/><circle class="fi" cx="144.4" cy="285.5" r="2.5"/><text class="tm" x="144.45" y="144.5" text-anchor="middle">요크</text>
+  <line class="ln-t" x1="238.4" y1="262.0" x2="252.55" y2="205.9"/><circle class="fi" cx="238.4" cy="262.0" r="2.5"/><text class="tm" x="252.55" y="200.9" text-anchor="middle">카트리지</text>
+  <line class="ln-t" x1="433.5" y1="249.7" x2="433.5" y2="130.7"/><circle class="fi" cx="433.5" cy="249.7" r="2.5"/><text class="ta" x="433.5" y="125.69999999999999" text-anchor="middle">머신드 코일 · 리본 t 9.5 × b 3.0</text>
+  <text class="tm" x="433.5" y="144.5" text-anchor="middle">Ø81/Ø100 × 80 · 19.0감김 · 마레이징 300</text>
+  <line class="ln-t" x1="327.8" y1="252.6" x2="292.5" y2="397"/><circle class="fi" cx="327.8" cy="252.6" r="2.5"/><text class="tm" x="292.5" y="392" text-anchor="end">조정 플레이트</text>
+  <line class="ln-t" x1="294.9" y1="327.8" x2="308.95000000000005" y2="423"/><circle class="fi" cx="294.9" cy="327.8" r="2.5"/><text class="tm" x="308.95000000000005" y="418" text-anchor="middle">아버 Ø30 — 중공 샤프트 안</text>
+  <line class="ln-t" x1="574.5" y1="299.6" x2="579.2" y2="397"/><circle class="fi" cx="574.5" cy="299.6" r="2.5"/><text class="tm" x="579.2" y="392" text-anchor="middle">구동 플랜지</text>
+  <line class="ln-t" x1="593.3" y1="247.9" x2="619.1500000000001" y2="423"/><circle class="fi" cx="593.3" cy="247.9" r="2.5"/><text class="tm" x="619.1500000000001" y="418" text-anchor="start">커버</text>
+
+  <text class="ta" x="40" y="462">하중경로: 스프링 → 아버 → 요크. <tspan font-weight="600">계측 베어링과 인코더를 지나지 않는다.</tspan></text>
+  <text class="tm" x="40" y="484">고정측 반력은 챔버 턱에 볼트로 앉은 조정 플레이트가 받고, 그 원호 슬롯 + 접선 나사가 와인드업 345° 를 만든다 — 특허가 남긴 유일한 조정 자유도다.</text>
+
+  <line class="ln-t" x1="742" y1="86" x2="742" y2="424"/>
+  <text class="ta" x="774" y="112">팔 단면 — 관절축에서 본 것</text>
+  <circle class="ln-b fn" cx="852" cy="196" r="62"/>
+  <circle class="ln-b facc" cx="852" cy="196" r="32"/>
+  <text class="tm" x="852" y="278" text-anchor="middle">REV 2·3 — 팔 폭 165 mm</text>
+  <text class="ta" x="948" y="188">REV 4</text>
+  <text class="ta" x="948" y="208">Ø85 그대로</text>
+  <text class="tm" x="774" y="316">시브 암(축 뒤 148) · 튜브 옆 스프링 팩 ·</text>
+  <text class="tm" x="774" y="336">케이블 앵커가 모두 없어졌다. 대신 어깨</text>
+  <text class="tm" x="774" y="356">소켓이 축 방향으로 122 mm 굵어진다 —</text>
+  <text class="tm" x="774" y="376">팔이 아니라 몸통이 자란 것이다.</text>
+  <text class="th" x="774" y="410">대가는 잔여 — 팁에 19.1 N 이 남는다 (§4).</text>
+</svg>
