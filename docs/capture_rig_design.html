@@ -142,26 +142,43 @@ pre.calc .no{color:var(--hot); font-weight:600}
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">위빙 LfD 캡처 리그 · 최종 상세설계 REV 4</p>
+  <p class="eyebrow">위빙 LfD 캡처 리그 · 최종 상세설계 REV 5</p>
   <h1>양단 지지 캡처 리그</h1>
-  <p class="lede">강관 기둥 둘 사이에 빔을 강접으로 걸고 에어 밸런서로 마스트를 무중력으로 매단다. 구조에 외팔보가 하나도 없고, 진행은 직선축이, 위빙은 마이크로 스테이지가 담당한다. 자세와 말단 오프셋은 마스트 끝에 매단 <strong>7축 NAR Scribe Arm</strong>이 맡고, IMU가 제2트랙으로 검증한다. <strong>매크로가 반경을 내주므로 팔에는 중력 보상 스프링이 없다.</strong></p>
+  <p class="lede">강관 기둥 둘 사이에 빔을 강접으로 걸고 에어 밸런서로 마스트를 무중력으로 매단다. 구조에 외팔보가 하나도 없고, 진행은 직선축이 담당하고, <strong>위빙은 팔의 원위부 관절이 흡수한다</strong>. 자세·말단 오프셋·위빙을 모두 마스트 끝에 매단 <strong>7축 NAR Scribe Arm</strong>이 재고, IMU가 제2트랙으로 검증한다. <strong>구동축도 마이크로 스테이지도 중력 보상 스프링도 없다</strong> — 리그 전체에 움직이는 부품은 사람이 미는 것뿐이다.</p>
   <dl class="specs">
     <div><dt>절대 정확도</dt><dd>±0.20 <small>mm</small></dd></div>
-    <div><dt>위빙 재현 오차</dt><dd>0.78 <small>% · 허용 2 %</small></dd></div>
+    <div><dt>위빙 재현 오차</dt><dd>0.82 <small>% · 허용 2 %</small></dd></div>
     <div><dt>자세 정확도</dt><dd>0.025 <small>° · 투트랙</small></dd></div>
-    <div><dt>1차 공진</dt><dd>31.9 <small>Hz · 팔 포함 계통값</small></dd></div>
+    <div><dt>1차 공진</dt><dd>33.1 <small>Hz · 팔 포함 계통값</small></dd></div>
     <div><dt>설치 면적</dt><dd>2400×1600</dd></div>
-    <div><dt>관절 암</dt><dd>7 <small>축 · 스프링 0</small></dd></div>
-    <div><dt>개략 비용</dt><dd>₩1,427 <small>만</small></dd></div>
+    <div><dt>계측 축</dt><dd>9 <small>r · Z · 팔 7</small></dd></div>
+    <div><dt>개략 비용</dt><dd>₩1,323 <small>만</small></dd></div>
   </dl>
 </header>
 
 <section class="prose">
   <h2>설계를 지배하는 네 원칙</h2>
 
-  <h3>1. 밸런서와 마이크로 스테이지는 서로 다른 일을 한다</h3>
-  <p>에어 밸런서는 <strong>중력(DC)만</strong> 상쇄한다. 매단 질량을 <em>무게 없게</em> 만들지만 <em>질량 없게</em> 만들지는 못하므로, 1.5&nbsp;Hz 위빙에는 여전히 관성력이 걸린다. 위빙은 마이크로 스테이지가 전담한다.</p>
-  <p>마이크로는 위빙 관성을 <strong>매크로 25&nbsp;kg에서 이동질량 1.8&nbsp;kg으로, 즉 14배</strong> 줄인다. 이 리그는 <strong>실물 CO2 반자동 용접</strong>을 재므로 이동측에는 토치 헤드·클램프·G10 블록·IMU·상부 테이블이 모두 실린다 — 더미 토치가 아니다. <strong>파워케이블은 마이크로의 고정부에 클램프하고 토치까지 서비스 루프를 둔다</strong>: 이동질량이 2.6 → 1.8&nbsp;kg이 되고 케이블 드래그가 위빙축에서 빠진다.</p>
+  <h3>1. 밸런서와 팔은 서로 다른 일을 한다</h3>
+  <p>에어 밸런서는 <strong>중력(DC)만</strong> 상쇄한다. 매단 질량을 <em>무게 없게</em> 만들지만 <em>질량 없게</em> 만들지는 못하므로, 1.5&nbsp;Hz 위빙에는 여전히 관성력이 걸린다. <strong>그 관성을 받는 것이 팔의 원위부 관절이다</strong> — REV 4까지 그 자리에 있던 마이크로 스테이지 2축을 REV 5에서 뺐다.</p>
+  <p>뺄 수 있었던 이유는 <strong>관성 분담이 저절로 일어나기 때문</strong>이다. 이 리그는 전부 수동이므로 용접사가 미는 힘은 <em>가장 가벼운 경로</em>로 흐른다. 1.5&nbsp;Hz·±3&nbsp;mm 위빙을 매크로(25&nbsp;kg + 레일 마찰 2&nbsp;N)로 내려면 8.7&nbsp;N이 들고, 팔 원위부(등가 이동질량 1.74&nbsp;kg + 관절 마찰 0.15&nbsp;N)로 내면 0.61&nbsp;N이다. <strong>14배</strong>다. 위빙은 팔로 가고 진행은 매크로가 받는 <strong>기계적 대역 분리</strong>가 부품 없이 성립한다.</p>
+  <pre class="calc"><span class="c">── 등가 이동질량은 설계하는 값이 아니라 계산되는 값이다 ──</span>
+
+  팔 원위부의 관절축 둘레 관성  I = Σ mᵢ rᵢ²  = 594,540 kg·mm²
+  TCP 반경 R = 585 mm
+
+    m_eff = I / R²  =  594,540 / 585²  =  <span class="ok">1.74 kg</span>
+
+  <span class="c">근위부 질량이 회전축 가까이 있어 거의 기여하지 않는다. 이 값이
+  REV 4 의 마이크로 스테이지 이동질량 1.8 kg 과 사실상 같다는 것이
+  스테이지를 뺄 수 있는 근거의 전부다 — 팔이 이미 그 일을 한다.</span>
+
+  1.5 Hz · ±3 mm 를 만드는 데 드는 힘
+    매크로 25 kg      25   × (2π·1.5)² × 0.003 = 6.66 + 마찰 2.0 = <span class="no">8.7 N</span>
+    팔 원위부         1.74 × (2π·1.5)² × 0.003 = 0.46 + 마찰 0.15 = <span class="ok">0.61 N</span>
+                                                        비 <span class="ok">14.4배</span>
+  <span class="c">REV 4 (마이크로 1.8 kg) 에서 13.9배였다. 부품을 뺐는데 값이 올랐다.</span></pre>
+  <p style="margin-top:14px">이 리그는 <strong>실물 CO2 반자동 용접</strong>을 재므로 팔 끝에는 토치 헤드·클램프·G10 블록·IMU가 모두 실린다 — 더미 토치가 아니다. <strong>파워케이블은 손목 상류(전완)에 클램프하고 토치까지 서비스 루프를 둔다</strong>: 케이블 드래그가 위빙 자유도에서 빠진다. REV 4에서 케이블을 마이크로 고정부에 물리던 것과 같은 조치이고, 물리는 자리만 60&nbsp;mm 위로 옮겼다.</p>
   <p>밸런서가 없앤 것은 <em>마찰</em>이 아니라 <strong>들어올릴 무게 자체</strong>다. 매크로는 전부 직선축이라 중력을 받는 회전 조인트가 없고, Z 방향 하중은 베어링을 누르는 대신 마스트를 그냥 미끄러져 내려가게 만든다.</p>
   <pre class="calc">밸런서 없으면 : 매단 하중 8~12 kg = <span class="no">80~120 N</span> 을 용접사가 직접 든다
 밸런서 있으면 : 무게가 상쇄되고 남는 것은
@@ -180,28 +197,29 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <p>회전축 3개로 만든 자세 기구는 <strong>반드시 특이점을 갖는다</strong> — SO(3)를 세 개의 회전 파라미터로 전역 매개화할 수 없기 때문이다. 그리고 요-피치-롤 짐벌의 특이점은 피치 90°, 즉 <strong>토치 수평(2G·3G)</strong>이라는 가장 많이 쓰는 자세에 정확히 얹힌다.</p>
   <p>REV 3까지는 그 답이 <strong>4축 계측 관절 암(350&nbsp;mm)</strong>이었다. 자세 3 + 여유 1 = 4로 세고, 같은 부품이 4G 오프셋도 함께 낸다고 적었다. <strong>그 셈이 틀렸다.</strong> 팔이 자세 3축을 다 쓰고 나면 남는 것은 1축이고, 말단 위치 오프셋은 3 자유도다. 즉 4축 암에서 <strong>오프셋은 자세의 종속 변수</strong>였다 — 토치 각도를 정하는 순간 4G에서 모재 밑으로 파고드는 깊이가 따라 정해지고, 그것이 맞지 않으면 자세를 포기하는 수밖에 없다. “한 부품이 둘을 함께 낸다”는 문장은 <em>둘을 독립적으로 낸다</em>는 뜻이 아니었다.</p>
   <p>말단이 <strong>완전한 6 자유도 포즈 기구</strong>여야 하고, 특이점을 피하려면 거기에 여유 1축이 더 붙어야 한다. 6 + 1 = 7이고, 그 위상은 이미 설계되어 있다 — <strong><a href="arm_design.html">NAR Scribe Arm</a>의 2-2-3 배치</strong>(요·피치 │ 롤·피치 │ 롤·피치·롤)다. 이 리그는 그 팔을 삼각대에서 떼어 <strong>Z 마스트 하단에 매단다</strong>.</p>
-  <p>덤으로 <strong>위빙 평면 정렬 문제가 사라진다</strong>. 위빙은 언제나 모재 표면에 평행한 평면에서 일어나는데, 마이크로 스테이지를 관절 암 <em>아래</em>(토치 직결)에 두면 팔이 토치를 돌릴 때 마이크로 평면이 따라 돌아 자동으로 정렬된다. 절대 방향은 팔 인코더가 주고 IMU가 교차 검증한다 — 수동 인덱싱 마운트도 카운터스프링도 필요 없다.</p>
+  <p>덤으로 <strong>위빙 평면이라는 개념 자체가 없어진다</strong>. REV 4까지는 위빙이 2축 스테이지의 평면 안에서만 측정됐고, 그래서 그 평면이 모재 표면과 나란한지가 늘 문제였다(마이크로를 팔 아래 두어 자동 정렬시키는 것이 그 답이었다). 팔이 직접 재면 <strong>TCP 6자유도 전부가 한 체인에서 나오므로</strong> 삼각 위빙의 수직 성분이든 휘핑의 전후 성분이든 좌표계 없이 그대로 잡힌다. 정렬할 평면도, 인덱싱 마운트도, 센터링 스프링도 없다.</p>
 
   <h3 style="margin-top:22px">4. 중력 보상은 부품이 아니라 배치로 한다 — 그래서 토션 스프링이 없다</h3>
   <p>NAR Scribe Arm 표준판(삼각대 거치)에는 J2·J4 힌지 안에 <strong>통쇠를 깎아 만든 토션 코일 스프링</strong>이 동축으로 들어간다. FARO 특허 US&nbsp;6,904,691 그대로다. 그것이 필요했던 이유는 하나뿐이다 — <strong>표준판은 홀로 서서 1,246&nbsp;mm를 수평으로 뻗어야 했고, J2에 62.8&nbsp;N·m(팁 환산 52&nbsp;N)이 상시로 걸렸다.</strong></p>
-  <p>이 리그에는 그 조건이 없다. 진행(r 2000)과 높이(Z 1100)를 <strong>에어 밸런서에 매달린 매크로 직선축이 낸다</strong>. 팔은 반경을 만들 필요가 없고, 작업 자세에서 <strong>연직으로 늘어져 있다</strong>. 중력 토크는 하류 무게중심의 <em>수평</em> 편차에만 비례하므로, 늘어진 팔에서는 그 편차가 0에 가깝다. 세 항이 곱으로 작용해 J2 토크가 <strong>62.8 → 9.6&nbsp;N·m</strong>이 된다.</p>
+  <p>이 리그에는 그 조건이 없다. 진행(r 2000)과 높이(Z 1100)를 <strong>에어 밸런서에 매달린 매크로 직선축이 낸다</strong>. 팔은 반경을 만들 필요가 없고, 작업 자세에서 <strong>연직으로 늘어져 있다</strong>. 중력 토크는 하류 무게중심의 <em>수평</em> 편차에만 비례하므로, 늘어진 팔에서는 그 편차가 0에 가깝다. 세 항이 곱으로 작용해 J2 토크가 <strong>62.8 → 4.8&nbsp;N·m</strong>이 된다.</p>
   <pre class="calc"><span class="c">── 스프링을 뺄 수 있는 이유 셋 ──────────────────────────</span>
 
-  ① 매크로가 반경을 낸다      도달 1,293 → <span class="ok">645 mm</span>   레버 ½
+  ① 매크로가 반경을 낸다      도달 1,293 → <span class="ok">585 mm</span>   레버 0.45
   ② 페이로드가 가볍다         K2655-2 3.70 → <span class="ok">CO2 반자동 1.05 kg</span>
-                              하류 질량 12.9 → <span class="ok">6.52 kg</span>
-  ③ 팔이 수평으로 뻗지 않는다  CoM 수평 편차 496 → <span class="ok">150 mm</span>  (4G 최악)
+                              하류 질량 12.9 → <span class="ok">4.47 kg</span>
+                              <span class="c">(REV 5 에서 마이크로 스테이지 2.05 kg 이 빠졌다)</span>
+  ③ 팔이 수평으로 뻗지 않는다  CoM 수평 편차 496 → <span class="ok">110 mm</span>  (4G 최악)
 
   J2 중력 토크
     표준판 (수평 완전신장)   12.90 × 9.81 × 0.496 = <span class="no">62.8 N·m</span>  팁 52 N
-    리그판 (4G · 최악)        6.52 × 9.81 × 0.150 = <span class="ok"> 9.6 N·m</span>  팁 <span class="ok">14.9 N</span>
-    리그판 (1G · 늘어짐)      6.52 × 9.81 × 0.020 = <span class="ok"> 1.3 N·m</span>  팁 <span class="ok"> 2.0 N</span>
+    리그판 (4G · 최악)        4.47 × 9.81 × 0.110 = <span class="ok"> 4.8 N·m</span>  팁 <span class="ok"> 8.2 N</span>
+    리그판 (1G · 늘어짐)      4.47 × 9.81 × 0.018 = <span class="ok"> 0.8 N·m</span>  팁 <span class="ok"> 1.3 N</span>
 
   판정선은 표준판 수용 시험 7번이 정한 <span class="c">잔여력 ≤ 20 N</span> 이다.
   <span class="ok">스프링 없이 전 자세에서 통과한다</span> — 표준판이 머신드 코일을 넣고
-  얻은 잔여 ±16.8 N 보다도 조용하다.</pre>
-  <p style="margin-top:14px">팔의 <em>자중</em>(6.52&nbsp;kg)은 사라지지 않지만, 그것은 마스트를 타고 <strong>에어 밸런서가 받는다</strong> — 매단 하중이 8~12에서 <strong>12~16&nbsp;kg</strong>이 되고 레귤레이터 설정값만 바뀐다. 용접사의 손에 남는 것은 원칙 1의 밸런서 잔여 ≤2&nbsp;N과 위 표의 자세별 토크뿐이다. <strong>실제 CO2 용접에서 용접사가 이미 드는 건+케이블이 20~25&nbsp;N</strong>이므로, 최악 14.9&nbsp;N은 원래 하던 일보다 가볍다.</p>
-  <p class="note"><strong>스프링을 빼서 얻는 것이 잔여력만은 아니다.</strong> 머신드 코일은 표준판에서 부품 3점·₩95만이었고, 그보다 비싼 대가는 <em>마찰 침투</em>였다 — 하중 경로 분리가 조립 품질에 달려 있어 반복도가 그것으로 무너질 수 있다는 항목이 표준판 §11의 미검증 위험 4번이다. 스프링이 없으면 그 위험 항목도, 수용 시험 7번의 밴드 전 구간 스윕도, J2 단일 관절 시제품의 목적 절반도 함께 사라진다.</p>
+  얻은 잔여 ±16.8 N 의 절반이고, 여유가 2.4배다.</pre>
+  <p style="margin-top:14px">팔의 <em>자중</em>(4.47&nbsp;kg)은 사라지지 않지만, 그것은 마스트를 타고 <strong>에어 밸런서가 받는다</strong> — 매단 하중이 8~12에서 <strong>10~14&nbsp;kg</strong>이 되고 레귤레이터 설정값만 바뀐다. 용접사의 손에 남는 것은 원칙 1의 밸런서 잔여 ≤2&nbsp;N과 위 표의 자세별 토크뿐이다. <strong>실제 CO2 용접에서 용접사가 이미 드는 건+케이블이 20~25&nbsp;N</strong>이므로, 최악 8.2&nbsp;N은 원래 하던 일의 3분의 1이다.</p>
+  <p class="note"><strong>스프링을 빼서 얻는 것이 잔여력만은 아니다.</strong> 머신드 코일은 표준판에서 부품 3점·₩95만이었고, 그보다 비싼 대가는 <em>마찰 침투</em>였다 — 하중 경로 분리가 조립 품질에 달려 있어 반복도가 그것으로 무너질 수 있다는 항목이 표준판 §11의 미검증 위험 4번이다. 스프링이 없으면 그 위험 항목도, 수용 시험 7번의 밴드 전 구간 스윕도, J2 단일 관절 시제품의 목적 절반도 함께 사라진다. REV 5에서 마이크로 스테이지까지 빠지면서 <strong>이 리그에 남은 능동·탄성 부품은 에어 밸런서 하나뿐</strong>이 됐다.</p>
 </section>
 
 <section>
@@ -248,41 +266,44 @@ pre.calc .no{color:var(--hot); font-weight:600}
   팔 = 계단 캔틸레버 + 강체 말단  <span class="c">CFRP E = 70 GPa (표준판과 같은 보수값)</span>
     a = L2 175, Ø85×t3   I₁ = 650,477 mm⁴
     b = L3 185, Ø75×t3   I₂ = 440,489 mm⁴
-    L = a + b + L4 285 = 645 mm     <span class="c">L4 (마이크로+G10+토치) 는 강체로 본다</span>
+    L = a + b + L4 225 = 585 mm     <span class="c">L4 (G10+클램프+토치) 는 강체로 본다</span>
+                                    <span class="c">REV 4 는 285/645 — 마이크로 60 mm 가 빠졌다</span>
 
     k₂ = 3E / [ (L³−(L−a)³)/I₁ + ((L−a)³−(L−a−b)³)/I₂ ]
-       = 210,000 / (252.9 + 183.2)  =  <span class="ok">481.5 N/mm</span>
-    말단 4.0 kg 단독                            f = 55.2 Hz
+       = 210,000 / (201.8 + 130.6)  =  <span class="ok">631.7 N/mm</span>   <span class="c">REV 4 481.5</span>
+    말단 2.0 kg 단독                            f = 89.4 Hz
 
-<span class="c">── 2자유도로 다시 푼다 (프레임 48.0 kg ∥ 말단 4.0 kg) ────</span>
+<span class="c">── 2자유도로 다시 푼다 (프레임 48.0 kg ∥ 말단 2.0 kg) ────</span>
 
   M₁m₂ω⁴ − [M₁k₂ + m₂(k₁+k₂)]ω² + k₁k₂ = 0   <span class="c">의 작은 근</span>
 
-    면외  k₁ 2,171 · k₂ 481.5  →  f = <span class="ok">31.9 Hz</span>   <span class="c">REV 3 33.3</span>
-    면내  k₁ 1,589 · k₂ 481.5  →  f = <span class="ok">27.5 Hz</span>   <span class="c">REV 3 28.5</span>
-                              <span class="c">(큰 근은 58.6 / 58.2 Hz — 팔 모드)</span>
+    면외  k₁ 2,171 · k₂ 631.7  →  f = <span class="ok">33.1 Hz</span>   <span class="c">REV 4 31.9 · REV 3 33.3</span>
+    면내  k₁ 1,589 · k₂ 631.7  →  f = <span class="ok">28.3 Hz</span>   <span class="c">REV 4 27.5 · REV 3 28.5</span>
+                              <span class="c">(큰 근은 91.6 / 91.5 Hz — 팔 모드)</span>
 
-  TCP 정적 강성 = k₁ ∥ k₂       면외 <span class="ok">394</span> · 면내 <span class="ok">370 N/mm</span>   <span class="c">기준 250</span>
+  TCP 정적 강성 = k₁ ∥ k₂       면외 <span class="ok">489</span> · 면내 <span class="ok">452 N/mm</span>   <span class="c">기준 250</span>
 
-  위빙 대역 응답 = Q·F_h·roll/k    <span class="c">Q≈15, F_h=0.389 N, roll=(25/f_n)²</span>
-    면외  15 × 0.389 × 0.614 / 394 = <span class="ok"> 9.1 µm</span>   <span class="c">REV 3 1.5</span>
-    면내  15 × 0.389 × 0.826 / 370 = <span class="ok">13.1 µm</span>   <span class="c">REV 3 2.8</span>
+  위빙 대역 응답 = Q·F_h·roll/k    <span class="c">Q≈15, roll=(25/f_n)²</span>
+  <span class="c">F_h 는 등가 이동질량에 비례한다 — 0.389 × 1.74/1.8 =</span> 0.375 N
+    면외  15 × 0.375 × 0.572 / 489 = <span class="ok"> 6.6 µm</span>   <span class="c">REV 4 9.1</span>
+    면내  15 × 0.375 × 0.780 / 452 = <span class="ok"> 9.7 µm</span>   <span class="c">REV 4 13.1</span>
 
-  <span class="c">여섯 배로 늘었다. 이것이 팔을 반력 경로에 넣은 대가이고,
-  REV 3 이 안 세고 넘어간 값이기도 하다. 판정은 아래 註 참조.</span>
+  <span class="c">마이크로를 빼면 팔이 짧아지고(645→585) 말단 질량이 절반이 되어
+  세 값이 모두 REV 4 보다 좋아진다. 다만 REV 3 (1.5/2.8 µm) 로는
+  못 돌아간다 — 그 값은 팔을 아예 세지 않아서 나온 값이었다.</span>
 
 <span class="c">── 전도 모멘트 ──────────────────────────────────────────</span>
 
   양단 지지  →  전도 모멘트 <span class="ok">0</span>  (카운터웨이트 불필요)
   앵커는 전도 방지가 아니라 <span class="c">기둥 고정단 확보</span>를 위해 넣는다.
   핀 접합이면 3,177 → 794 N/mm 로 4배 떨어진다.</pre>
-  <p class="note" style="margin-top:18px">면외(위빙 방향)가 약축이라는 점이 이 구조의 유일한 주의 사항이다. 마이크로 스테이지가 위빙을 흡수하지만 <strong>반력이 0이 되지는 않는다</strong> — 스테이지 마찰 0.05&nbsp;N에 이동질량 1.8&nbsp;kg의 <strong>관성 반력 0.58&nbsp;N</strong>(1.5&nbsp;Hz·±3&nbsp;mm)이 더해지고, 삼각 위빙은 가속도 스펙트럼이 고조파에 걸쳐 평평해 <strong>f_n에 얹히는 고조파가 Q≈15배로 증폭</strong>된다. 무가새 22.4&nbsp;Hz는 확정 사양 기준(21&nbsp;Hz)을 겨우 넘을 뿐이고 마스트를 직렬로 넣으면 미달한다. <strong>면외 대각 가새는 선택이 아니라 필수</strong>이며, 수용 시험 3번에서 실측으로 확인한다.</p>
-  <p class="note" style="margin-top:14px"><strong>팔이 위빙 대역 응답을 6배로 키운 것을 어떻게 판정하는가.</strong> 13.1&nbsp;µm은 REV 3의 “예산 ±5&nbsp;µm”을 넘는다. 그러나 그 ±5&nbsp;µm은 <strong>요구사항이 아니라 마이크로 스테이지가 낸 값</strong>이고, 실제 요구는 수용 시험 4번의 <strong>진폭 오차 ≤ 2&nbsp;%</strong>다. ±3&nbsp;mm 위빙에서 13.1&nbsp;µm은 <strong>0.44&nbsp;%</strong>이고, 마이크로 스케일 ±3과 스테이지 변형 2를 RSS로 더해도 13.6&nbsp;µm·0.45&nbsp;%다. 헤더의 <strong>위빙 재현 오차도 0.65 → 0.78&nbsp;%</strong>로 고쳐 적었다 — 구조 응답 항만 2.8 → 13.1&nbsp;µm으로 바꿔 RSS를 다시 낸 값이고, 허용 2&nbsp;% 대비 여유는 3.1배에서 2.6배가 됐다. 그 요구에서 역산한 판정선이 <strong>f_n ≥ 21&nbsp;Hz</strong>이고, 팔을 넣은 뒤에도 <strong>면외 31.9(+52&nbsp;%) · 면내 27.5&nbsp;Hz(+31&nbsp;%)</strong>로 통과한다. 팔을 세지 않던 REV 3이 여유를 <em>있는 것보다 크게</em> 적고 있었다는 것이 이번 개정의 실질이고, 그래도 기준선 위라는 것이 결론이다. 다만 <strong>여유가 얇아졌으므로 팔의 튜브 단면(Ø85/Ø75)은 이제 선택 항목이 아니다</strong> — 한 단계 내려 Ø70/Ø60으로 하면 k₂가 481 → 252&nbsp;N/mm가 되고, f_n은 27.0&nbsp;Hz로 거의 안 변하는데 <strong>TCP 정적 강성이 면내 218&nbsp;N/mm로 떨어져 수용 시험 3번의 k ≥ 250 기준에 미달한다</strong>. 이 팔에서 단면을 정하는 것은 공진이 아니라 <em>정적 강성</em>이다 — 표준판(도면 V)에서 단면을 정하던 것이 공진이었던 것과 반대다.</p>
+  <p class="note" style="margin-top:18px">면외(위빙 방향)가 약축이라는 점이 이 구조의 유일한 주의 사항이다. 팔의 원위부가 위빙을 흡수하지만 <strong>반력이 0이 되지는 않는다</strong> — 관절 마찰 0.15&nbsp;N에 등가 이동질량 1.74&nbsp;kg의 <strong>관성 반력 0.56&nbsp;N</strong>(1.5&nbsp;Hz·±3&nbsp;mm)이 더해지고, 삼각 위빙은 가속도 스펙트럼이 고조파에 걸쳐 평평해 <strong>f_n에 얹히는 고조파가 Q≈15배로 증폭</strong>된다. 무가새 22.4&nbsp;Hz는 확정 사양 기준(21&nbsp;Hz)을 겨우 넘을 뿐이고 마스트를 직렬로 넣으면 미달한다. <strong>면외 대각 가새는 선택이 아니라 필수</strong>이며, 수용 시험 3번에서 실측으로 확인한다.</p>
+  <p class="note" style="margin-top:14px"><strong>팔이 위빙 대역 응답을 키운 것을 어떻게 판정하는가.</strong> 9.7&nbsp;µm은 REV 3의 “예산 ±5&nbsp;µm”을 넘는다. 그러나 그 ±5&nbsp;µm은 <strong>요구사항이 아니라 마이크로 스테이지가 낸 값</strong>이고, 실제 요구는 수용 시험 4번의 <strong>진폭 오차 ≤ 2&nbsp;%</strong>다. ±3&nbsp;mm 위빙에서 9.7&nbsp;µm은 <strong>0.32&nbsp;%</strong>이고, 팔의 계측 항(인코더 단주기 8 + 예압 히스테리시스 8.5 + 런아웃 잔차 3&nbsp;µm)을 RSS로 더해도 15.5&nbsp;µm·0.52&nbsp;%다. 헤더의 <strong>위빙 재현 오차는 0.82&nbsp;%</strong>로 적었다 — REV 3의 0.65&nbsp;%에서 마이크로 스케일 항(±3·2&nbsp;µm)을 빼고 팔의 계측 항과 구조 응답 9.7&nbsp;µm을 넣어 RSS를 다시 낸 값이다. 허용 2&nbsp;% 대비 여유가 3.1 → 2.4배가 됐고, <strong>이 여유 감소가 마이크로 스테이지를 뺀 진짜 대가</strong>다. 그 요구에서 역산한 판정선이 <strong>f_n ≥ 21&nbsp;Hz</strong>이고, 팔을 넣은 뒤에도 <strong>면외 33.1(+58&nbsp;%) · 면내 28.3&nbsp;Hz(+35&nbsp;%)</strong>로 통과한다. 팔을 세지 않던 REV 3이 여유를 <em>있는 것보다 크게</em> 적고 있었다는 것이 REV 4 개정의 실질이었고, REV 5에서 마이크로를 빼며 팔이 짧아져 그 대부분이 회복됐다. <strong>팔의 튜브 단면(Ø85/Ø75)은 여전히 선택 항목이 아니다</strong> — 한 단계 내려 Ø70/Ø60으로 하면 k₂가 632 → 332&nbsp;N/mm가 되고, f_n은 28.2&nbsp;Hz로 거의 안 변하는데 <strong>TCP 정적 강성이 면내 275&nbsp;N/mm까지 내려와 수용 시험 3번의 k ≥ 250 기준에 붙는다</strong>. 이 팔에서 단면을 정하는 것은 공진이 아니라 <em>정적 강성</em>이다 — 표준판(도면 V)에서 단면을 정하던 것이 공진이었던 것과 반대다.</p>
 </section>
 
 <figure class="sheet"><div class="sheet-inner">
-  <div class="sheet-head"><span class="dwg-id">도면 H</span><span class="dwg-name">전체 조립 정면도</span><span class="dwg-meta">Scale 1:5 · 단위 mm · REV 4</span></div>
-  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 700" role="img" aria-label="양단 지지 캡처 리그 전체 조립 정면도. 바닥 앵커로 고정된 강관 기둥 두 개 사이에 상부 빔이 헌치 강접으로 걸려 있다. 빔 위 리니어 레일을 트롤리가 주행하고 에어 밸런서가 Z 마스트를 매단다. 마스트 하단에 7축 계측 관절 암과 마이크로 스테이지, 토치가 달려 작업대 위 모재를 향하며, 하중은 빔에서 양쪽 기둥으로 갈라져 내려간다.">
+  <div class="sheet-head"><span class="dwg-id">도면 H</span><span class="dwg-name">전체 조립 정면도</span><span class="dwg-meta">Scale 1:5 · 단위 mm · REV 5</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 700" role="img" aria-label="양단 지지 캡처 리그 전체 조립 정면도. 바닥 앵커로 고정된 강관 기둥 두 개 사이에 상부 빔이 헌치 강접으로 걸려 있다. 빔 위 리니어 레일을 트롤리가 주행하고 에어 밸런서가 Z 마스트를 매단다. 마스트 하단에 7축 계측 관절 암과 토치가 달려 작업대 위 모재를 향하며, 하중은 빔에서 양쪽 기둥으로 갈라져 내려간다.">
 <line class="ln-b" x1="40" y1="640" x2="900" y2="640"/>
     <g class="ln-t">
       <line x1="60" y1="640" x2="49" y2="652"/><line x1="100" y1="640" x2="89" y2="652"/>
@@ -295,7 +316,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
     </g>
 
 
-    <rect class="ln-b fp" x="380" y="55" width="18" height="300"/>
+    <rect class="ln-b fp" x="380" y="67" width="18" height="300"/>
     <rect class="ln-b fp" x="140" y="200" width="30" height="414"/>
     <rect class="ln-b fp" x="620" y="200" width="30" height="414"/>
     <line class="ln-c" x1="155" y1="182" x2="155" y2="662"/>
@@ -328,17 +349,17 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <polyline class="acc" points="389,200 635,200 635,596" style="stroke-width:3.4" marker-end="url(#aa)"/>
     <text class="ta" x="466" y="576" text-anchor="middle">하중 양분 — 외팔보 없음</text>
 
-    <rect class="ln-b fp" x="372" y="355" width="34" height="7"/>
+    <rect class="ln-b fp" x="372" y="367" width="34" height="7"/>
     <g class="ln-b" style="stroke-width:7;stroke-linecap:round">
-      <line x1="389" y1="366" x2="389" y2="376"/>
-      <line x1="389" y1="376" x2="372" y2="389"/>
-      <line x1="372" y1="389" x2="390" y2="398"/>
-      <line x1="390" y1="398" x2="389" y2="404"/>
+      <line x1="389" y1="377" x2="389" y2="386"/>
+      <line x1="389" y1="386" x2="373" y2="395"/>
+      <line x1="373" y1="395" x2="390" y2="401"/>
+      <line x1="390" y1="401" x2="389" y2="404"/>
     </g>
-    <circle class="ln-b fp" cx="389" cy="366" r="5.6"/><circle class="facc" cx="389" cy="366" r="2.3"/>
-    <circle class="ln-b fp" cx="389" cy="376" r="6.2"/><circle class="facc" cx="389" cy="376" r="2.5"/>
-    <circle class="ln-b fp" cx="372" cy="389" r="6.2"/><circle class="facc" cx="372" cy="389" r="2.5"/>
-    <circle class="ln-b fp" cx="390" cy="398" r="5.6"/><circle class="facc" cx="390" cy="398" r="2.3"/>
+    <circle class="ln-b fp" cx="389" cy="377" r="5.4"/><circle class="facc" cx="389" cy="377" r="2.2"/>
+    <circle class="ln-b fp" cx="389" cy="386" r="6"/><circle class="facc" cx="389" cy="386" r="2.4"/>
+    <circle class="ln-b fp" cx="373" cy="395" r="6"/><circle class="facc" cx="373" cy="395" r="2.4"/>
+    <circle class="ln-b fp" cx="390" cy="401" r="5.4"/><circle class="facc" cx="390" cy="401" r="2.2"/>
     <g transform="translate(389,404) rotate(-23.3)">
       <rect class="ln-b fp" x="-9" y="0" width="18" height="58"/>
       <rect class="hot" x="-12" y="10" width="24" height="16" style="fill:url(#hxh)"/>
@@ -397,10 +418,10 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <rect class="ln-t fp" x="690" y="580" width="216" height="56"/>
     <line class="ln-t" x1="690" y1="606" x2="906" y2="606"/>
     <text class="tn" x="702" y="600">전체 조립 — 정면</text>
-    <text class="tm" x="702" y="626">DWG H · REV 4 · 최종</text>
+    <text class="tm" x="702" y="626">DWG H · REV 5 · 최종</text>
   </svg></div>
-  <ol class="legend"><li><b>1</b><span><strong>강관 기둥 ×2</strong> φ150 × t6, H2200 (용접 일체)</span></li><li><b>2</b><span><strong>베이스 플레이트 + 바닥 앵커</strong> M16, 기둥당 2 — 전도가 아니라 <em>고정단 확보</em>용</span></li><li><b>3</b><span><strong>헌치 강접 접합</strong> — 용접 또는 플랜지 + 고력볼트. 핀 접합 금지</span></li><li><b>4</b><span><strong>상부 빔</strong> φ150 × t6, 스팬 2400, 양단 강접</span></li><li><b>5</b><span><strong>r 리니어 가이드 + 자성 스케일</strong> 스트로크 2000</span></li><li><b>6</b><span><strong>트롤리 + 리니어 스케일</strong> — 심 진행 방향(r) 담당</span></li><li><b>7</b><span><strong>에어 밸런서</strong> 롤링 다이어프램 + 정밀 레귤레이터</span></li><li><b>8</b><span><strong>Z 마스트</strong> 1500 + 스케일, 스트로크 1100 (텔레스코픽 아님)</span></li><li><b>9</b><span><strong>7축 계측 관절 암</strong> NAR Scribe Arm · 스프링 없음 — 자세 + 오프셋 (도면 J·O)</span></li><li><b>10</b><span><strong>마이크로 스테이지 · 절연 블록 · 토치 · IMU</strong></span></li></ol>
-  <figcaption><b>하중이 빔에서 양쪽 기둥으로 갈라져 내려간다.</b> 청록 화살표가 그 경로이고, 구조에 외팔보가 없다는 것이 이 도면의 요점이다. 빔-기둥 접합부의 헌치는 강접(모멘트 접합)을 뜻한다. 마스트는 트롤리·빔·밸런서 뒤를 지나 상하로 슬라이드하며 1G 자세에서 상단이 빔 위로 약 650&nbsp;mm 튀어나온다 — <b>REV 3의 545&nbsp;mm에서 105&nbsp;mm 올라갔다</b>. 말단 스택이 4축 암 350 + 마이크로·토치 285 = 635에서 <b>7축 암 455 + 285 = 740&nbsp;mm</b>로 길어진 만큼 같은 TCP 높이를 내려면 마스트가 그만큼 위에 있어야 한다. 소요 천장고가 2,820 → <b>2,925&nbsp;mm</b>가 되므로 설치 전에 확인할 항목이다. 레이아웃 도면이므로 브래킷·체결 상세는 생략했고, 팔은 실제 작업 자세인 <b>늘어진 형상</b>으로 그렸다.</figcaption>
+  <ol class="legend"><li><b>1</b><span><strong>강관 기둥 ×2</strong> φ150 × t6, H2200 (용접 일체)</span></li><li><b>2</b><span><strong>베이스 플레이트 + 바닥 앵커</strong> M16, 기둥당 2 — 전도가 아니라 <em>고정단 확보</em>용</span></li><li><b>3</b><span><strong>헌치 강접 접합</strong> — 용접 또는 플랜지 + 고력볼트. 핀 접합 금지</span></li><li><b>4</b><span><strong>상부 빔</strong> φ150 × t6, 스팬 2400, 양단 강접</span></li><li><b>5</b><span><strong>r 리니어 가이드 + 자성 스케일</strong> 스트로크 2000</span></li><li><b>6</b><span><strong>트롤리 + 리니어 스케일</strong> — 심 진행 방향(r) 담당</span></li><li><b>7</b><span><strong>에어 밸런서</strong> 롤링 다이어프램 + 정밀 레귤레이터</span></li><li><b>8</b><span><strong>Z 마스트</strong> 1500 + 스케일, 스트로크 1100 (텔레스코픽 아님)</span></li><li><b>9</b><span><strong>7축 계측 관절 암</strong> NAR Scribe Arm · 스프링 없음 — 자세 + 오프셋 (도면 J·O)</span></li><li><b>10</b><span><strong>G10 절연 블록 · 토치 · IMU</strong> — 마이크로 스테이지는 REV 5에서 삭제</span></li></ol>
+  <figcaption><b>하중이 빔에서 양쪽 기둥으로 갈라져 내려간다.</b> 청록 화살표가 그 경로이고, 구조에 외팔보가 없다는 것이 이 도면의 요점이다. 빔-기둥 접합부의 헌치는 강접(모멘트 접합)을 뜻한다. 마스트는 트롤리·빔·밸런서 뒤를 지나 상하로 슬라이드하며 1G 자세에서 상단이 빔 위로 약 590&nbsp;mm 튀어나온다 — <b>REV 3의 545&nbsp;mm에서 45&nbsp;mm 올라갔다</b>. 말단 스택이 4축 암 350 + 마이크로·토치 285 = 635에서 <b>7축 암 455 + G10·토치 225 = 680&nbsp;mm</b>로 길어진 만큼 같은 TCP 높이를 내려면 마스트가 그만큼 위에 있어야 한다. 소요 천장고가 2,820 → <b>2,865&nbsp;mm</b>가 되므로 설치 전에 확인할 항목이다. REV 4에서는 마이크로 스테이지 60&nbsp;mm 때문에 2,925였다. 레이아웃 도면이므로 브래킷·체결 상세는 생략했고, 팔은 실제 작업 자세인 <b>늘어진 형상</b>으로 그렸다.</figcaption>
 </div></figure>
 
 <figure class="sheet"><div class="sheet-inner">
@@ -459,12 +480,12 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <text class="tn" x="658" y="510">평면 — 스팬 · 가새</text>
     <text class="tm" x="658" y="536">DWG I · REV 2 · 최종</text>
   </svg></div>
-  <figcaption><b>빔 방향이 곧 용접선 진행 방향이고, 위빙 방향은 포털의 약축과 일치한다.</b> 그래서 면외 대각 가새 4개가 필수다. 빔은 이 평면에서 기둥보다 위에 있으므로 파선으로 그렸다. 심에 수직한 위빙은 마이크로 스테이지가 ±30&nbsp;mm 범위에서 전담하므로 진폭 ±3&nbsp;mm에 열 배의 여유가 있고, 곡선 심이 그 범위를 넘으면 모재를 다시 세워야 한다.</figcaption>
+  <figcaption><b>빔 방향이 곧 용접선 진행 방향이고, 위빙 방향은 포털의 약축과 일치한다.</b> 그래서 면외 대각 가새 4개가 필수다. 빔은 이 평면에서 기둥보다 위에 있으므로 파선으로 그렸다. 심에 수직한 위빙은 <strong>팔의 원위부 관절이 흡수한다</strong> — REV 4까지 그 자리에 있던 마이크로 2축의 ±30&nbsp;mm 스트로크 한계가 없어져, 진폭 ±3&nbsp;mm에 대한 여유는 이제 팔의 반경 585&nbsp;mm가 정한다. 곡선 심도 그 반경 안에서는 모재를 다시 세우지 않아도 된다.</figcaption>
 </div></figure>
 
 <figure class="sheet"><div class="sheet-inner">
-  <div class="sheet-head"><span class="dwg-id">도면 J</span><span class="dwg-name">말단 상세 · 7축 관절 암과 절연</span><span class="dwg-meta">축척 0.60 px/mm · 단위 mm · REV 4</span></div>
-  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 900 620" role="img" aria-label="말단 상세도. 마스트 하단 플랜지에서 7축 계측 관절 암이 늘어져 내려온다. 어깨·팔꿈치·손목이 각각 카트리지 두 개를 무는 듀얼 소켓이고, 피치 축 셋은 원으로, 롤 축 넷은 링크를 따라가는 일점쇄선으로 표시된다. 팔 끝에 진행축과 위빙축 두 개의 크로스롤러 스테이지가 토치에 직결되어 붙고, 절연 블록을 거쳐 토치와 IMU가 이어지며 용접전류 경로가 절연 블록에서 차단된다. 카운터밸런스 스프링은 어디에도 없다.">
+  <div class="sheet-head"><span class="dwg-id">도면 J</span><span class="dwg-name">말단 상세 · 7축 관절 암과 절연</span><span class="dwg-meta">축척 0.60 px/mm · 단위 mm · REV 5</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 900 620" role="img" aria-label="말단 상세도. 마스트 하단 플랜지에서 7축 계측 관절 암이 늘어져 내려온다. 어깨·팔꿈치·손목이 각각 카트리지 두 개를 무는 듀얼 소켓이고, 피치 축 셋은 원으로, 롤 축 넷은 링크를 따라가는 일점쇄선으로 표시된다. 팔 끝 J7 출력 플랜지에 절연 블록이 바로 붙고 토치와 IMU가 이어지며 용접전류 경로가 절연 블록에서 차단된다. 마이크로 스테이지도 카운터밸런스 스프링도 어디에도 없다 — 움직이는 것은 관절 일곱뿐이다.">
     <rect class="ln-b fp" x="130" y="26" width="90" height="64"/>
     <rect class="ln-b fp" x="146" y="90" width="58" height="11"/>
     <text class="tm" x="232" y="46">마스트 하단 φ150</text>
@@ -503,31 +524,28 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <text class="ta" x="392" y="262">J7 롤</text>
 
     <g transform="translate(372,277) rotate(20)">
-      <rect class="ln-b fp" x="-44" y="0" width="88" height="19"/>
-      <rect class="acc-t fn" x="-37" y="13" width="74" height="6"/>
-      <rect class="ln-b fp" x="-38" y="19" width="76" height="18"/>
-      <rect class="acc-t fn" x="-31" y="31" width="62" height="6"/>
-      <rect class="hot" x="-24" y="37" width="48" height="18" style="fill:url(#hxh);stroke-width:2.6"/>
-      <rect class="ln-b fp" x="-16" y="55" width="32" height="13"/>
-      <rect class="ln-b fp" x="-11" y="68" width="22" height="66"/>
-      <rect class="acc fa" x="11" y="82" width="25" height="14"/>
-      <polygon class="ln-b fp" points="-11,134 11,134 8,164 -8,164"/>
-      <polyline class="ln" points="-44,9 -54,-1 -64,19 -74,-1 -84,19 -94,9"/>
-      <polyline class="ln" points="44,9 54,-1 64,19 74,-1 84,19 94,9"/>
+      <rect class="ln-b fp" x="-26" y="0" width="52" height="9"/>
+      <rect class="hot" x="-24" y="9" width="48" height="18" style="fill:url(#hxh);stroke-width:2.6"/>
+      <rect class="ln-b fp" x="-16" y="27" width="32" height="13"/>
+      <rect class="ln-b fp" x="-11" y="40" width="22" height="66"/>
+      <rect class="acc fa" x="11" y="54" width="25" height="14"/>
+      <polygon class="ln-b fp" points="-11,106 11,106 8,135 -8,135"/>
+      <polyline class="ln" points="-26,4 -36,-6 -46,14 -56,-6 -66,14 -76,4"/>
+      <polyline class="ln" points="26,4 36,-6 46,14 56,-6 66,14 76,4"/>
     </g>
 
-    <line class="hot-x" x1="373" y1="305" x2="403" y2="335"/>
-    <line class="hot-x" x1="403" y1="305" x2="373" y2="335"/>
-    <path class="hot-t" stroke-dasharray="8 6" d="M 512 400 L 418 332" marker-end="url(#ah)"/>
-    <text class="th" x="522" y="398">전류 차단</text>
-    <text class="tm" x="522" y="417">100 ~ 300 A</text>
+    <line class="hot-x" x1="366" y1="278" x2="396" y2="308"/>
+    <line class="hot-x" x1="396" y1="278" x2="366" y2="308"/>
+    <path class="hot-t" stroke-dasharray="8 6" d="M 512 374 L 411 305" marker-end="url(#ah)"/>
+    <text class="th" x="522" y="372">전류 차단</text>
+    <text class="tm" x="522" y="391">100 ~ 300 A</text>
 
-    <rect class="ln-b" x="330" y="440" width="300" height="18" style="fill:url(#hx)"/>
-    <circle class="fhot" cx="428" cy="438" r="7"/>
-    <rect class="ln-b fp" x="576" y="430" width="28" height="28"/>
-    <line class="ln-b" x1="604" y1="444" x2="672" y2="444"/>
-    <line class="ln-b" x1="672" y1="444" x2="672" y2="452"/>
-    <g class="ln-b"><line x1="658" y1="452" x2="686" y2="452"/><line x1="663" y1="460" x2="681" y2="460"/><line x1="668" y1="468" x2="676" y2="468"/></g>
+    <rect class="ln-b" x="322" y="410" width="300" height="18" style="fill:url(#hx)"/>
+    <circle class="fhot" cx="418" cy="408" r="7"/>
+    <rect class="ln-b fp" x="568" y="400" width="28" height="28"/>
+    <line class="ln-b" x1="596" y1="414" x2="664" y2="414"/>
+    <line class="ln-b" x1="664" y1="414" x2="664" y2="422"/>
+    <g class="ln-b"><line x1="650" y1="422" x2="678" y2="422"/><line x1="655" y1="430" x2="673" y2="430"/><line x1="660" y1="438" x2="668" y2="438"/></g>
 
     <rect class="ln-t fp" x="600" y="30" width="268" height="140"/>
     <line class="ln-t" x1="600" y1="56" x2="868" y2="56"/>
@@ -536,37 +554,36 @@ pre.calc .no{color:var(--hot); font-weight:600}
       <text x="612" y="78">L1  플랜지 → J2  <tspan fill="var(--hot)">*</tspan></text><text x="856" y="78" text-anchor="end">95</text>
       <text x="612" y="97">L2  상완  CFRP Ø85 × t3</text><text x="856" y="97" text-anchor="end">175</text>
       <text x="612" y="116">L3  전완  CFRP Ø75 × t3</text><text x="856" y="116" text-anchor="end">185</text>
-      <text x="612" y="135">L4  손목 → TCP  (스택)</text><text x="856" y="135" text-anchor="end">285</text>
+      <text x="612" y="135">L4  J7 → TCP  (G10+토치)</text><text x="856" y="135" text-anchor="end">225</text>
     </g>
     <line class="ln-t" x1="600" y1="144" x2="868" y2="144"/>
-    <text class="ta" x="612" y="161">J2 기준 도달</text><text class="ta" x="856" y="161" text-anchor="end">645</text>
+    <text class="ta" x="612" y="161">J2 기준 도달</text><text class="ta" x="856" y="161" text-anchor="end">585</text>
     <text class="tm" x="612" y="178" font-size="11">* L1 은 계승하지 않는다 — 카트리지 A 높이가 정한다</text>
 
     <rect class="ln-t fp" x="600" y="196" width="268" height="76"/>
-    <text class="ta" x="612" y="219">카운터밸런스 없음</text>
-    <text class="tm" x="612" y="239">J2·J4 힌지 안이 비어 있다. 토션 코일도</text>
-    <text class="tm" x="612" y="256">캠도 케이블도 없다 — 도면 O 참조.</text>
+    <text class="ta" x="612" y="219">스테이지도 스프링도 없다</text>
+    <text class="tm" x="612" y="239">J2·J4 힌지 안이 비어 있고, 손목 아래에도</text>
+    <text class="tm" x="612" y="256">크로스롤러가 없다 — 위빙은 관절이 잰다.</text>
 
     <line class="ln-t" x1="109" y1="60" x2="126" y2="60"/><circle class="ln-t fp" cx="96" cy="60" r="13"/><text class="tn" x="96" y="64" text-anchor="middle">1</text>
     <line class="ln-t" x1="109" y1="200" x2="166" y2="182"/><circle class="ln-t fp" cx="96" cy="200" r="13"/><text class="tn" x="96" y="204" text-anchor="middle">2</text>
-    <line class="ln-t" x1="512" y1="232" x2="416" y2="288"/><circle class="ln-t fp" cx="525" cy="232" r="13"/><text class="tn" x="525" y="236" text-anchor="middle">3</text>
-    <line class="ln-t" x1="262" y1="352" x2="368" y2="320"/><circle class="ln-t fp" cx="249" cy="352" r="13"/><text class="tn" x="249" y="356" text-anchor="middle">4</text>
-    <line class="ln-t" x1="512" y1="352" x2="424" y2="372"/><circle class="ln-t fp" cx="525" cy="352" r="13"/><text class="tn" x="525" y="356" text-anchor="middle">5</text>
-    <line class="ln-t" x1="700" y1="500" x2="606" y2="458"/><circle class="ln-t fp" cx="713" cy="500" r="13"/><text class="tn" x="713" y="504" text-anchor="middle">6</text>
-    <line class="ln-t" x1="150" y1="286" x2="221" y2="252"/><circle class="ln-t fp" cx="137" cy="286" r="13"/><text class="tn" x="137" y="290" text-anchor="middle">7</text>
+    <line class="ln-t" x1="262" y1="330" x2="362" y2="294"/><circle class="ln-t fp" cx="249" cy="330" r="13"/><text class="tn" x="249" y="334" text-anchor="middle">3</text>
+    <line class="ln-t" x1="512" y1="330" x2="416" y2="346"/><circle class="ln-t fp" cx="525" cy="330" r="13"/><text class="tn" x="525" y="334" text-anchor="middle">4</text>
+    <line class="ln-t" x1="700" y1="470" x2="598" y2="428"/><circle class="ln-t fp" cx="713" cy="470" r="13"/><text class="tn" x="713" y="474" text-anchor="middle">5</text>
+    <line class="ln-t" x1="150" y1="286" x2="221" y2="252"/><circle class="ln-t fp" cx="137" cy="286" r="13"/><text class="tn" x="137" y="290" text-anchor="middle">6</text>
 
     <rect class="ln-t fp" x="600" y="530" width="268" height="56"/>
     <line class="ln-t" x1="600" y1="556" x2="868" y2="556"/>
     <text class="tn" x="612" y="550">말단 — 7축 관절 암 · 절연</text>
-    <text class="tm" x="612" y="576">DWG J · REV 4 · 최종</text>
+    <text class="tm" x="612" y="576">DWG J · REV 5 · 최종</text>
   </svg></div>
-  <ol class="legend"><li><b>1</b><span><strong>Z 마스트 하단 플랜지</strong> — 여기까지가 매크로. 팔은 여기에 <em>매달린다</em></span></li><li><b>2</b><span><strong>7축 계측 관절 암</strong> 455&nbsp;mm — 인코더 7 (청록), 여유 1축. 피치는 원, 롤은 일점쇄선</span></li><li><b>3</b><span><strong>마이크로 2축</strong> 크로스롤러 + 스케일, 토치 직결 — 위빙 충실도를 단독 결정</span></li><li><b>4</b><span><strong>G10 절연 블록</strong> — 용접전류가 베어링을 타지 못하게</span></li><li><b>5</b><span><strong>토치 + IMU</strong> ICM-42688-P · SPI 1 kHz — 자세 제2트랙</span></li><li><b>6</b><span><strong>접지 클램프</strong> — 반드시 모재에, 아크 가까이</span></li><li><b>7</b><span><strong>듀얼 소켓 조인트</strong> ×3 — 골격 하나가 카트리지 둘을 문다 (US 7,032,321)</span></li></ol>
-  <figcaption><b>7축이 자세 3 + 오프셋 3 + 여유 1을 각각 독립적으로 낸다.</b> REV 3의 4축 암은 자세 3축을 쓰고 나면 1축만 남아 <b>4G 오프셋이 자세의 종속 변수</b>였다 — 토치 각도를 정하면 파고드는 깊이가 따라 정해졌다. 2-2-3 배치(요·피치 │ 롤·피치 │ 롤·피치·롤)는 손목 셋이 한 점에서 만나는 구면 손목이라 자세와 위치가 분리되고, 남은 1축이 하향↔상향 전환 경로의 특이점을 우회한다. <b>어깨·팔꿈치·손목이 각각 카트리지 두 개를 무는 듀얼 소켓</b>이고 정밀 가공면은 전부 카트리지 안에 있다. <b>마이크로 스테이지는 팔 아래·토치 직결이라 위빙 평면에 자동 정렬된다</b> — 인덱싱 마운트가 필요 없다. 실물 CO2 토치를 직결하므로 <b>이동질량 ≤1.8&nbsp;kg</b>(토치 헤드 0.85~1.10 + 클램프·G10 0.30~0.45 + IMU + 상부 테이블, <b>케이블은 고정부 클램프</b>), 마찰 ≤0.10&nbsp;N이다. 씰 없는 크로스롤러를 쓰는 이유는 프로파일 레일의 씰 드래그가 1&nbsp;N 급이라 위빙 관성력 0.58&nbsp;N을 압도하기 때문이다. 양쪽 코일은 센터링 스프링(k ≤ 16&nbsp;N/m)인데 <b>수평 자세에서 무부하 시 중앙 복귀용</b>이다 — 2G·3G에서는 한 축이 수직이 되어 토치 자중 17.7&nbsp;N이 걸리고, 그것은 스프링이 아니라 <b>용접사의 손이 받는다(실제 용접과 동일)</b>. <b>관절 쪽에도 스프링이 없다</b> — 그 근거가 도면 O다.</figcaption>
+  <ol class="legend"><li><b>1</b><span><strong>Z 마스트 하단 플랜지</strong> — 여기까지가 매크로. 팔은 여기에 <em>매달린다</em></span></li><li><b>2</b><span><strong>7축 계측 관절 암</strong> 455&nbsp;mm — 인코더 7 (청록), 여유 1축. 피치는 원, 롤은 일점쇄선. <strong>위빙도 이 일곱이 잰다</strong></span></li><li><b>3</b><span><strong>G10 절연 블록</strong> — J7 출력 플랜지에 직결. 용접전류가 베어링을 타지 못하게</span></li><li><b>4</b><span><strong>토치 + IMU</strong> ICM-42688-P · SPI 1 kHz — 자세 제2트랙</span></li><li><b>5</b><span><strong>접지 클램프</strong> — 반드시 모재에, 아크 가까이</span></li><li><b>6</b><span><strong>듀얼 소켓 조인트</strong> ×3 — 골격 하나가 카트리지 둘을 문다 (US 7,032,321)</span></li></ol>
+  <figcaption><b>7축이 자세 3 + 오프셋 3 + 여유 1을 각각 독립적으로 내고, 위빙까지 같은 일곱으로 잰다.</b> REV 3의 4축 암은 자세 3축을 쓰고 나면 1축만 남아 <b>4G 오프셋이 자세의 종속 변수</b>였다. 2-2-3 배치(요·피치 │ 롤·피치 │ 롤·피치·롤)는 손목 셋이 한 점에서 만나는 구면 손목이라 자세와 위치가 분리되고, 남은 1축이 하향↔상향 전환 경로의 특이점을 우회한다. <b>어깨·팔꿈치·손목이 각각 카트리지 두 개를 무는 듀얼 소켓</b>이고 정밀 가공면은 전부 카트리지 안에 있다. <b>REV 5에서 손목 아래 마이크로 2축이 빠졌다</b> — 위빙은 팔의 원위부 관절이 흡수하고, 등가 이동질량 1.74&nbsp;kg이 스테이지의 1.8&nbsp;kg과 사실상 같다(원칙 1). 그 결과 L4가 285 → <b>225&nbsp;mm</b>, J2 기준 도달이 645 → <b>585&nbsp;mm</b>로 짧아지고 손목 아래 스택이 <b>G10 절연 블록 하나</b>가 된다. 실물 CO2 토치를 직결하므로 팔 끝 질량은 <b>1.43&nbsp;kg</b>(토치 헤드 0.85~1.10 + 클램프·G10 0.30~0.45 + IMU)이고, <b>케이블은 전완에 클램프</b>해 위빙 자유도에서 뺀다. 위빙 마찰은 이제 크로스롤러가 아니라 <b>예압 카트리지의 관절 마찰</b>이 정하고, 그것이 이 개정에서 실측으로만 확인되는 항목이다(수용 시험 5). <b>스프링도 어디에도 없다</b> — 그 근거가 도면 O다.</figcaption>
 </div></figure>
 
 <figure class="sheet"><div class="sheet-inner">
-  <div class="sheet-head"><span class="dwg-id">도면 O</span><span class="dwg-name">중력 보상을 뺀 근거 — 자세별 J2 토크</span><span class="dwg-meta">축척 0.20 px/mm + 계산 막대 · REV 4</span></div>
-  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 500" role="img" aria-label="자세별 중력 토크 비교. 위쪽 세 그림은 1G 하향, 2G와 3G 수평, 4G 상향에서 마스트에 매달린 7축 관절 암의 형상과 하류 무게중심의 수평 편차를 보여준다. 늘어진 자세에서는 편차가 거의 없고 4G에서만 150 밀리미터가 된다. 아래 막대는 팁 환산 잔여력으로, 세 자세 모두 판정선 20 뉴턴 아래에 있고 삼각대 표준판의 보상 없는 52 뉴턴만 크게 넘어간다.">
+  <div class="sheet-head"><span class="dwg-id">도면 O</span><span class="dwg-name">중력 보상을 뺀 근거 — 자세별 J2 토크</span><span class="dwg-meta">축척 0.20 px/mm + 계산 막대 · REV 5</span></div>
+  <div class="dwg-wrap"><svg class="dwg" viewBox="0 0 940 530" role="img" aria-label="자세별 중력 토크 비교. 위쪽 세 그림은 1G 하향, 2G와 3G 수평, 4G 상향에서 마스트에 매달린 7축 관절 암의 형상과 하류 무게중심의 수평 편차를 보여준다. 늘어진 자세에서는 편차가 거의 없고 4G에서만 110 밀리미터가 된다. 아래 막대는 팁 환산 잔여력으로, 네 경우 모두 판정선 20 뉴턴 아래에 있고 삼각대 표준판의 보상 없는 52 뉴턴만 크게 넘어간다.">
     <text class="tb" x="40" y="30">중력 토크는 무게중심의 <tspan font-weight="700">수평 편차</tspan>에만 비례한다 — 늘어진 팔에서는 그 편차가 거의 0이다</text>
     <text class="tm" x="40" y="52">매크로(r 2000 · Z 1100)가 반경을 내주므로 팔이 수평으로 뻗을 일이 없다. 그것이 스프링을 뺄 수 있는 이유의 전부다.</text>
 
@@ -602,29 +619,30 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <line class="ln-c" x1="386" y1="104" x2="386" y2="266"/>
     <line class="ln-c" x1="580" y1="114" x2="580" y2="266"/>
 
-    <circle class="fhot" cx="154" cy="196" r="5"/>
-    <circle class="fhot" cx="402" cy="192" r="5"/>
-    <circle class="fhot" cx="610" cy="164" r="5"/>
+    <circle class="fhot" cx="154" cy="192" r="5"/>
+    <circle class="fhot" cx="393" cy="188" r="5"/>
+    <circle class="fhot" cx="602" cy="160" r="5"/>
 
     <g class="ln-d">
       <line x1="150" y1="258" x2="154" y2="258" marker-start="url(#am)" marker-end="url(#am)"/>
-      <line x1="386" y1="258" x2="402" y2="258" marker-start="url(#am)" marker-end="url(#am)"/>
-      <line x1="580" y1="258" x2="610" y2="258" marker-start="url(#am)" marker-end="url(#am)"/>
+      <line x1="386" y1="258" x2="393" y2="258" marker-start="url(#am)" marker-end="url(#am)"/>
+      <line x1="580" y1="258" x2="602" y2="258" marker-start="url(#am)" marker-end="url(#am)"/>
     </g>
-    <text class="th" x="164" y="253">d = 20</text>
-    <text class="th" x="412" y="253">d = 78</text>
-    <text class="th" x="620" y="253">d = 150</text>
-    <text class="tm" x="138" y="282" text-anchor="middle">1.3 N·m · 팁 2.0 N</text>
-    <text class="tm" x="374" y="282" text-anchor="middle">5.0 N·m · 팁 7.7 N</text>
-    <text class="tm" x="600" y="282" text-anchor="middle">9.6 N·m · 팁 14.9 N</text>
+    <text class="th" x="164" y="253">d = 18</text>
+    <text class="th" x="403" y="253">d = 37</text>
+    <text class="th" x="612" y="253">d = 110</text>
+    <text class="tm" x="138" y="282" text-anchor="middle">0.8 N·m · 팁 1.3 N</text>
+    <text class="tm" x="374" y="282" text-anchor="middle">1.6 N·m · 팁 2.8 N</text>
+    <text class="tm" x="600" y="282" text-anchor="middle">4.8 N·m · 팁 8.2 N</text>
 
     <text class="ta" x="756" y="146">4G도 팔을 뻗지 않는다</text>
     <text class="tm" x="756" y="167">모재 프레임을 1200으로 낮추고 심을</text>
     <text class="tm" x="756" y="184">테이블 밖으로 내밀면, 마스트가 판재</text>
     <text class="tm" x="756" y="201">옆으로 내려와 팔은 12°만 기운다.</text>
     <text class="tm" x="756" y="222">평치 픽스처로 275 mm를 뻗으면</text>
-    <text class="tm" x="756" y="239">d = 295, 팁 29.3 N — 판정선을 넘는다.</text>
-    <text class="tm" x="756" y="260">그래서 4G는 픽스처가 절반을 푼다.</text>
+    <text class="tm" x="756" y="239">d = 235, 팁 17.6 N — REV 5 에서는</text>
+    <text class="tm" x="756" y="256">판정선 안이지만 여유가 12 % 뿐이다.</text>
+    <text class="tm" x="756" y="273">오버행은 필수에서 권장으로 내린다.</text>
 
     <line class="ln-t" x1="40" y1="316" x2="900" y2="316"/>
     <text class="tb" x="40" y="342">팁 환산 잔여력 — 용접사의 손에 남는 힘</text>
@@ -632,24 +650,26 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <g>
       <text class="t" x="40" y="374">1G 하향</text>
       <text class="t" x="40" y="402">2G · 3G</text>
-      <text class="t" x="40" y="430">4G 상향</text>
-      <text class="t" x="40" y="458">표준판 + 머신드 코일</text>
-      <text class="th" x="40" y="486">표준판 · 보상 없음</text>
+      <text class="t" x="40" y="430">4G 상향 · 오버행</text>
+      <text class="t" x="40" y="458">4G 상향 · 평치</text>
+      <text class="t" x="40" y="486">표준판 + 머신드 코일</text>
+      <text class="th" x="40" y="514">표준판 · 보상 없음</text>
     </g>
-    <rect class="facc" x="230" y="362" width="21" height="15"/>
-    <rect class="facc" x="230" y="390" width="82" height="15"/>
-    <rect class="facc" x="230" y="418" width="159" height="15"/>
-    <rect class="fm" x="230" y="446" width="179" height="15"/>
-    <rect class="fhot" x="230" y="474" width="555" height="15"/>
+    <rect class="facc" x="230" y="362" width="14" height="15"/>
+    <rect class="facc" x="230" y="390" width="30" height="15"/>
+    <rect class="facc" x="230" y="418" width="87" height="15"/>
+    <rect class="facc" x="230" y="446" width="188" height="15"/>
+    <rect class="fm" x="230" y="474" width="179" height="15"/>
+    <rect class="fhot" x="230" y="502" width="555" height="15"/>
     <g class="tm" font-size="11.5">
-      <text x="259" y="375">2.0 N</text><text x="320" y="403">7.7 N</text><text x="397" y="431">14.9 N</text>
-      <text x="417" y="459">±16.8 N</text><text x="793" y="487">52 N</text>
+      <text x="252" y="375">1.3 N</text><text x="268" y="403">2.8 N</text><text x="325" y="431">8.2 N</text>
+      <text x="426" y="459">17.6 N</text><text x="417" y="487">±16.8 N</text><text x="793" y="515">52 N</text>
     </g>
-    <line class="hot" x1="443" y1="352" x2="443" y2="494" stroke-dasharray="7 5"/>
+    <line class="hot" x1="443" y1="352" x2="443" y2="522" stroke-dasharray="7 5"/>
     <text class="th" x="451" y="349">판정선 20 N — 표준판 수용 시험 7번</text>
-    <line class="ln-t" x1="230" y1="352" x2="230" y2="494"/>
+    <line class="ln-t" x1="230" y1="352" x2="230" y2="522"/>
   </svg></div>
-  <figcaption><b>스프링이 없어진 것은 부품을 뺀 결과가 아니라 배치가 바뀐 결과다.</b> 표준판은 삼각대 위에 홀로 서서 1,246&nbsp;mm를 수평으로 뻗어야 했고, 그때 하류 12.9&nbsp;kg의 무게중심이 J2 축에서 <b>496&nbsp;mm 옆</b>에 놓여 62.8&nbsp;N·m이 나왔다. 이 리그에서 팔은 에어 밸런서에 매달린 마스트 끝에서 <b>늘어져 있고</b>, 하류 6.52&nbsp;kg의 무게중심 수평 편차는 1G에서 20, 2G·3G에서 78, 4G 최악에서도 150&nbsp;mm다. 셋 다 표준판이 스프링을 넣고도 남긴 잔여 ±16.8&nbsp;N보다 작다. <b>4G가 유일한 위험 자세인데, 그 절반은 기구가 아니라 픽스처가 푼다</b> — 모재를 테이블 밖으로 내밀면 마스트가 판재 옆으로 내려올 수 있어 팔이 12°만 기울면 된다. 평치 픽스처 그대로 275&nbsp;mm를 옆으로 뻗으면 d = 295&nbsp;mm·팁 29.3&nbsp;N이 되어 판정선을 넘으므로, <b>오버행 클램프는 4G 세팅의 선택 항목이 아니라 필수 절차</b>다.</figcaption>
+  <figcaption><b>스프링이 없어진 것은 부품을 뺀 결과가 아니라 배치가 바뀐 결과다.</b> 표준판은 삼각대 위에 홀로 서서 1,246&nbsp;mm를 수평으로 뻗어야 했고, 그때 하류 12.9&nbsp;kg의 무게중심이 J2 축에서 <b>496&nbsp;mm 옆</b>에 놓여 62.8&nbsp;N·m이 나왔다. 이 리그에서 팔은 에어 밸런서에 매달린 마스트 끝에서 <b>늘어져 있고</b>, 하류 4.47&nbsp;kg의 무게중심 수평 편차는 1G에서 18, 2G·3G에서 37, 4G 최악에서도 110&nbsp;mm다. 넷 다 표준판이 스프링을 넣고도 남긴 잔여 ±16.8&nbsp;N보다 작다. <b>REV 5에서 마이크로 스테이지 2.05&nbsp;kg이 빠지면서 판정이 한 단계 편해졌다</b> — REV 4에서 팁 29.3&nbsp;N으로 미달이던 <b>평치 픽스처 4G도 17.6&nbsp;N으로 판정선 안</b>으로 들어온다. 다만 여유가 12&nbsp;%뿐이고 링크 휨도 그만큼 커지므로, <b>오버행 클램프는 필수에서 권장으로 내리되 표준 세팅으로 남긴다</b> — 그쪽이 8.2&nbsp;N이다.</figcaption>
 </div></figure>
 
 <section>
@@ -658,14 +678,14 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <table>
       <thead><tr><th>자세</th><th>링크 형상</th><th>CoM 수평 편차 <em>d</em></th><th>J2 토크</th><th>J4 토크</th><th>팁 환산</th><th>판정</th></tr></thead>
       <tbody>
-        <tr><td class="rowlab">1G 하향</td><td>연직 · 손목만 움직임</td><td class="num">20 mm</td><td class="num">1.3 N·m</td><td class="num">0.7 N·m</td><td class="num">2.0 N</td><td>통과</td></tr>
-        <tr><td class="rowlab">2G 수평</td><td>연직 · 손목 90°</td><td class="num">78 mm</td><td class="num">5.0 N·m</td><td class="num">2.9 N·m</td><td class="num">7.7 N</td><td>통과</td></tr>
-        <tr><td class="rowlab">3G 상진</td><td>연직 · 손목 90°</td><td class="num">78 mm</td><td class="num">5.0 N·m</td><td class="num">2.9 N·m</td><td class="num">7.7 N</td><td>통과</td></tr>
-        <tr style="background:var(--accent-soft)"><td class="rowlab">4G 상향 · 오버행 픽스처</td><td>12° 기울임 + 손목 반전</td><td class="num">150 mm</td><td class="num">9.6 N·m</td><td class="num">5.4 N·m</td><td class="num">14.9 N</td><td><strong>지배 자세 · 통과</strong></td></tr>
-        <tr><td class="rowlab">4G 상향 · 평치 픽스처</td><td>옆으로 275&nbsp;mm 뻗음</td><td class="num">295 mm</td><td class="num">18.9 N·m</td><td class="num">10.6 N·m</td><td class="num">29.3 N</td><td><span style="color:var(--hot);font-weight:600">미달 — 쓰지 않는다</span></td></tr>
+        <tr><td class="rowlab">1G 하향</td><td>연직 · 손목만 움직임</td><td class="num">18 mm</td><td class="num">0.8 N·m</td><td class="num">0.8 N·m</td><td class="num">1.3 N</td><td>통과</td></tr>
+        <tr><td class="rowlab">2G 수평</td><td>연직 · 손목 90°</td><td class="num">37 mm</td><td class="num">1.6 N·m</td><td class="num">1.6 N·m</td><td class="num">2.8 N</td><td>통과</td></tr>
+        <tr><td class="rowlab">3G 상진</td><td>연직 · 손목 90°</td><td class="num">37 mm</td><td class="num">1.6 N·m</td><td class="num">1.6 N·m</td><td class="num">2.8 N</td><td>통과</td></tr>
+        <tr style="background:var(--accent-soft)"><td class="rowlab">4G 상향 · 오버행 픽스처</td><td>12° 기울임 + 손목 반전</td><td class="num">110 mm</td><td class="num">4.8 N·m</td><td class="num">3.4 N·m</td><td class="num">8.2 N</td><td><strong>표준 세팅 · 통과</strong></td></tr>
+        <tr><td class="rowlab">4G 상향 · 평치 픽스처</td><td>옆으로 275&nbsp;mm 뻗음</td><td class="num">235 mm</td><td class="num">10.3 N·m</td><td class="num">6.2 N·m</td><td class="num">17.6 N</td><td><strong>지배 자세</strong> · 통과, 여유 12&nbsp;%</td></tr>
         <tr><td class="rowlab">참고 · 표준판 삼각대</td><td>수평 완전신장 1,246</td><td class="num">496 mm</td><td class="num">62.8 N·m</td><td class="num">21.2 N·m</td><td class="num">52 N</td><td>스프링이 필요했던 조건</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="6">하류 질량 6.52&nbsp;kg (J2 기준) · 무게중심 팔 축 방향 377&nbsp;mm · 팁 레버 645&nbsp;mm · 판정선 20&nbsp;N</td><td>스프링 0</td></tr></tfoot>
+      <tfoot><tr><td colspan="6">하류 질량 4.47&nbsp;kg (J2 기준) · 무게중심 팔 축 방향 316&nbsp;mm · 팁 레버 585&nbsp;mm · 판정선 20&nbsp;N — <strong>1G·2G·3G에서 J2와 J4 토크가 같은 것은 오타가 아니다</strong>. 링크가 연직이라 손목 아래 질량만 옆으로 나가고, 같은 질량이 두 축에서 같은 수평 거리에 있기 때문이다</td><td>스프링 0 · 스테이지 0</td></tr></tfoot>
     </table>
   </div>
   <pre class="calc" style="margin-top:18px">하류 질량 장부  <span class="c">(J2 기준 · 부품 질량 × 거리)</span>
@@ -676,21 +696,26 @@ pre.calc .no{color:var(--hot); font-weight:600}
   L3  CFRP Ø75 × t3 · L185              0.20     @ 270
   손목 듀얼 소켓 (J5 롤 + J6 피치)       0.62     @ 375
   J7 카트리지 + 출력 플랜지 + 슬립링     0.30     @ 415
-  마이크로 2축 크로스롤러 + 스케일       2.05     @ 470
-  G10 절연 블록 + 토치 클램프            0.38     @ 525
-  CO2 반자동 토치 헤드 + IMU             1.05     @ 615
-                                        <span class="ok">6.52 kg</span>     CoM <span class="ok">377 mm</span>
+  G10 절연 블록 + 토치 클램프            0.38     @ 465
+  CO2 반자동 토치 헤드 + IMU             1.05     @ 555
+                                        <span class="ok">4.47 kg</span>     CoM <span class="ok">316 mm</span>
 
-  <span class="c">표준판은 같은 장부가 12.9 kg · CoM 496 mm 였다. 줄어든 6.4 kg 중
-  절반이 K2655-2(3.70) → CO2 반자동 건(1.05) 이고, 나머지가 링크
-  0.407 배 축소와 그에 따라 작아진 카트리지다.</span>
+  <span class="c">REV 4 는 여기에 마이크로 2축 2.05 kg @ 470 이 있어 6.52 kg ·
+  CoM 377 이었다. 그 한 줄이 하류 모멘트의 39 % 를 내고 있었고,
+  빼면서 G10 이하가 60 mm 위로 올라와 팔 전체가 짧아진다.
+  표준판은 같은 장부가 12.9 kg · CoM 496 mm 였다.</span>
 
 <span class="c">── 밸런서 쪽 장부도 함께 바뀐다 ─────────────────────────</span>
 
-  매단 하중   8~12  →  <span class="ok">12~16 kg</span>     <span class="c">팔 자중 + 어깨 상류부</span>
+  매단 하중   8~12  →  <span class="ok">10~14 kg</span>     <span class="c">팔 자중 + 어깨 상류부</span>
   잔여 조작력 <span class="ok">≤ 2 N</span> 불변            <span class="c">밸런서 부동 ±0.5~1 + Z 드래그 0.4~1.2</span>
-  진행 관성   매크로 25 → <span class="ok">31.5 kg</span>   <span class="c">진행 5 mm/s 라 무시할 수준</span></pre>
-  <p class="note" style="margin-top:18px"><strong>이 장부에서 가장 약한 숫자는 CoM 377&nbsp;mm이 아니라 마이크로 스테이지 2.05&nbsp;kg이다.</strong> 그것 하나가 하류 모멘트의 39&nbsp;%를 낸다 — 무겁고 멀리 있기 때문이다. 스테이지를 실제로 골라 질량이 3&nbsp;kg으로 올라가면 4G 팁 환산이 14.9 → <strong>19.4&nbsp;N</strong>이 되어 판정선에 붙는다. 그래서 <strong>스테이지 선정은 마찰(≤0.10&nbsp;N)과 이동질량(≤1.8&nbsp;kg)뿐 아니라 고정부를 포함한 총질량으로도 걸러야</strong> 하고, 이 항목이 스프링을 뺀 설계에서 새로 생긴 유일한 구속이다. 넘어가면 되돌리는 길은 스프링을 다시 넣는 것이 아니라 <strong>L4를 줄이는 것</strong>이다 — 팁 레버가 짧아지면 같은 토크가 더 큰 힘이 되지만, d가 함께 줄어 토크 자체가 빠진다.</p>
+  진행 관성   매크로 25 → <span class="ok">29.5 kg</span>   <span class="c">진행 5 mm/s 라 무시할 수준</span>
+
+<span class="c">── 위빙을 받는 쪽 장부 (원칙 1) ─────────────────────────</span>
+
+  등가 이동질량 m_eff = I/R² = 594,540 / 585²  = <span class="ok">1.74 kg</span>
+  <span class="c">REV 4 의 마이크로 이동질량 1.8 kg 을 사실상 그대로 대신한다.</span></pre>
+  <p class="note" style="margin-top:18px"><strong>REV 4에서 이 장부의 가장 약한 숫자는 마이크로 스테이지 2.05&nbsp;kg이었다</strong> — 그것 하나가 하류 모멘트의 39&nbsp;%를 냈고, 실제로 골랐을 때 3&nbsp;kg이 되면 4G 팁 환산이 판정선에 붙는다는 것이 REV 4가 남긴 유일한 구속이었다. <strong>REV 5는 그 항목을 부품째로 없앴다.</strong> 남은 장부에서 가장 큰 항은 토치 헤드 1.05&nbsp;kg인데 이것은 <em>고를 여지가 없는</em> 값이다 — 실물 CO2 반자동 건을 재는 것이 이 리그의 전제이기 때문이다. 그래서 REV 5의 중력 장부에는 설계자가 틀릴 수 있는 자유 변수가 사실상 남아 있지 않고, 확인할 것은 <strong>카트리지 질량이 장부대로 나오는가</strong> 하나다(수용 시험 8번). 넘어가면 되돌리는 길은 스프링을 다시 넣는 것이 아니라 <strong>L4를 줄이는 것</strong>이다 — 팁 레버가 짧아지면 같은 토크가 더 큰 힘이 되지만, d가 함께 줄어 토크 자체가 빠진다.</p>
 </section>
 
 <figure class="sheet"><div class="sheet-inner">
@@ -729,8 +754,8 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <line class="ln-b" x1="512" y1="280" x2="628" y2="280"/>
     <line class="ln-b" x1="560" y1="280" x2="544" y2="272"/>
     <text class="ta" x="238" y="190">스패터 실드</text>
-    <text class="tm" x="238" y="208">고정부 부착 —</text>
-    <text class="tm" x="238" y="224">마이크로 이동질량 불변</text>
+    <text class="tm" x="238" y="208">고정부 부착 · 1분할 —</text>
+    <text class="tm" x="238" y="224">지킬 것이 손목 시일뿐이다</text>
     <line class="ln-t" x1="360" y1="186" x2="494" y2="190"/>
     <line class="ln-t" x1="690" y1="212" x2="582" y2="192"/>
     <text class="tm" x="696" y="216">토치 관통부</text>
@@ -760,7 +785,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
       <line x1="790" y1="452" x2="779" y2="464"/>
     </g>
   </svg></div>
-  <figcaption><b>4G는 이 리그에서 가장 까다로운 자세이고, 세 가지 대비가 있어야 성립한다.</b> 첫째는 <b>여유 자유도</b> — 팔이 아래로 늘어졌다가 다시 위로 꺾여야 하고, 그 경로에 3축 짐벌이라면 특이점이 놓인다. 7축의 구면 손목이 그 전환을 조건수 20 이하로 통과한다. 둘째는 <b>오버행 픽스처</b> — 모재를 테이블 밖으로 내밀어야 마스트가 판재 옆으로 내려올 수 있고, 그래야 팔이 12°만 기울어 J2 토크가 9.6&nbsp;N·m에 머문다. 평치로 두고 팔을 275&nbsp;mm 뻗으면 18.9&nbsp;N·m·팁 29.3&nbsp;N이 되어 <b>스프링 없는 설계가 성립하지 않는다</b>(도면 O). 셋째는 <b>스패터</b> — 4G에서만 마이크로 스테이지가 아크 아래(41° 원뿔 안)에 오는데, 이 스테이지는 마찰 0.10&nbsp;N을 위해 일부러 씰을 없앤 크로스롤러다. 실드는 <b>고정부에 붙여</b> 마이크로 이동질량 1.8&nbsp;kg에 아무것도 더하지 않고, 밸런서용 압축공기의 양압 퍼지가 남은 미세 분진을 막는다.</figcaption>
+  <figcaption><b>4G는 이 리그에서 가장 까다로운 자세이고, 세 가지 대비가 있어야 성립한다.</b> 첫째는 <b>여유 자유도</b> — 팔이 아래로 늘어졌다가 다시 위로 꺾여야 하고, 그 경로에 3축 짐벌이라면 특이점이 놓인다. 7축의 구면 손목이 그 전환을 조건수 20 이하로 통과한다. 둘째는 <b>오버행 픽스처</b> — 모재를 테이블 밖으로 내밀면 마스트가 판재 옆으로 내려와 팔이 12°만 기울고 J2 토크가 4.8&nbsp;N·m에 머문다. 평치로 두고 팔을 275&nbsp;mm 뻗으면 10.3&nbsp;N·m·팁 17.6&nbsp;N인데, REV 5에서는 이것도 판정선 20&nbsp;N 안이다 — 다만 여유가 12&nbsp;%뿐이라 오버행을 표준 세팅으로 남긴다(도면 O). 셋째는 <b>스패터</b> — 4G에서만 손목이 아크 아래(41° 원뿔 안)에 온다. REV 4까지 실드가 지키던 것은 마찰 0.10&nbsp;N을 위해 일부러 씰을 없앤 크로스롤러였는데, <b>REV 5에서 그 스테이지가 사라지면서 아크에 노출되는 것이 시일을 갖춘 손목 카트리지뿐</b>이 됐다. 실드는 <b>고정부 부착 1분할</b>로 줄고, 밸런서용 압축공기의 양압 퍼지가 남은 미세 분진을 막는다.</figcaption>
 </div></figure>
 
 <section>
@@ -768,29 +793,29 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <p class="prose">말단 자세를 7축 관절 암의 인코더로 직접 재고, 토치에 붙인 IMU를 제2트랙으로 병행한다.</p>
 
   <h3 style="margin-top:22px">왜 기계식으로 재야 하는가</h3>
-  <p class="prose">토치 팁은 손목 중심에서 <strong>285&nbsp;mm 떨어져 있다</strong>(마이크로 2축 + G10 + 토치). 그래서 자세 오차가 그대로 위치 오차로 증폭된다.</p>
-  <pre class="calc">TCP = 손목위치 + R(자세) × 오프셋(285 mm)
-                              → δTCP = δR × 285
+  <p class="prose">토치 팁은 손목 중심에서 <strong>225&nbsp;mm 떨어져 있다</strong>(G10 + 클램프 + 토치). 그래서 자세 오차가 그대로 위치 오차로 증폭된다.</p>
+  <pre class="calc">TCP = 손목위치 + R(자세) × 오프셋(225 mm)
+                              → δTCP = δR × 225
 
-  IMU 단독 자세 0.30°   →  <span class="no">1.49 mm</span>
-  7축 관절 암          →  <span class="ok">0.074 mm</span>     개선 20배
-  <span class="c">(REV 3 · 4축 암 0.118 mm — 레버가 645 로 절반이 되면서
+  IMU 단독 자세 0.30°   →  <span class="no">1.18 mm</span>
+  7축 관절 암          →  <span class="ok">0.067 mm</span>     개선 18배
+  <span class="c">(REV 3 · 4축 암 0.118 mm — 레버가 585 로 절반 아래가 되면서
    같은 등급으로도 오차가 내려갔다)</span>
 
-  <span class="c">짐벌은 세 축이 모두 팁에서 285 mm 떨어져 있지만, 관절 암은
+  <span class="c">짐벌은 세 축이 모두 팁에서 225 mm 떨어져 있지만, 관절 암은
   레버가 팁 쪽으로 갈수록 짧아져 총합이 오히려 작다. 매크로가
   반경을 낸 덕에 이 팔은 레버가 처음부터 짧다 — 그것이 축을 4에서
   7로 늘리고 등급도 ±30″ 에서 ±10″ 로 올리면서, 인코더 값이
   표준판(₩660만)의 절반인 ₩370만에서 끝나는 이유다. REV 3 의
   ₩140만보다는 비싸다 — 늘어난 값은 §BOM 註 참조.</span></pre>
-  <p class="note" style="margin-top:16px"><strong>이전 개정판의 ±0.10&nbsp;mm는 이 항을 누락한 값이었다.</strong> 무계측 볼조인트 + IMU 구성이었다면 매크로를 0.10&nbsp;mm로 만들어 놓고 토치 오프셋에서 1.49&nbsp;mm를 잃고 있었을 것이다(REV 3 의 오프셋 350&nbsp;mm 기준으로는 1.84). 자세는 각도 자체가 출력이라 레버 증폭이 없지만, <em>그 자세를 TCP 위치로 옮기는 순간</em> 오프셋만큼 증폭된다.</p>
+  <p class="note" style="margin-top:16px"><strong>이전 개정판의 ±0.10&nbsp;mm는 이 항을 누락한 값이었다.</strong> 무계측 볼조인트 + IMU 구성이었다면 매크로를 0.10&nbsp;mm로 만들어 놓고 토치 오프셋에서 1.18&nbsp;mm를 잃고 있었을 것이다(REV 3 의 오프셋 350&nbsp;mm 기준으로는 1.84). 자세는 각도 자체가 출력이라 레버 증폭이 없지만, <em>그 자세를 TCP 위치로 옮기는 순간</em> 오프셋만큼 증폭된다.</p>
 
   <h3 style="margin-top:26px">두 트랙의 역할</h3>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>트랙</th><th>강점</th><th>약점</th><th>담당</th></tr></thead>
       <tbody>
-        <tr><td class="rowlab">7축 관절 암</td><td>드리프트 0, 특이점 없음, <strong>자세와 오프셋이 독립</strong></td><td>대역폭이 인코더 샘플링에 묶임, 유격, 반력 경로에 들어옴</td><td>자세 기준값</td></tr>
+        <tr><td class="rowlab">7축 관절 암</td><td>드리프트 0, 특이점 없음, <strong>자세·오프셋·위빙이 한 체인</strong></td><td>대역폭이 인코더 샘플링에 묶임, 유격, 반력 경로에 들어옴</td><td>자세 기준값 + <strong>위빙 계측</strong></td></tr>
         <tr><td class="rowlab">IMU</td><td>1 kHz 고대역, 각속도 직접 측정</td><td>yaw 드리프트, roll·pitch 0.2~0.5°</td><td>고주파 보강 · 각속도</td></tr>
       </tbody>
     </table>
@@ -807,20 +832,18 @@ pre.calc .no{color:var(--hot); font-weight:600}
       <tbody>
         <tr><td class="rowlab">r (진행)</td><td>자성 리니어 스케일 (RLS LM10 급)</td><td class="num">2000</td><td class="num">1 µm</td><td class="num">±45 µm</td><td>심 진행</td></tr>
         <tr><td class="rowlab">Z</td><td>자성 리니어 스케일</td><td class="num">1100</td><td class="num">1 µm</td><td class="num">±32 µm</td><td>높이 · 3G 진행</td></tr>
-        <tr><td class="rowlab">마이크로 X</td><td>소형 스케일</td><td class="num">±30</td><td class="num">1 µm</td><td class="num">±5 µm</td><td>진행 미세</td></tr>
-        <tr><td class="rowlab">마이크로 Y</td><td>소형 스케일</td><td class="num">±30</td><td class="num">1 µm</td><td class="num">±5 µm</td><td><strong>위빙 전담</strong></td></tr>
-        <tr><td class="rowlab">관절 암 J1 베이스 요</td><td>중공 링 인코더 ±10″, 예압 앵귤러컨택트</td><td class="num">± 180°</td><td class="num">0.0003°</td><td class="num">레버 250 → 12.1 µm</td><td rowspan="7" style="vertical-align:middle"><strong>자세 + 오프셋<br>제1트랙</strong><br><br>합성 피치<br>−90° ~ +190°<br><br>7축 RSS<br><strong>53.1 µm</strong><br>(유격·DH 포함<br>TCP 기여 74 µm)</td></tr>
-        <tr><td class="rowlab">관절 암 J2 어깨 피치</td><td>중공 링 인코더 ±10″</td><td class="num">± 90°</td><td class="num">0.0003°</td><td class="num">레버 645 → 31.3 µm</td></tr>
-        <tr><td class="rowlab">관절 암 J3 상완 롤</td><td>중공 링 인코더 ±10″ + 슬립링</td><td class="num">± 170°</td><td class="num">0.0003°</td><td class="num">레버 470 → 22.8 µm</td></tr>
-        <tr><td class="rowlab">관절 암 J4 팔꿈치 피치</td><td>중공 링 인코더 ±10″</td><td class="num">0° ~ −170°</td><td class="num">0.0003°</td><td class="num">레버 470 → 22.8 µm</td></tr>
-        <tr><td class="rowlab">관절 암 J5 전완 롤</td><td>중공 링 인코더 ±20″ + 슬립링</td><td class="num">± 170°</td><td class="num">0.0006°</td><td class="num">레버 202 → 19.6 µm</td></tr>
-        <tr><td class="rowlab">관절 암 J6 손목 피치</td><td>중공 링 인코더 ±10″</td><td class="num">± 60°</td><td class="num">0.0003°</td><td class="num">레버 285 → 13.8 µm</td></tr>
+        <tr><td class="rowlab">관절 암 J1 베이스 요</td><td>중공 링 인코더 ±10″, 예압 앵귤러컨택트</td><td class="num">± 180°</td><td class="num">0.0003°</td><td class="num">레버 230 → 11.2 µm</td><td rowspan="7" style="vertical-align:middle"><strong>자세 + 오프셋<br>+ 위빙<br>제1트랙</strong><br><br>합성 피치<br>−90° ~ +190°<br><br>7축 RSS<br><strong>46.4 µm</strong><br>(유격·DH 포함<br>TCP 기여 67 µm)</td></tr>
+        <tr><td class="rowlab">관절 암 J2 어깨 피치</td><td>중공 링 인코더 ±10″</td><td class="num">± 90°</td><td class="num">0.0003°</td><td class="num">레버 585 → 28.4 µm</td></tr>
+        <tr><td class="rowlab">관절 암 J3 상완 롤</td><td>중공 링 인코더 ±10″ + 슬립링</td><td class="num">± 170°</td><td class="num">0.0003°</td><td class="num">레버 410 → 19.9 µm</td></tr>
+        <tr><td class="rowlab">관절 암 J4 팔꿈치 피치</td><td>중공 링 인코더 ±10″</td><td class="num">0° ~ −170°</td><td class="num">0.0003°</td><td class="num">레버 410 → 19.9 µm</td></tr>
+        <tr><td class="rowlab">관절 암 J5 전완 롤</td><td>중공 링 인코더 ±20″ + 슬립링</td><td class="num">± 170°</td><td class="num">0.0006°</td><td class="num">레버 159 → 15.4 µm</td></tr>
+        <tr><td class="rowlab">관절 암 J6 손목 피치</td><td>중공 링 인코더 ±10″</td><td class="num">± 60°</td><td class="num">0.0003°</td><td class="num">레버 225 → 10.9 µm</td></tr>
         <tr><td class="rowlab">관절 암 J7 토치 롤</td><td>중공 링 인코더 ±30″ + 슬립링</td><td class="num">± 180°</td><td class="num">0.001°</td><td class="num">레버 60 → 8.7 µm</td></tr>
         <tr><td class="rowlab">자세 3축</td><td>IMU ICM-42688-P, SPI 1 kHz</td><td class="num">—</td><td class="num">—</td><td class="num">0.2~0.5°</td><td>자세 제2트랙 · 교차검증</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note" style="margin-top:18px"><strong>등급을 균일하게 잡은 것이 이 표의 요점이고, 그것이 가능한 이유는 매크로다.</strong> 오차 기여는 레버에 정비례하는데 이 팔의 최대 레버는 645&nbsp;mm — 표준판(1,246)의 절반이다. 그래서 표준판이 J1·J2·J4에 쓴 <strong>±5″를 한 축도 쓰지 않고</strong> ±10″ 다섯 + ±20″ 하나 + ±30″ 하나로 끝난다. 인코더 값이 ₩660만에서 <strong>₩370만</strong>으로 내려가고, 그래도 RSS는 53.1&nbsp;µm이다. J2에만 ±5″를 넣어 보면 45.6&nbsp;µm으로 내려가지만 계통 총합은 0.123 → 0.120&nbsp;mm — <strong>₩150만으로 3&nbsp;µm을 사는 셈</strong>이라 쓰지 않았다. 표준판 §7이 “인코더만 좋은 것으로 바꿔도 총합은 크게 안 내려간다”고 쓴 구조가 여기서도 그대로다.</p>
+  <p class="note" style="margin-top:18px"><strong>등급을 균일하게 잡은 것이 이 표의 요점이고, 그것이 가능한 이유는 매크로다.</strong> 오차 기여는 레버에 정비례하는데 이 팔의 최대 레버는 <strong>585&nbsp;mm</strong> — 표준판(1,246)의 절반 아래다. 그래서 표준판이 J1·J2·J4에 쓴 <strong>±5″를 한 축도 쓰지 않고</strong> ±10″ 다섯 + ±20″ 하나 + ±30″ 하나로 끝난다. 인코더 값이 ₩660만에서 <strong>₩370만</strong>으로 내려가고, 그래도 RSS는 46.4&nbsp;µm이다. J2에만 ±5″를 넣어 보면 39.4&nbsp;µm으로 내려가지만 계통 총합은 0.119 → 0.116&nbsp;mm — <strong>₩150만으로 3&nbsp;µm을 사는 셈</strong>이라 쓰지 않았다. 표준판 §7이 “인코더만 좋은 것으로 바꿔도 총합은 크게 안 내려간다”고 쓴 구조가 여기서도 그대로다.</p>
 </section>
 
 <section>
@@ -829,7 +852,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <table>
       <thead><tr><th>오차원</th><th>기여</th><th>성질</th></tr></thead>
       <tbody>
-        <tr><td><strong>관절 암 7축 → TCP</strong> (인코더 53 + DH 25 + 유격 22 + 링크 휨 18 + 열 15 + 피벗 30 + 클램프 7)</td><td class="num">74 µm</td><td>저주파 계통 · 지배항</td></tr>
+        <tr><td><strong>관절 암 7축 → TCP</strong> (인코더 46 + DH 23 + 유격 20 + 링크 휨 15 + 열 14 + 피벗 30 + 클램프 7)</td><td class="num">67 µm</td><td>저주파 계통 · 지배항</td></tr>
         <tr><td>r 스케일 정확도 (스팬 2000)</td><td class="num">45 µm</td><td>계통 · 보정 가능</td></tr>
         <tr><td>Z 스케일 정확도</td><td class="num">32 µm</td><td>계통 · 보정 가능</td></tr>
         <tr><td>r 레일 진직도</td><td class="num">40 µm</td><td>위치 함수 · LUT</td></tr>
@@ -837,13 +860,12 @@ pre.calc .no{color:var(--hot); font-weight:600}
         <tr><td>마스트 틸트 (IMU 보정 후 잔차)</td><td class="num">40 µm</td><td>저주파 계통</td></tr>
         <tr><td>축 직각도 잔차</td><td class="num">35 µm</td><td>계통</td></tr>
         <tr><td>열팽창 (보정 후 잔차, 강재 12 ppm/°C)</td><td class="num">25 µm</td><td>완속 변동</td></tr>
-        <tr><td>마이크로 스케일 (2축 RSS)</td><td class="num">7 µm</td><td>계통</td></tr>
         <tr><td>빔 처짐 (양단 강접, LUT 보정 후)</td><td class="num">5 µm</td><td>저주파 계통</td></tr>
       </tbody>
-      <tfoot><tr><td>RSS 합계</td><td class="num">≈ 0.12 mm</td><td>공표값 ±0.20 mm · REV 3 은 0.15</td></tr></tfoot>
+      <tfoot><tr><td>RSS 합계</td><td class="num">≈ 0.12 mm</td><td>공표값 ±0.20 mm · REV 4 0.123 → REV 5 0.119</td></tr></tfoot>
     </table>
   </div>
-  <p class="note" style="margin-top:18px"><strong>관절 암 항이 여전히 예산의 지배항</strong>이지만 118 → 74&nbsp;µm으로 내려갔고, 내부 구성도 뒤집혔다. REV 3에서는 조인트 유격(96&nbsp;µm)이 인코더(70)보다 컸는데, <strong>예압 앵귤러컨택트 카트리지</strong>가 유격을 22&nbsp;µm으로 눌러 이제 인코더(53)가 가장 크다. 축이 4에서 7로 늘어 오차원이 셋 더 생겼는데도 총합이 준 것은 <strong>레버가 절반이 되었기 때문</strong>이다 — 매크로가 반경을 내주는 구조에서 팔을 길게 만들 이유가 없다. <strong>유격은 캘리브레이션으로 지울 수 없으므로 예압은 여전히 필수</strong>이고, 새로 들어온 DH 동정 잔차 25&nbsp;µm은 반대로 <em>캘리브레이션으로만</em> 줄어드는 항이다. 인덱싱 마운트가 사라지면서 재현성 20&nbsp;µm 항도 함께 없어졌다. 매크로 축은 모두 직선이라 각도 증폭이 없다. 빔 처짐과 마스트 틸트는 r·Z 위치의 함수인 저주파 계통오차라 위빙 대역을 오염시키지 않고 LUT로 보정한다. 위빙 대역(사양 0.5~3&nbsp;Hz) 오차는 마이크로 스케일 ±3&nbsp;µm에 스테이지 변형 2&nbsp;µm — 여기까지가 REV 3의 ±5&nbsp;µm이었다. 그런데 이 항은 <strong>매크로와, REV 4부터는 팔과도 무관하지 않다</strong> — 마이크로가 걸러 낸 뒤에도 남는 관성 반력 0.58&nbsp;N이 구조 공진에서 Q배 증폭되므로, 이 예산은 <strong>수용 시험 3번이 지켜 주는 전제</strong> 위에 성립한다. 그 구조 응답을 넣으면 <strong>±13.6&nbsp;µm</strong>이 되고, 다만 <strong>이 숫자는 요구사항이 아니라 기구가 낸 값</strong>이다 — 실제 요구는 수용 시험 4번의 진폭 오차 ≤ 2&nbsp;%이고, 그것으로 역산한 기준은 <strong>확정 사양 0.5~3&nbsp;Hz에서 f_n ≥ 21&nbsp;Hz</strong>다. 계산상 <strong>팔을 직렬 항으로 넣은 뒤</strong> 면외 31.9&nbsp;Hz(+52&nbsp;%) · 면내 27.5&nbsp;Hz(+31&nbsp;%)로 통과한다. 위빙 대역 응답이 1.5/2.8 → <strong>9.1/13.1&nbsp;µm</strong>으로 여섯 배가 된 것이 위 ±13.6&nbsp;µm의 내역이고, ±3&nbsp;mm 진폭에서 0.45&nbsp;%라 요구 2&nbsp;% 안이다. 사양을 넘긴 5&nbsp;Hz 운봉이 나와도 여유는 남지만, REV 3이 적던 만큼은 아니다.</p>
+  <p class="note" style="margin-top:18px"><strong>관절 암 항이 여전히 예산의 지배항</strong>이지만 118 → 67&nbsp;µm으로 내려갔고, 내부 구성도 뒤집혔다. REV 3에서는 조인트 유격(96&nbsp;µm)이 인코더(70)보다 컸는데, <strong>예압 앵귤러컨택트 카트리지</strong>가 유격을 20&nbsp;µm으로 눌러 이제 인코더(46)가 가장 크다. 축이 4에서 7로 늘어 오차원이 셋 더 생겼는데도 총합이 준 것은 <strong>레버가 절반 아래가 되었기 때문</strong>이다 — 매크로가 반경을 내주는 구조에서 팔을 길게 만들 이유가 없다. <strong>유격은 캘리브레이션으로 지울 수 없으므로 예압은 여전히 필수</strong>이고, 새로 들어온 DH 동정 잔차 25&nbsp;µm은 반대로 <em>캘리브레이션으로만</em> 줄어드는 항이다. 인덱싱 마운트가 사라지면서 재현성 20&nbsp;µm 항이, REV 5에서 마이크로 스테이지가 사라지면서 스케일 7&nbsp;µm 항이 함께 없어졌다 — 다만 뒤엣것은 <strong>공짜가 아니다</strong>. 위빙 대역에서 그 자리를 팔의 인코더 단주기 오차와 예압 히스테리시스가 대신하고, 그 값은 위 표처럼 부품 사양으로 못 박히지 않는다. 매크로 축은 모두 직선이라 각도 증폭이 없다. 빔 처짐과 마스트 틸트는 r·Z 위치의 함수인 저주파 계통오차라 위빙 대역을 오염시키지 않고 LUT로 보정한다. 위빙 대역(사양 0.5~3&nbsp;Hz) 오차는 REV 3에서 마이크로 스케일 ±3&nbsp;µm에 스테이지 변형 2&nbsp;µm를 더한 ±5&nbsp;µm이었다. <strong>REV 5는 그 두 항을 팔의 계측 항 셋으로 바꾼다</strong> — 인코더 단주기 오차 8, 예압 히스테리시스 8.5, 런아웃 잔차 3&nbsp;µm. 그리고 이 항은 <strong>매크로와, 팔과도 무관하지 않다</strong> — 팔이 걸러 낸 뒤에도 남는 관성 반력 0.56&nbsp;N이 구조 공진에서 Q배 증폭되므로, 이 예산은 <strong>수용 시험 3번이 지켜 주는 전제</strong> 위에 성립한다. 그 구조 응답 9.7&nbsp;µm까지 넣으면 <strong>±15.5&nbsp;µm</strong>이 되고, 다만 <strong>이 숫자는 요구사항이 아니라 기구가 낸 값</strong>이다 — 실제 요구는 수용 시험 4번의 진폭 오차 ≤ 2&nbsp;%이고, 그것으로 역산한 기준은 <strong>확정 사양 0.5~3&nbsp;Hz에서 f_n ≥ 21&nbsp;Hz</strong>다. 계산상 <strong>팔을 직렬 항으로 넣은 뒤</strong> 면외 33.1&nbsp;Hz(+58&nbsp;%) · 면내 28.3&nbsp;Hz(+35&nbsp;%)로 통과한다. 위빙 대역 응답이 REV 3의 1.5/2.8에서 <strong>6.6/9.7&nbsp;µm</strong>이 된 것이 위 ±15.5&nbsp;µm의 마지막 항이고, ±3&nbsp;mm 진폭에서 0.52&nbsp;%라 요구 2&nbsp;% 안이다. 사양을 넘긴 5&nbsp;Hz 운봉이 나와도 여유는 남지만, REV 3이 적던 만큼은 아니다.</p>
 </section>
 
 <figure class="sheet"><div class="sheet-inner">
@@ -908,7 +930,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <rect class="acc fa" x="604" y="228" width="150" height="40"/>
     <text class="tn" x="679" y="253" text-anchor="middle">Z 스케일</text>
     <rect class="acc fa" x="604" y="280" width="150" height="40"/>
-    <text class="tn" x="679" y="305" text-anchor="middle">마이크로 스케일 ×2</text>
+    <text class="tn" x="679" y="305" text-anchor="middle">팔 인코더 ×7</text>
     <text class="ta" x="770" y="223">인코더 인클로저</text>
     <text class="tm" x="770" y="242">양압 퍼지</text>
     <text class="tm" x="770" y="258">흄 침입 차단</text>
@@ -995,7 +1017,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <text class="ta" x="822" y="344" text-anchor="middle">모재 1800 → 1200</text>
     <text class="tm" x="822" y="400" text-anchor="middle">리그 불변 · 픽스처만 하강</text>
   </svg></div>
-  <figcaption><b>위에서 내려오는 방식은 4G에서 모재가 마스트를 가로막아 원리적으로 불가하다.</b> 양단 지지는 기둥을 옮길 수 없으므로 해법은 둘이고, <strong>REV 4에서는 둘을 함께 쓴다</strong> — 모재 프레임을 1800에서 1200으로 낮추고, <strong>동시에 심을 테이블 밖으로 내민다</strong>. 프레임 하강만으로는 마스트가 여전히 판재에 막히고, 팔로만 우회하면 옆으로 275&nbsp;mm를 뻗어야 해서 중력 토크가 판정선을 넘는다(도면 O). 오버행 클램프를 더하면 마스트가 판재 옆으로 내려와 팔의 우회 오프셋이 350 → <strong>150&nbsp;mm</strong>가 되고, 토치 상향이라는 4G의 본질도 재캘리브레이션 면제도 그대로 유지된다. 모재 픽스처는 회전 클램프로 수평·수직 2자세 + 높이 3단(600 / 1000 / 1400)에 <strong>오버행 200&nbsp;mm 클램프</strong>가 추가된다.</figcaption>
+  <figcaption><b>위에서 내려오는 방식은 4G에서 모재가 마스트를 가로막아 원리적으로 불가하다.</b> 양단 지지는 기둥을 옮길 수 없으므로 해법은 둘이고, <strong>REV 4에서는 둘을 함께 쓴다</strong> — 모재 프레임을 1800에서 1200으로 낮추고, <strong>동시에 심을 테이블 밖으로 내민다</strong>. 프레임 하강만으로는 마스트가 여전히 판재에 막히고, 팔로만 우회하면 옆으로 275&nbsp;mm를 뻗어야 해서 중력 토크와 링크 휨이 함께 커진다(도면 O). 오버행 클램프를 더하면 마스트가 판재 옆으로 내려와 팔의 우회 오프셋이 350 → <strong>150&nbsp;mm</strong>가 되고, 토치 상향이라는 4G의 본질도 재캘리브레이션 면제도 그대로 유지된다. REV 5에서는 오버행 없이도 중력 판정선은 통과하지만(팁 17.6&nbsp;N) 여유가 12&nbsp;%뿐이라 오버행을 표준 세팅으로 둔다. 모재 픽스처는 회전 클램프로 수평·수직 2자세 + 높이 3단(600 / 1000 / 1400)에 <strong>오버행 200&nbsp;mm 클램프</strong>가 추가된다.</figcaption>
 </div></figure>
 
 <section>
@@ -1003,40 +1025,40 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>항목</th><th>사양</th><th>개략가</th></tr></thead>
-      <tbody><tr><td class="rowlab">기둥 ×2 · 빔 · 베이스 · 앵커 · 가새</td><td>φ150×t6 강관 H2200 ×2, 빔 φ150×t6 스팬 2400, 헌치 강접, 베이스 t20 + 앵커 M16 ×8, 면외 대각 가새 φ60×t4 ×4</td><td class="num">₩110만</td></tr><tr><td class="rowlab">트롤리 + r 가이드</td><td>프로파일 레일 2400 ×2 + 블록 4</td><td class="num">₩45만</td></tr><tr><td class="rowlab">Z 마스트 가이드</td><td>무씰 프로파일 레일 1500 ×2 + 블록 4 + 벨로즈 커버 (드래그 ≤1.2 N)</td><td class="num">₩40만</td></tr><tr><td class="rowlab">리니어 스케일 2ch</td><td>자성 스케일 r 2000 / Z 1100, 분해능 1 µm</td><td class="num">₩50만</td></tr><tr><td class="rowlab">에어 밸런서 + 공압</td><td>롤링 다이어프램 실린더, 정밀 레귤레이터, 필터·드라이어·배관</td><td class="num">₩115만</td></tr><tr><td class="rowlab">마이크로 스테이지</td><td>크로스롤러 XY ±30, 이동질량 ≤1.8 kg (실물 CO2 토치 직결) + 소형 스케일 2ch + 케이블 고정부 클램프</td><td class="num">₩95만</td></tr><tr><td class="rowlab">7축 관절 암 — 인코더</td><td>중공 링 인코더 ±10″ ×5 (J1~J4·J6, Ø62/Ø50) + ±20″ ×1 (J5) + ±30″ ×1 (J7), 리드헤드 180° 대향 2개</td><td class="num">₩370만</td></tr><tr><td class="rowlab">7축 관절 암 — 기구</td><td>예압 앵귤러컨택트 듀플렉스 ×7조(슬리브 길이차 0.0127), 카트리지 4사이즈, 듀얼 소켓 골격 ×3 (Al 7075 5축 가공), CFRP Ø85×t3 L175 · Ø75×t3 L185, 슬립링 ×3. <strong>카운터밸런스 없음</strong></td><td class="num">₩320만</td></tr><tr><td class="rowlab">캘리브레이션 아티팩트</td><td>기준구 세트 + 원뿔 소켓 — DH 다자세 동정용 (신규)</td><td class="num">₩60만</td></tr><tr><td class="rowlab">4G 스패터 실드</td><td>고정부 부착 2분할 판 + 토치 관통부, 양압 퍼지 연결</td><td class="num">₩15만</td></tr><tr><td class="rowlab">말단 · IMU · 전자</td><td>G10 절연 블록, 토치 클램프, ICM-42688-P, Teensy 4.1, 카운터 보드 11ch</td><td class="num">₩62만</td></tr><tr><td class="rowlab">모재 픽스처</td><td>회전 클램프, 수평·수직 2자세 + 높이 3단, <strong>4G 오버행 클램프 200</strong></td><td class="num">₩50만</td></tr><tr><td class="rowlab">인클로저 · 퍼지</td><td>스케일 커버, 양압 배관, 부트, 컨포멀 코팅</td><td class="num">₩25만</td></tr><tr><td class="rowlab">가공 · 용접 · 도장 · 예비</td><td>—</td><td class="num">₩70만</td></tr></tbody>
-      <tfoot><tr><td>합계</td><td>4축 관절 암(140만)을 7축 NAR Scribe Arm + 아티팩트(750만)로 교체 — 구조는 그대로인데 계측이 두 배가 된다. 토션 스프링 카운터밸런스는 <strong>₩0</strong>(표준판에서 ₩95만·부품 3점)</td><td class="num">₩1,427만</td></tr></tfoot>
+      <tbody><tr><td class="rowlab">기둥 ×2 · 빔 · 베이스 · 앵커 · 가새</td><td>φ150×t6 강관 H2200 ×2, 빔 φ150×t6 스팬 2400, 헌치 강접, 베이스 t20 + 앵커 M16 ×8, 면외 대각 가새 φ60×t4 ×4</td><td class="num">₩110만</td></tr><tr><td class="rowlab">트롤리 + r 가이드</td><td>프로파일 레일 2400 ×2 + 블록 4</td><td class="num">₩45만</td></tr><tr><td class="rowlab">Z 마스트 가이드</td><td>무씰 프로파일 레일 1500 ×2 + 블록 4 + 벨로즈 커버 (드래그 ≤1.2 N)</td><td class="num">₩40만</td></tr><tr><td class="rowlab">리니어 스케일 2ch</td><td>자성 스케일 r 2000 / Z 1100, 분해능 1 µm</td><td class="num">₩50만</td></tr><tr><td class="rowlab">에어 밸런서 + 공압</td><td>롤링 다이어프램 실린더, 정밀 레귤레이터, 필터·드라이어·배관</td><td class="num">₩115만</td></tr><tr><td class="rowlab">7축 관절 암 — 인코더</td><td>중공 링 인코더 ±10″ ×5 (J1~J4·J6, Ø62/Ø50) + ±20″ ×1 (J5) + ±30″ ×1 (J7), 리드헤드 180° 대향 2개</td><td class="num">₩370만</td></tr><tr><td class="rowlab">7축 관절 암 — 기구</td><td>예압 앵귤러컨택트 듀플렉스 ×7조(슬리브 길이차 0.0127), 카트리지 4사이즈, 듀얼 소켓 골격 ×3 (Al 7075 5축 가공), CFRP Ø85×t3 L175 · Ø75×t3 L185, 슬립링 ×3. <strong>카운터밸런스 없음</strong></td><td class="num">₩320만</td></tr><tr><td class="rowlab">캘리브레이션 아티팩트</td><td>기준구 세트 + 원뿔 소켓 — DH 다자세 동정용 (신규)</td><td class="num">₩60만</td></tr><tr><td class="rowlab">4G 스패터 실드</td><td>고정부 부착 1분할 판, 양압 퍼지 연결 — 지킬 것이 손목 카트리지 시일뿐이라 2분할·관통부가 없어졌다</td><td class="num">₩10만</td></tr><tr><td class="rowlab">말단 · IMU · 전자</td><td>G10 절연 블록, 토치 클램프, 전완 케이블 클램프, ICM-42688-P, Teensy 4.1, 카운터 보드 9ch</td><td class="num">₩58만</td></tr><tr><td class="rowlab">모재 픽스처</td><td>회전 클램프, 수평·수직 2자세 + 높이 3단, <strong>4G 오버행 클램프 200</strong></td><td class="num">₩50만</td></tr><tr><td class="rowlab">인클로저 · 퍼지</td><td>스케일 커버, 양압 배관, 부트, 컨포멀 코팅</td><td class="num">₩25만</td></tr><tr><td class="rowlab">가공 · 용접 · 도장 · 예비</td><td>—</td><td class="num">₩70만</td></tr></tbody>
+      <tfoot><tr><td>합계</td><td>4축 관절 암(140만)을 7축 NAR Scribe Arm + 아티팩트(750만)로 교체하고 마이크로 스테이지(95만)를 삭제 — 구조는 그대로인데 계측이 팔 하나로 모인다. 토션 스프링도 크로스롤러 스테이지도 <strong>₩0</strong></td><td class="num">₩1,323만</td></tr></tfoot>
     </table>
   </div>
-  <p class="note" style="margin-top:18px"><strong>₩807 → ₩1,427만.</strong> 늘어난 ₩620만은 전부 팔이고, 그 안에서도 인코더가 ₩370만이다. 표준판 §9가 “구조가 싸지고 계측이 비싸진다”고 쓴 것과 같은 이동인데, 여기서는 구조를 버리지 않고 계측만 얹으므로 <strong>구조·매크로 ₩677만 + 팔 ₩750만</strong>이 된다. 비교 대상은 둘이다 — 삼각대 표준판 단독이 ₩1,622만이고 상용 관절 암 구매(결정 근거 §6 A안)가 ₩7,000만~1.2억이다. 이 리그는 표준판보다 ₩200만 싸면서 심 2,000&nbsp;mm 주행과 직선축 계측을 함께 얻는다. 대신 절대 정확도는 표준판 107&nbsp;µm에 못 미치는 <strong>123&nbsp;µm</strong>인데, 늘어난 항이 팔이 아니라 r·Z 스케일과 마스트 틸트 — 즉 <em>매크로를 얻는 값</em>이다. <strong>토션 스프링을 뺀 것은 이 표에서 ₩95만짜리 한 줄이 사라진 것으로만 보이지만</strong>, 실제로 아낀 것은 수용 시험 7번의 밴드 전 구간 스윕과 J2 단일 관절 시제품의 절반이다.</p>
+  <p class="note" style="margin-top:18px"><strong>₩807 → ₩1,323만.</strong> 팔이 ₩750만 들어오고 마이크로 스테이지 ₩95만·실드 ₩5만·전자 ₩4만이 나가 순증 ₩516만이며, 팔 안에서도 인코더가 ₩370만이다. 표준판 §9가 “구조가 싸지고 계측이 비싸진다”고 쓴 것과 같은 이동인데, 여기서는 구조를 버리지 않고 계측만 얹으므로 <strong>구조·매크로 ₩573만 + 팔 ₩750만</strong>이 된다. <strong>계측이 팔 하나로 모인 것이 REV 5의 회계상 특징</strong>이다 — 위빙을 재던 스케일 2채널이 사라지고 그 일을 이미 값을 치른 인코더 일곱이 떠맡는다. 비교 대상은 둘이다 — 삼각대 표준판 단독이 ₩1,622만이고 상용 관절 암 구매(결정 근거 §6 A안)가 ₩7,000만~1.2억이다. 이 리그는 표준판보다 ₩300만 싸면서 심 2,000&nbsp;mm 주행과 직선축 계측을 함께 얻는다. 대신 절대 정확도는 표준판 107&nbsp;µm에 못 미치는 <strong>119&nbsp;µm</strong>인데, 늘어난 항이 팔이 아니라 r·Z 스케일과 마스트 틸트 — 즉 <em>매크로를 얻는 값</em>이다. <strong>토션 스프링과 마이크로 스테이지를 뺀 것은 이 표에서 두 줄이 사라진 것으로만 보이지만</strong>, 실제로 아낀 것은 수용 시험 7번의 밴드 전 구간 스윕, J2 단일 관절 시제품의 절반, 그리고 스테이지 선정·정렬·영점 교정이라는 <strong>월 1회 절차 하나</strong>다.</p>
 </section>
 
-<section><h2>캘리브레이션 절차</h2><ol class="steps"><li><span class="n">1</span><div class="b"><h3>빔 · 심 정렬</h3><p>빔의 r축과 모재 심이 평행하도록 픽스처를 정렬한다. r 양단에서 심까지의 거리를 다이얼 게이지로 재어 차이가 0.1&nbsp;mm 이내가 되게 맞춘다.</p></div><span class="crit">세팅마다</span></li><li><span class="n">2</span><div class="b"><h3>축 직각도</h3><p>r⊥Z, r⊥마이크로 Y. 그리드 5×3점 다점 측정 후 최소자승으로 직각도 오차를 뽑아 보정 행렬에 넣는다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">3</span><div class="b"><h3>스케일 계수</h3><p>게이지 블록 또는 기준 스케일 바로 r·Z 각각의 계수를 검정한다. 레이저 간섭계를 대여할 수 있으면 그쪽이 확실하다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">4</span><div class="b"><h3>빔 처짐 LUT</h3><p>r을 5점 이동시키며 다이얼 게이지로 말단 Z 처짐을 측정해 r의 함수로 표를 만든다. 양단 강접이라 값 자체가 작지만(≈5&nbsp;µm) 확인은 해 둔다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">5</span><div class="b"><h3>마스트 틸트 LUT</h3><p>토치 IMU로 r·Z 격자에서 틸트를 읽어 표를 만든다. IMU가 절대 틸트를 직접 재므로 별도 계측기가 필요 없다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">6</span><div class="b"><h3>온도 보정 계수</h3><p>기둥·빔 2점 온도를 로깅하며 기준 길이를 재측정해 스케일 계수의 온도 의존성을 구한다. 시연 전 30분 웜업을 절차에 넣는다.</p></div><span class="crit">계절별 재확인</span></li><li><span class="n">7</span><div class="b"><h3>마이크로 영점 · 스케일</h3><p>게이지 블록으로 두 축의 영점과 계수를 검정한다. 관절 암이 평면을 자동 정렬하므로 인덱싱 절차는 없다. <strong>위빙 진폭 정확도를 직접 결정하므로 가장 정성 들일 항목이다.</strong></p></div><span class="crit">월 1회</span></li><li><span class="n">8</span><div class="b"><h3>관절 영점 · 인코더 편심 보정</h3><p>각 관절을 전 범위로 돌리며 인코더 1회전당 오차의 1차·2차 하모닉을 뽑아 편심을 보정한다. 링 인코더 오차의 지배 성분이 편심이라 <strong>이것만으로 등급 한 단계 값을 번다</strong> — ±10″ 등급으로 끝낸 이 팔에서는 선택이 아니다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">9</span><div class="b"><h3>TCP 피벗 + 관절 암 DH 7축 + IMU 오프셋</h3><p>기준구 또는 원뿔 소켓에 TCP를 고정한 채 팔의 자세를 <strong>30~50가지</strong>로 바꿔 가며 인코더를 기록하고, 링크 길이·영점·축 비틀림·직각도를 최소자승으로 동정한다. 같은 데이터에서 피벗 캘리브레이션으로 TCP 오프셋과 IMU↔토치 회전 오프셋이 함께 나온다. <strong>축이 4에서 7로 늘며 동정 파라미터가 두 배가 됐고, 오차 예산의 25&nbsp;µm 항이 곧 이 동정의 품질이다.</strong></p></div><span class="crit">토치 교체 시</span></li><li><span class="n">10</span><div class="b"><h3>자중 휨 LUT</h3><p>토치를 단 상태에서 J2·J4 각도 격자마다 기준구 위치를 재측정해 자세의 함수로 휨 표를 만든다. <strong>스프링이 없으므로 이 표가 REV 3보다 중요해졌다</strong> — 보상 잔여가 아니라 자중 그대로가 링크를 휘고, 대신 그 휨은 자세의 결정론적 함수라 표로 지워진다. 지워지지 않는 것은 케이블 드래그뿐이다.</p></div><span class="crit">토치 교체 시</span></li></ol></section>
+<section><h2>캘리브레이션 절차</h2><ol class="steps"><li><span class="n">1</span><div class="b"><h3>빔 · 심 정렬</h3><p>빔의 r축과 모재 심이 평행하도록 픽스처를 정렬한다. r 양단에서 심까지의 거리를 다이얼 게이지로 재어 차이가 0.1&nbsp;mm 이내가 되게 맞춘다.</p></div><span class="crit">세팅마다</span></li><li><span class="n">2</span><div class="b"><h3>축 직각도</h3><p>r⊥Z, r⊥마이크로 Y. 그리드 5×3점 다점 측정 후 최소자승으로 직각도 오차를 뽑아 보정 행렬에 넣는다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">3</span><div class="b"><h3>스케일 계수</h3><p>게이지 블록 또는 기준 스케일 바로 r·Z 각각의 계수를 검정한다. 레이저 간섭계를 대여할 수 있으면 그쪽이 확실하다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">4</span><div class="b"><h3>빔 처짐 LUT</h3><p>r을 5점 이동시키며 다이얼 게이지로 말단 Z 처짐을 측정해 r의 함수로 표를 만든다. 양단 강접이라 값 자체가 작지만(≈5&nbsp;µm) 확인은 해 둔다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">5</span><div class="b"><h3>마스트 틸트 LUT</h3><p>토치 IMU로 r·Z 격자에서 틸트를 읽어 표를 만든다. IMU가 절대 틸트를 직접 재므로 별도 계측기가 필요 없다.</p></div><span class="crit">제작 시 1회</span></li><li><span class="n">6</span><div class="b"><h3>온도 보정 계수</h3><p>기둥·빔 2점 온도를 로깅하며 기준 길이를 재측정해 스케일 계수의 온도 의존성을 구한다. 시연 전 30분 웜업을 절차에 넣는다.</p></div><span class="crit">계절별 재확인</span></li><li><span class="n">7</span><div class="b"><h3>관절 영점 · 인코더 편심 보정</h3><p>각 관절을 전 범위로 돌리며 인코더 1회전당 오차의 1차·2차 하모닉을 뽑아 편심을 보정한다. 링 인코더 오차의 지배 성분이 편심이라 <strong>이것만으로 등급 한 단계 값을 번다</strong> — ±10″ 등급으로 끝낸 이 팔에서는 선택이 아니다. <strong>REV 5부터는 위빙 진폭도 이 인코더가 재므로, 편심 보정 후 남는 단주기 오차가 곧 위빙 대역 예산의 8&nbsp;µm 항이다.</strong></p></div><span class="crit">제작 시 1회</span></li><li><span class="n">8</span><div class="b"><h3>TCP 피벗 + 관절 암 DH 7축 + IMU 오프셋</h3><p>기준구 또는 원뿔 소켓에 TCP를 고정한 채 팔의 자세를 <strong>30~50가지</strong>로 바꿔 가며 인코더를 기록하고, 링크 길이·영점·축 비틀림·직각도를 최소자승으로 동정한다. 같은 데이터에서 피벗 캘리브레이션으로 TCP 오프셋과 IMU↔토치 회전 오프셋이 함께 나온다. <strong>축이 4에서 7로 늘며 동정 파라미터가 두 배가 됐고, 오차 예산의 23&nbsp;µm 항이 곧 이 동정의 품질이다.</strong></p></div><span class="crit">토치 교체 시</span></li><li><span class="n">9</span><div class="b"><h3>자중 휨 LUT</h3><p>토치를 단 상태에서 J2·J4 각도 격자마다 기준구 위치를 재측정해 자세의 함수로 휨 표를 만든다. <strong>스프링이 없으므로 이 표가 REV 3보다 중요해졌다</strong> — 보상 잔여가 아니라 자중 그대로가 링크를 휘고, 대신 그 휨은 자세의 결정론적 함수라 표로 지워진다. 지워지지 않는 것은 케이블 드래그뿐이다.</p></div><span class="crit">토치 교체 시</span></li></ol></section>
 
 <section>
   <h2>수용 시험</h2>
   <div class="tbl-wrap"><table>
     <thead><tr><th>#</th><th>항목</th><th>방법</th><th>합격 기준</th></tr></thead>
-    <tbody><tr><td class="num">1</td><td class="rowlab">반복도</td><td>고정 기준점 20회 터치</td><td class="num">σ ≤ 0.05 mm</td></tr><tr><td class="num">2</td><td class="rowlab">절대 정확도</td><td>기준 스케일 바 2점 거리</td><td class="num">오차 ≤ 0.20 mm</td></tr><tr><td class="num">3</td><td class="rowlab">1차 공진 · 정적 강성</td><td>임팩트 해머 가진 + 토치 IMU 가속도 FFT로 f_n과 Q를, 푸시풀 게이지 + 다이얼로 k를 잰다. <strong>면내·면외 두 방향 모두, Z를 완전히 신장하고 팔을 붙인 상태에서</strong>. 가진점과 측정점은 <strong>TCP</strong>다 — 프레임만 때리면 팔의 직렬 항이 빠진다. 기준 f_n은 확정한 위빙 사양(0.5~3 Hz)에서 역산했다 — <code>weave_params.extract()</code> 기준</td><td class="num">f_n ≥ 21 Hz<br>k ≥ 250 N/mm (케이블 10 N)<br>(계산 31.9 / 27.5 Hz<br>k 394 / 370)</td></tr><tr><td class="num">4</td><td class="rowlab">위빙 재현</td><td>리니어 스테이지로 1·2·3 Hz × 진폭 2·3·5 mm 주입 후 <code>weave_params.extract()</code>로 되뽑기</td><td class="num">진폭 오차 ≤ 2 %</td></tr><tr><td class="num">4b</td><td class="rowlab">위빙 평면 자동 정렬</td><td>2G·3G 세팅에서 <strong>수직 성분을 포함한 삼각 위빙</strong>을 주입해 되뽑기. 관절 암이 평면을 따라 도는지 확인</td><td class="num">수직 성분 누락 0</td></tr><tr><td class="num">4d</td><td class="rowlab">특이점 회피</td><td>1G(하향) → 2G·3G(수평) → 4G(상향)로 자세를 연속 전환하며 관절 암 <strong>7축</strong> 야코비안 조건수 기록. 여유 1축의 영공간 이동으로 조건수를 낮추는 자세도 함께 탐색한다</td><td class="num">조건수 ≤ 20<br>전 구간 연속</td></tr><tr><td class="num">4c</td><td class="rowlab">투트랙 일치도</td><td>관절 암 인코더 자세와 IMU 자세를 동시 기록해 차이 추이 확인</td><td class="num">RMS ≤ 0.3°<br>드리프트 없음</td></tr><tr><td class="num">5</td><td class="rowlab">TCP 마찰</td><td>푸시풀 게이지. 진행은 <strong>Z 방향(3G 조건)</strong>으로 잰다</td><td class="num">위빙 ≤ 0.15 N<br>Z 진행 ≤ 2 N</td></tr><tr><td class="num">6</td><td class="rowlab">간섭 검증</td><td>동일 시연을 리그 부착/미부착으로 수행. IMU 가속도 스펙트럼 + <strong>심 위치별 진행속도 프로파일</strong> 비교</td><td class="num">고조파 분포 유지<br>속도 드리프트 ≤ 5 %</td></tr><tr style="background:var(--accent-soft)"><td class="num">7</td><td class="rowlab">중력 잔여력 — 스프링 없음</td><td><strong>신규.</strong> 1G·2G·3G·4G 네 자세에서 팁에 걸리는 힘을 푸시풀 게이지로 측정하고, 4G는 <strong>오버행 클램프 유/무</strong>를 모두 잰다. 표준판 수용 시험 7번과 같은 절차·같은 판정선을 쓰되 <strong>보상 밴드 스윕이 없다</strong> — 스프링이 없으므로 훑을 밴드가 없다</td><td class="num">잔여력 ≤ 20 N<br>전 자세<br>(계산 2.0 / 7.7 / 7.7 / 14.9 N)<br>오버행 무: 29.3 — 미달 확인</td></tr><tr><td class="num">8</td><td class="rowlab">말단 스택 총질량</td><td><strong>신규.</strong> 마이크로 스테이지를 실물로 달고 J2 기준 하류 질량과 무게중심을 저울·모멘트로 검증한다. 도면 O의 장부가 성립하는지의 유일한 실측</td><td class="num">하류 ≤ 7.0 kg<br>CoM ≤ 400 mm<br>(장부 6.52 / 377)</td></tr></tbody>
+    <tbody><tr><td class="num">1</td><td class="rowlab">반복도</td><td>고정 기준점 20회 터치</td><td class="num">σ ≤ 0.05 mm</td></tr><tr><td class="num">2</td><td class="rowlab">절대 정확도</td><td>기준 스케일 바 2점 거리</td><td class="num">오차 ≤ 0.20 mm</td></tr><tr><td class="num">3</td><td class="rowlab">1차 공진 · 정적 강성</td><td>임팩트 해머 가진 + 토치 IMU 가속도 FFT로 f_n과 Q를, 푸시풀 게이지 + 다이얼로 k를 잰다. <strong>면내·면외 두 방향 모두, Z를 완전히 신장하고 팔을 붙인 상태에서</strong>. 가진점과 측정점은 <strong>TCP</strong>다 — 프레임만 때리면 팔의 직렬 항이 빠진다. 기준 f_n은 확정한 위빙 사양(0.5~3 Hz)에서 역산했다 — <code>weave_params.extract()</code> 기준</td><td class="num">f_n ≥ 21 Hz<br>k ≥ 250 N/mm (케이블 10 N)<br>(계산 33.1 / 28.3 Hz<br>k 489 / 452)</td></tr><tr style="background:var(--accent-soft)"><td class="num">4</td><td class="rowlab">위빙 재현</td><td>외부 리니어 스테이지로 TCP를 잡고 1·2·3 Hz × 진폭 2·3·5 mm를 주입한 뒤 <strong>팔의 인코더 7채널만으로</strong> <code>weave_params.extract()</code>로 되뽑기. <strong>REV 5에서 이 시험의 성격이 바뀌었다</strong> — 마이크로 스케일이 재던 것을 585&nbsp;mm 레버 끝의 인코더가 재므로, 이 항목이 곧 마이크로 스테이지 삭제의 가부 판정이다</td><td class="num">진폭 오차 ≤ 2 %<br>(계산 0.52 %)<br><strong>미달 시 §재검토</strong></td></tr><tr><td class="num">4b</td><td class="rowlab">위빙 3D 성분 계측</td><td>2G·3G 세팅에서 <strong>수직 성분을 포함한 삼각 위빙</strong>과 전후 성분을 포함한 휘핑을 주입해 되뽑기. 평면 스테이지가 없어졌으므로 <em>정렬</em>이 아니라 세 성분의 <em>진폭비</em>가 판정 대상이다</td><td class="num">성분 누락 0<br>진폭비 오차 ≤ 5 %</td></tr><tr><td class="num">4d</td><td class="rowlab">특이점 회피</td><td>1G(하향) → 2G·3G(수평) → 4G(상향)로 자세를 연속 전환하며 관절 암 <strong>7축</strong> 야코비안 조건수 기록. 여유 1축의 영공간 이동으로 조건수를 낮추는 자세도 함께 탐색한다</td><td class="num">조건수 ≤ 20<br>전 구간 연속</td></tr><tr><td class="num">4c</td><td class="rowlab">투트랙 일치도</td><td>관절 암 인코더 자세와 IMU 자세를 동시 기록해 차이 추이 확인</td><td class="num">RMS ≤ 0.3°<br>드리프트 없음</td></tr><tr><td class="num">5</td><td class="rowlab">TCP 마찰</td><td>푸시풀 게이지. 진행은 <strong>Z 방향(3G 조건)</strong>으로, 위빙은 <strong>TCP를 ±3&nbsp;mm 왕복</strong>시켜 잰다. <strong>REV 5에서 위빙 마찰의 출처가 씰 없는 크로스롤러(0.05&nbsp;N)에서 예압 카트리지의 관절 마찰로 바뀌었다</strong> — 관절 3~4개가 참여하므로 팁 환산이 커진다</td><td class="num">위빙 ≤ 0.25 N<br>Z 진행 ≤ 2 N<br>(추정 0.10~0.25,<br><strong>실측 전 미확정</strong>)</td></tr><tr><td class="num">6</td><td class="rowlab">간섭 검증</td><td>동일 시연을 리그 부착/미부착으로 수행. IMU 가속도 스펙트럼 + <strong>심 위치별 진행속도 프로파일</strong> 비교</td><td class="num">고조파 분포 유지<br>속도 드리프트 ≤ 5 %</td></tr><tr style="background:var(--accent-soft)"><td class="num">7</td><td class="rowlab">중력 잔여력 — 스프링 없음</td><td><strong>신규.</strong> 1G·2G·3G·4G 네 자세에서 팁에 걸리는 힘을 푸시풀 게이지로 측정하고, 4G는 <strong>오버행 클램프 유/무</strong>를 모두 잰다. 표준판 수용 시험 7번과 같은 절차·같은 판정선을 쓰되 <strong>보상 밴드 스윕이 없다</strong> — 스프링이 없으므로 훑을 밴드가 없다</td><td class="num">잔여력 ≤ 20 N<br>전 자세<br>(계산 1.3 / 2.8 / 2.8 / 8.2 N)<br>오버행 무: 17.6 — 여유 12 %</td></tr><tr><td class="num">8</td><td class="rowlab">말단 스택 총질량</td><td>J2 기준 하류 질량과 무게중심을 저울·모멘트로 검증한다. 도면 O의 장부가 성립하는지의 유일한 실측이고, REV 5에서는 <strong>카트리지 질량이 장부대로 나왔는가</strong>만 남는다</td><td class="num">하류 ≤ 5.0 kg<br>CoM ≤ 340 mm<br>(장부 4.47 / 316)</td></tr></tbody>
   </table></div>
 </section>
 
 <section class="warn">
   <span class="k">3번이 미달하면</span>
-  <h2>공진은 마이크로 스테이지로 우회할 수 없다</h2>
-  <p>구조가 흔들리면 레일도 함께 흔들리는데 매크로 스케일은 그 변위를 읽지 못한다. 계측되지 않는 오차로 남으므로 후처리로도 지울 수 없다. <strong>마이크로 스테이지가 위빙 하중을 14배 줄이지만 0으로 만들지는 못하고</strong>, 남은 관성 반력이 f_n에서 Q배 증폭되기 때문이다. REV 4에서는 <strong>관절 암도 그 경로에 들어와 있다</strong> — TCP 정적 강성 394&nbsp;N/mm 중 팔이 481, 프레임이 2,171이므로 <strong>컴플라이언스의 82&nbsp;%가 팔에 있다</strong>. 그래서 대응 순서가 바뀐다. 미달이면 <strong>먼저 이동질량부터 줄인다</strong> — 응답이 이동질량에 정비례하므로 케이블을 고정부로 옮기는 것만으로 30&nbsp;% 가 빠진다. 그다음이 <strong>팔</strong>이다 — ① 카트리지 예압 상향, ② 튜브 Ø85/Ø75 → Ø90/Ø80 확대(k₂ 481 → 581), ③ L4 축소. 구조 쪽 미달은 거의 항상 <strong>면외 방향</strong>이며, 순서는 <strong>④ 가새 체결 재조임 → ⑤ 가새 단면 φ60→φ76 확대 → ⑥ 앵커 추가 → ⑦ 빔-기둥 접합을 핀에서 강접으로 교정</strong>이다. 팔이 앞에 오는 이유는 컴플라이언스 분담이 그렇기 때문이고, 가새를 아무리 조여도 팔이 481&nbsp;N/mm면 계통은 394를 못 넘는다. 각 단계 후 3번을 재시험한다. 4번(위빙 재현)은 3번을 통과한 뒤에 의미가 있으므로 순서를 바꾸지 않는다.</p>
+  <h2>공진은 계측으로 우회할 수 없다</h2>
+  <p>구조가 흔들리면 레일도 함께 흔들리는데 매크로 스케일은 그 변위를 읽지 못한다. 계측되지 않는 오차로 남으므로 후처리로도 지울 수 없다. <strong>팔의 원위부가 위빙 하중을 14배 줄이지만 0으로 만들지는 못하고</strong>, 남은 관성 반력이 f_n에서 Q배 증폭되기 때문이다. REV 4부터는 <strong>관절 암 자체가 그 경로에 들어와 있다</strong> — TCP 정적 강성 489&nbsp;N/mm 중 팔이 632, 프레임이 2,171이므로 <strong>컴플라이언스의 77&nbsp;%가 팔에 있다</strong>. 그래서 대응 순서가 바뀐다. 미달이면 <strong>먼저 등가 이동질량부터 줄인다</strong> — 응답이 그것에 정비례하므로 케이블을 전완으로 옮기고 토치 클램프를 짧게 잡는 것만으로 20&nbsp;% 가 빠진다. 그다음이 <strong>팔</strong>이다 — ① 카트리지 예압 상향, ② 튜브 Ø85/Ø75 → Ø90/Ø80 확대(k₂ 632 → 761), ③ L4 축소. 구조 쪽 미달은 거의 항상 <strong>면외 방향</strong>이며, 순서는 <strong>④ 가새 체결 재조임 → ⑤ 가새 단면 φ60→φ76 확대 → ⑥ 앵커 추가 → ⑦ 빔-기둥 접합을 핀에서 강접으로 교정</strong>이다. 팔이 앞에 오는 이유는 컴플라이언스 분담이 그렇기 때문이고, 가새를 아무리 조여도 팔이 632&nbsp;N/mm면 계통은 489를 못 넘는다. 각 단계 후 3번을 재시험한다. 4번(위빙 재현)은 3번을 통과한 뒤에 의미가 있으므로 순서를 바꾸지 않는다.</p>
 </section>
 
 <section class="prose">
   <h2>후속 소프트웨어 인터페이스</h2>
   <p>이번 범위는 기구 설계까지지만, 나중 캡처 패키지가 막히지 않도록 계약만 고정해 둔다.</p>
   <ul style="font-size:14.5px; line-height:1.7; padding-left:20px">
-    <li>인코더 <strong>11채널</strong>(r · Z · 마이크로 2 · 관절 암 7) → RS-422 차동 → 카운터 보드 → USB. 롤 축 셋(J3·J5·J7)은 슬립링을 지나므로 <strong>차동쌍을 슬립링 인접 링에 배치</strong>한다</li>
+    <li>인코더 <strong>9채널</strong>(r · Z · 관절 암 7) → RS-422 차동 → 카운터 보드 → USB. 롤 축 셋(J3·J5·J7)은 슬립링을 지나므로 <strong>차동쌍을 슬립링 인접 링에 배치</strong>한다</li>
     <li>IMU → Teensy 4.1, SPI 1 kHz, 하드웨어 타임스탬프 첨부</li>
     <li>전 채널 공통 타임스탬프, 지터 &lt; 100 µs</li>
     <li>EMI: 차동 전송 + 페라이트 + 옵토 아이솔레이션 (TIG HF 아크 스타트 대비)</li>
-    <li>출력 계약: TCP pose = r + Z + 마이크로 2축 + <strong>관절 암 7축(IMU 융합)</strong> → <strong>스키마 v1 CSV</strong> (<code>frames.reference: workpiece</code>, <code>source: human_demo</code>)</li>
+    <li>출력 계약: TCP pose = r + Z + <strong>관절 암 7축(IMU 융합)</strong> → <strong>스키마 v1 CSV</strong> (<code>frames.reference: workpiece</code>, <code>source: human_demo</code>)</li>
   </ul>
-  <p style="margin-top:14px">스키마 v1이 캡처↔학습↔재생의 유일한 계약이므로, 리그를 이렇게 바꿔도 DMP 학습·재생·평가 코드는 한 줄도 바뀌지 않는다.</p>
+  <p style="margin-top:14px">스키마 v1이 캡처↔학습↔재생의 유일한 계약이므로, 리그를 이렇게 바꿔도 DMP 학습·재생·평가 코드는 한 줄도 바뀌지 않는다. <strong>REV 5에서 위빙이 별도 채널에서 순기구학 안으로 들어간 것도 계약 바깥의 변화다</strong> — 캡처 패키지 입장에서는 마이크로 2채널을 더하던 자리가 없어지고 FK 한 번으로 끝난다.</p>
 </section>
 
 <section class="prose">
@@ -1151,7 +1173,7 @@ pre.calc .no{color:var(--hot); font-weight:600}
       <tr><td class="rowlab">SCARA 3-DoF</td><td class="num">1G ◎ / 2G·3G △<br>4G ✕</td>
           <td>기각 — 수직 모재가 팔의 작업 평면을 자르고, 3G 위빙의 수직 성분이 Z축 마찰 0.5~2 N에 직접 걸린다.</td></tr>
       <tr><td class="rowlab">하단 기립 다관절<br><small style="color:var(--muted);font-weight:400">“바닥에서 뱀처럼 올라오는 형태”</small></td><td class="num">f_n 8~12 Hz</td>
-          <td>기각 — 위빙 고조파와 간섭. 조인트 인코더는 <em>관절 각도</em>를 읽지 <em>링크 휨</em>을 못 읽으므로 마이크로 스테이지로 우회할 수 없다. 이 검토가 <strong>“계측되지 않는 변형을 만들지 않는다”</strong>는 판단 기준을 세웠고, 이후 공진·유격 항목이 모두 같은 기준으로 걸러졌다.</td></tr>
+          <td>기각 — 위빙 고조파와 간섭. 조인트 인코더는 <em>관절 각도</em>를 읽지 <em>링크 휨</em>을 못 읽으므로 계측을 더 붙여서 우회할 수 없다. 이 검토가 <strong>“계측되지 않는 변형을 만들지 않는다”</strong>는 판단 기준을 세웠고, 이후 공진·유격 항목이 모두 같은 기준으로 걸러졌다.</td></tr>
       <tr><td class="rowlab">알루미늄 T슬롯 포털</td><td class="num">f_n 2.8 Hz</td>
           <td>기각 — 볼트 조인트 컴플라이언스. <strong>토폴로지가 아니라 재질 문제였는데 토폴로지를 버리는 오판을 했고, 그 탓에 한동안 지브로 우회했다.</strong></td></tr>
       <tr><td class="rowlab">자립 지브<br><small style="color:var(--muted);font-weight:400">외팔 기둥 + 외팔 붐</small></td><td class="num">f_n 18.3 Hz<br>전도 224 N·m</td>
@@ -1172,8 +1194,8 @@ pre.calc .no{color:var(--hot); font-weight:600}
       <tr><td class="rowlab">픽스처를 돌려 3G를 2G처럼</td><td>기각 — 중력 방향이 바뀌어 3G가 아니게 된다. <strong>흘러내리는 용융지와 싸우는 것이 3G 위빙의 본질</strong>인데 눕히면 다른 동작이 된다.</td></tr>
       <tr><td class="rowlab">4G 기둥 이설</td><td>기각 — 양단 지지는 기둥을 옮길 수 없다.</td></tr>
       <tr style="background:var(--accent-soft)"><td class="rowlab">4G 모재 프레임 하강</td><td><strong>채택</strong> — 1800 → 1200. 리그 불변이라 재캘리브레이션이 필요 없다.</td></tr>
-      <tr><td class="rowlab">4G 오프셋 350을 팔로만 낸다</td><td>기각 — 7축으로 기구적으로는 가능하지만 하류 무게중심이 J2에서 295&nbsp;mm 옆으로 나가 팁 잔여가 29.3&nbsp;N이 된다. <strong>스프링 없는 설계가 여기서 깨진다</strong>(도면 O).</td></tr>
-      <tr style="background:var(--accent-soft)"><td class="rowlab">4G 모재 오버행 클램프</td><td><strong>채택</strong> — 심을 테이블 밖 200&nbsp;mm로 내밀면 마스트가 판재 옆으로 내려와 팔의 우회 오프셋이 350 → 150&nbsp;mm가 된다. ₩5만짜리 클램프가 ₩95만짜리 스프링을 대신한다.</td></tr>
+      <tr><td class="rowlab">4G 오프셋 350을 팔로만 낸다</td><td>조건부 — 7축으로 기구적으로 가능하고, REV 5에서는 팁 잔여 17.6&nbsp;N으로 판정선 안이다. 다만 여유 12&nbsp;%에 링크 휨이 커지므로 <strong>표준 세팅으로 삼지 않는다</strong>(도면 O). REV 4에서는 29.3&nbsp;N으로 미달이었다.</td></tr>
+      <tr style="background:var(--accent-soft)"><td class="rowlab">4G 모재 오버행 클램프</td><td><strong>채택</strong> — 심을 테이블 밖 200&nbsp;mm로 내밀면 마스트가 판재 옆으로 내려와 팔의 우회 오프셋이 350 → 150&nbsp;mm가 된다. ₩5만짜리 클램프가 ₩95만짜리 스프링을 대신한다. REV 5에서 필수 → 표준 세팅으로 완화됐다.</td></tr>
     </tbody>
   </table></div>
 
@@ -1181,13 +1203,25 @@ pre.calc .no{color:var(--hot); font-weight:600}
   <div class="tbl-wrap"><table>
     <thead><tr><th>검토안</th><th>핵심 수치</th><th>판정</th></tr></thead>
     <tbody>
-      <tr><td class="rowlab">힌지 안 머신드 코일 토션 스프링</td><td class="num">잔여 ±16.8 N<br>부품 3점 · ₩95만</td><td>기각 — 표준판(삼각대)의 답이다. 그쪽은 J2에 62.8&nbsp;N·m이 상시로 걸려 선택지가 없었지만, <strong>여기서는 보상 없는 잔여가 스프링을 넣은 표준판보다 이미 작다</strong>(14.9 &lt; 16.8&nbsp;N). 넣으면 잔여를 <em>키우는</em> 방향이다.</td></tr>
+      <tr><td class="rowlab">힌지 안 머신드 코일 토션 스프링</td><td class="num">잔여 ±16.8 N<br>부품 3점 · ₩95만</td><td>기각 — 표준판(삼각대)의 답이다. 그쪽은 J2에 62.8&nbsp;N·m이 상시로 걸려 선택지가 없었지만, <strong>여기서는 보상 없는 잔여가 스프링을 넣은 표준판보다 이미 작다</strong>(8.2 &lt; 16.8&nbsp;N). 넣으면 잔여를 <em>키우는</em> 방향이다.</td></tr>
       <tr><td class="rowlab">무영장력 코일 + 시브 암</td><td class="num">잔여 0.3~1.5 N<br>팔 폭 165 mm</td><td>기각 — 잔여는 가장 좋지만 축 뒤로 148&nbsp;mm 뻗은 시브 암이 팔을 따라 휘둘린다. 4G에서 모재 밑으로 들어갈 단면이 아니고, 관성이 늘어 위빙 반력 경로가 나빠진다.</td></tr>
       <tr><td class="rowlab">J2 축 뒤 카운터웨이트</td><td class="num">+4.9 kg<br>매단 하중 21 kg</td><td>기각 — 토크는 지우지만 <strong>질량을 두 배로 만든다</strong>. 밸런서가 무게는 받아도 관성은 못 받으므로 진행 조작감이 나빠지고, 팔 자체의 공진(57.4&nbsp;Hz)이 내려간다.</td></tr>
       <tr><td class="rowlab">J2·J4 마찰 브레이크</td><td class="num">유지력 무한<br>마찰 3~8 N</td><td>기각 — “계측되지 않는 변형을 만들지 않는다”와 같은 계열의 위반이다. 마찰은 손에 걸리는 힘의 <em>이력</em>을 만들고, LfD에서 위치와 상관된 힘은 데이터에 각인된다(B의 핀 링크 체인 기각 사유 2와 동일).</td></tr>
-      <tr style="background:var(--accent-soft)"><td class="rowlab">아무것도 넣지 않는다</td><td class="num">잔여 2.0~14.9 N<br>₩0 · 부품 0점</td><td><strong>채택</strong> — 매크로가 반경을 내주므로 팔이 수평으로 뻗지 않는다는 <em>배치</em>가 보상을 대신한다. 조건은 둘이다 — 4G 오버행 클램프(C 참조)와 말단 스택 총질량 ≤7.0&nbsp;kg(수용 시험 8번).</td></tr>
+      <tr style="background:var(--accent-soft)"><td class="rowlab">아무것도 넣지 않는다</td><td class="num">잔여 1.3~8.2 N<br>₩0 · 부품 0점</td><td><strong>채택</strong> — 매크로가 반경을 내주므로 팔이 수평으로 뻗지 않는다는 <em>배치</em>가 보상을 대신한다. REV 5에서 마이크로 스테이지 2.05&nbsp;kg까지 빠지면서 조건이 하나로 줄었다 — 하류 총질량 ≤5.0&nbsp;kg(수용 시험 8번). 4G 오버행은 이제 여유를 넓히는 <em>권장</em>이다.</td></tr>
     </tbody>
   </table></div>
+
+  <h3 style="margin:26px 0 12px">E. 위빙을 무엇으로 재는가</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>검토안</th><th>핵심 수치</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td class="rowlab">마이크로 2축 크로스롤러 + 스케일 <span class="num">(REV 3·4)</span></td><td class="num">스케일 ±3 µm<br>이동질량 1.8 kg<br>₩95만</td><td>기각 — 계측 자체는 가장 좋다(위빙 대역 ±5&nbsp;µm). 그런데 <strong>같은 일을 이미 팔이 한다</strong>. 스테이지의 존재 이유는 위빙 관성을 매크로에서 떼어내는 것이었는데, 팔 원위부의 등가 이동질량이 1.74&nbsp;kg으로 스테이지의 1.8&nbsp;kg과 사실상 같아 그 기능이 중복이다. 그러면서 하류 모멘트의 39&nbsp;%, L4의 60&nbsp;mm, 4G 스패터 실드의 존재 이유, 월 1회 영점 절차를 함께 끌고 온다.</td></tr>
+      <tr><td class="rowlab">마이크로 1축(위빙축만)으로 축소</td><td class="num">₩55만<br>이동질량 1.2 kg</td><td>기각 — 절반만 남기면 <strong>위빙 평면 정렬 문제가 되살아난다</strong>. 2축이었기에 평면이 따라 돌았고, 1축은 방향을 고정한다. 삼각 위빙의 수직 성분이 그 축을 벗어나는 순간 계측에서 빠진다.</td></tr>
+      <tr><td class="rowlab">위빙만 IMU 적분으로</td><td class="num">드리프트 무한</td><td>기각 — 위치를 가속도 이중적분으로 얻지 않는다는 것이 이 프로젝트의 처음부터의 원칙이다. IMU는 자세 제2트랙이지 위치 트랙이 아니다.</td></tr>
+      <tr style="background:var(--accent-soft)"><td class="rowlab">팔의 인코더 7채널이 직접 잰다</td><td class="num">위빙 대역 ±15.5 µm<br>0.52 % · 허용 2 %<br>₩0 · 부품 0점</td><td><strong>채택</strong> — 표준판(<a href="arm_design.html">arm_design.html</a>) REV 2가 같은 이유로 같은 결정을 했다. 얻는 것은 부품 삭제만이 아니라 <strong>계측 체인의 단일화</strong>다 — TCP 6자유도가 한 순기구학에서 나오고, 정렬할 평면도 합칠 좌표계도 없다. 잃는 것은 <strong>여유</strong>다: 허용 2&nbsp;% 대비 3.1 → 2.4배.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose" style="margin-top:16px"><strong>이 표에서 유일하게 정직하지 못할 수 있는 칸은 채택안의 “±15.5&nbsp;µm”이다.</strong> 마이크로 스케일의 ±3&nbsp;µm은 부품 사양서에 적힌 값이지만, 팔의 15.5&nbsp;µm은 <em>인코더 단주기 오차 8 + 예압 히스테리시스 8.5 + 런아웃 잔차 3 + 구조 응답 9.7</em>의 RSS이고 이 중 <strong>가운데 둘은 데이터시트에 없다</strong> — 조립 품질과 예압량이 정한다. 그래서 수용 시험 4번이 REV 5에서 성격이 바뀌었다. 이전에는 스테이지가 낸 값을 확인하는 절차였고, 지금은 <strong>이 결정 자체의 가부를 묻는 절차</strong>다. 미달이면 되돌리는 길은 §재검토 트리거에 적었다.</p>
 </section>
 
 <section class="prose">
@@ -1216,23 +1250,26 @@ pre.calc .no{color:var(--hot); font-weight:600}
     <li><strong>손목 계측과 관절 암</strong> — “체인 버전에서 3G는 왜 괜찮은가”, “손목도 기계식으로 재겠다”, “4G가 부적절해 보인다”, “핀-링크 체인이 해결책 아닌가”라는 네 질문을 검증하다 나왔다. 위빙 평면 정렬 결함, 토치 오프셋 350&nbsp;mm 누락, 짐벌 범위 ±60° 미달과 특이점 위치 — 셋 다 안 짚었으면 데이터를 망칠 항목이었다. 마지막 질문의 “여러 개의 핀 조인트”라는 발상을 <em>매크로가 아니라 말단에</em> 적용한 것이 관절 암이다.</li>
     <li><strong>4축은 자세 3 + 여유 1이 아니라 자세 3 + 오프셋 1이었다 (REV 4)</strong> — 자유도를 세는 방식이 틀렸다는 지적에서 나왔다. 완전한 포즈 기구는 6이고 특이점 회피에 1이 더 붙어 7이다. 이미 설계해 둔 NAR Scribe Arm 의 2-2-3 위상이 정확히 그것이었으므로, <strong>새로 설계한 것이 아니라 삼각대에서 떼어 마스트에 매단 것</strong>이다.</li>
     <li><strong>중력 보상을 부품에서 배치로 옮긴 것 (REV 4)</strong> — “토션 스프링 없는 구조로”라는 요구를 검증하다 나왔다. 스프링을 뺄 수 있는지 따지려면 J2 토크를 자세별로 다시 세야 했고, 그 과정에서 <strong>4G 평치 픽스처는 스프링이 있어도 없어도 나쁜 자세</strong>라는 것과 <strong>마이크로 스테이지 총질량이 하류 모멘트의 39&nbsp;%</strong>라는 것이 드러났다. 둘 다 REV 3의 장부에 없던 항목이다.</li>
+    <li><strong>등가 이동질량이라는 값 (REV 5)</strong> — “마이크로 스테이지를 없애라”는 요구를 검증하다 나왔다. 뺄 수 있는지는 <em>계측이 되는가</em>보다 <em>위빙 관성이 어디로 가는가</em>에 달려 있었고, 그것을 세려면 팔 원위부의 관절축 둘레 관성 <code>I = Σ mᵢ rᵢ²</code>를 TCP 반경으로 환산해야 했다. 답이 <strong>1.74&nbsp;kg</strong>, 즉 지우려는 스테이지의 이동질량과 사실상 같았다. 원칙 1의 “14배”가 부품이 아니라 <em>배치</em>에서 나오는 값이었다는 뜻이고, 이 숫자가 없었으면 삭제는 근거 없는 단순화였을 것이다.</li>
   </ul>
 
   <h3 style="margin-top:30px">재검토 트리거</h3>
   <ul style="font-size:14.5px; line-height:1.7; padding-left:20px">
-    <li>심이 곡선이거나 ±30&nbsp;mm를 넘는 횡이동이 필요 → <strong>XY 크로스 레일</strong> (+₩80만)</li>
+    <li><strong>수용 시험 4번의 진폭 오차가 2&nbsp;%를 넘으면</strong> → 이 개정의 전제가 깨진 것이다. 순서는 ① 인코더 편심·단주기 보정 재수행(캘리브레이션 7번) → ② 카트리지 예압 재조정으로 히스테리시스 축소 → ③ J2·J6 인코더를 ±5″로 상향(+₩150만) → ④ <strong>마이크로 2축 복원</strong>(+₩95만, L4 285·도달 645로 되돌아가고 중력·공진·오차 예산을 REV 4 값으로 재계산). ④가 마지막인 이유는 되돌리는 비용이 부품값이 아니라 <em>장부 전체</em>이기 때문이다</li>
+    <li>심이 곡선이거나 큰 횡이동이 필요 → 팔이 585&nbsp;mm 반경 안에서 낸다. <strong>REV 4까지 있던 ±30&nbsp;mm 마이크로 스트로크 한계가 없어졌으므로</strong> XY 크로스 레일(+₩80만)은 그 반경을 넘는 경우로 미뤄진다</li>
     <li>공진 실측이 기준 미달 → 수용 시험 3번의 대응 순서 (이동질량 → 가새 → 앵커 → 접합). 또는 <strong>지원할 위빙 상한을 낮춰</strong> 기준 자체를 내린다 — 사양 3&nbsp;Hz에서 21&nbsp;Hz, 2&nbsp;Hz로 낮추면 14&nbsp;Hz다</li>
+    <li>수용 시험 5번에서 <strong>위빙 마찰이 0.25&nbsp;N을 넘으면</strong> → ① 카트리지 시일을 저드래그 립으로 교체 → ② 예압 하향(유격 20&nbsp;µm 항과 상충하므로 오차 예산 재계산) → ③ 마이크로 2축 복원. 위빙 마찰은 이 개정에서 <strong>계산으로 끝나지 않는 유일한 항</strong>이다</li>
     <li>수용 시험 6번에서 <strong>마찰 1&nbsp;N이 실제로 시연을 왜곡한다는 결과</strong>가 나오면 → 체인을 1G·2G·4G 한정으로 재검토 (3G는 여전히 마스트)</li>
-    <li>오차 예산의 지배항을 더 줄이려면 → 관절 암 <strong>DH 동정 자세 수 증가</strong>(25&nbsp;µm 항)가 먼저다. 인코더 등급 상향(±10″ → ±5″)은 ₩150만에 3&nbsp;µm이라 값이 안 맞는다</li>
-    <li>수용 시험 8번에서 <strong>말단 스택이 7.0&nbsp;kg을 넘으면</strong> → 스프링을 다시 넣는 것이 아니라 <strong>L4 축소</strong>가 먼저다(마이크로 스테이지를 얇은 것으로, G10을 짧게). d와 레버가 함께 줄어 토크가 이중으로 빠진다. 그래도 안 되면 J2·J4에 표준판의 머신드 코일을 복원하고 부록 D를 다시 연다</li>
-    <li>수용 시험 3번의 TCP 정적 강성이 250&nbsp;N/mm 미달 → 팔 튜브 Ø85/Ø75 → <strong>Ø90/Ø80</strong> (k₂ 481 → 581, 정적 강성 면내 370 → 425, +₩12만). 가새·앵커보다 이쪽이 먼저다 — 컴플라이언스의 82&nbsp;%가 팔에 있다</li>
+    <li>오차 예산의 지배항을 더 줄이려면 → 관절 암 <strong>DH 동정 자세 수 증가</strong>(23&nbsp;µm 항)가 먼저다. 인코더 등급 상향(±10″ → ±5″)은 ₩150만에 3&nbsp;µm이라 값이 안 맞는다</li>
+    <li>수용 시험 8번에서 <strong>하류 질량이 5.0&nbsp;kg을 넘으면</strong> → 스프링을 다시 넣는 것이 아니라 <strong>L4 축소</strong>가 먼저다(G10을 짧게, 클램프를 배럴 가까이). d와 레버가 함께 줄어 토크가 이중으로 빠진다. 그래도 안 되면 J2·J4에 표준판의 머신드 코일을 복원하고 부록 D를 다시 연다</li>
+    <li>수용 시험 3번의 TCP 정적 강성이 250&nbsp;N/mm 미달 → 팔 튜브 Ø85/Ø75 → <strong>Ø90/Ø80</strong> (k₂ 632 → 761, 정적 강성 면내 452 → 515, +₩12만). 가새·앵커보다 이쪽이 먼저다 — 컴플라이언스의 77&nbsp;%가 팔에 있다</li>
     <li>4G 시연에서 <strong>오버행 클램프로 심을 못 내미는 형상</strong>(예: 대형 구조물)이 나오면 → 그 자세만 표준판(삼각대 거치 + 머신드 코일)으로 별도 캡처. 스키마 v1이 같으므로 데이터는 섞인다</li>
   </ul>
 </section>
 
 <div class="foot">
   <span>myCobot 280 위빙 LfD 파이프라인</span>
-  <span>양단 지지 · 7축 NAR Scribe Arm · 스프링 없음</span>
-  <span>REV 4</span>
+  <span>양단 지지 · 7축 NAR Scribe Arm · 스프링·스테이지 없음</span>
+  <span>REV 5</span>
 </div>
 </div>
