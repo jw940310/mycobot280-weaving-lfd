@@ -119,6 +119,116 @@ def socket(r, h, rc, hc, zc):
                   (n[1],   n[2],          n[0])))
     return m
 
+def xlate(m, d):
+    """메시를 평행이동. 프리미티브 몇 개를 한 부품으로 합칠 때 쓴다."""
+    return [((p[0]+d[0], p[1]+d[1], p[2]+d[2]), n) for p, n in m]
+
+def flip(m):
+    """감김과 법선을 함께 뒤집는다 — 껍데기의 안쪽 면."""
+    o = []
+    for i in range(0, len(m), 3):
+        a, b, c = m[i], m[i+1], m[i+2]
+        o += [(a[0], mul(a[1], -1)), (c[0], mul(c[1], -1)), (b[0], mul(b[1], -1))]
+    return o
+
+def cone_shell(ro0, ri0, ro1, ri1, h, seg=32):
+    """원추형 관. z=0 에서 (ro0, ri0), z=h 에서 (ro1, ri1). 가스 노즐·너트."""
+    m  = frustum(ro0, ro1, h, seg, cap0=False, cap1=False)
+    m += flip(frustum(ri0, ri1, h, seg, cap0=False, cap1=False))
+    Ao, Ai = _ring(ro0, 0.0, seg), _ring(ri0, 0.0, seg)
+    Bo, Bi = _ring(ro1, h,   seg), _ring(ri1, h,   seg)
+    for i in range(seg):
+        j = (i+1) % seg
+        n = (0,0,-1); _quad(m, Ao[i],n, Ao[j],n, Ai[j],n, Ai[i],n)
+        n = (0,0, 1); _quad(m, Bo[j],n, Bo[i],n, Bi[i],n, Bi[j],n)
+    return m
+
+def ring_seg(ro, ri, h, a0, a1, seg=20):
+    """고리 부채꼴. z=0..h, 각 a0..a1 (+X 에서 +Y 로). 반분할 죠·트리거."""
+    m = []
+    ang = [a0 + (a1-a0)*i/seg for i in range(seg+1)]
+    P = lambda r, a, z: (r*math.cos(a), r*math.sin(a), z)
+    for i in range(seg):
+        a, b = ang[i], ang[i+1]
+        na = (math.cos(a), math.sin(a), 0.0); nb = (math.cos(b), math.sin(b), 0.0)
+        _quad(m, P(ro,a,0),na, P(ro,b,0),nb, P(ro,b,h),nb, P(ro,a,h),na)
+        _quad(m, P(ri,b,0),mul(nb,-1), P(ri,a,0),mul(na,-1),
+                 P(ri,a,h),mul(na,-1), P(ri,b,h),mul(nb,-1))
+        n = (0,0,-1); _quad(m, P(ro,a,0),n, P(ro,b,0),n, P(ri,b,0),n, P(ri,a,0),n)
+        n = (0,0, 1); _quad(m, P(ro,b,h),n, P(ro,a,h),n, P(ri,a,h),n, P(ri,b,h),n)
+    for a, sg in ((a0, -1.0), (a1, 1.0)):                   # 두 절단면
+        t = (-math.sin(a)*sg, math.cos(a)*sg, 0.0)
+        po, pi_ = P(ro,a,0), P(ri,a,0); qo, qi = P(ro,a,h), P(ri,a,h)
+        if sg < 0: _quad(m, pi_,t, po,t, qo,t, qi,t)
+        else:      _quad(m, po,t, pi_,t, qi,t, qo,t)
+    return m
+
+def half_shell(r, h, seg=24):
+    """반원통. 재료는 국소 +Y 쪽 — 2 분할 토치 핸들 셸."""
+    m = []
+    A = [(r*math.cos(math.pi*i/seg), r*math.sin(math.pi*i/seg), 0.0)
+         for i in range(seg+1)]
+    B = [(p[0], p[1], h) for p in A]
+    for i in range(seg):
+        na = norm((A[i][0], A[i][1], 0)); nb = norm((A[i+1][0], A[i+1][1], 0))
+        _quad(m, A[i],na, A[i+1],nb, B[i+1],nb, B[i],na)
+    n = (0,0,-1)
+    for i in range(1, seg): m += [(A[0],n),(A[i+1],n),(A[i],n)]
+    n = (0,0, 1)
+    for i in range(1, seg): m += [(B[0],n),(B[i],n),(B[i+1],n)]
+    n = (0,-1,0)
+    _quad(m, A[seg],n, A[0],n, B[0],n, B[seg],n)            # 분할면
+    return m
+
+def bent(r, R, sweep, l0=0.0, l1=0.0, seg_a=16, seg_c=18):
+    """직선 l0 → 반경 R 로 sweep 만큼 굽힘 → 직선 l1. 스완넥·케이블.
+
+    국소 원점에서 +Z 로 나가 +X 쪽으로 굽는다."""
+    F = [((0.0,0.0,0.0), (0.0,0.0,1.0), (-1.0,0.0,0.0))]    # (점, 접선, 바깥)
+    if l0 > 0: F.append(((0.0,0.0,l0), (0.0,0.0,1.0), (-1.0,0.0,0.0)))
+    for i in range(1, seg_a+1):
+        a = sweep * i / seg_a
+        F.append(((R - R*math.cos(a), 0.0, l0 + R*math.sin(a)),
+                  (math.sin(a), 0.0, math.cos(a)),
+                  (-math.cos(a), 0.0, math.sin(a))))
+    if l1 > 0:
+        p, t, u = F[-1]; F.append((add(p, mul(t, l1)), t, u))
+    rings = []
+    for p, t, u in F:
+        v = cross(t, u)
+        rings.append([(add(p, add(mul(u, r*math.cos(th)), mul(v, r*math.sin(th)))),
+                       add(mul(u, math.cos(th)), mul(v, math.sin(th))))
+                      for th in [2*math.pi*k/seg_c for k in range(seg_c)]])
+    m = []
+    for k in range(len(rings)-1):
+        A, B = rings[k], rings[k+1]
+        for i in range(seg_c):
+            j = (i+1) % seg_c
+            _quad(m, A[i][0],A[i][1], A[j][0],A[j][1],
+                     B[j][0],B[j][1], B[i][0],B[i][1])
+    for ring, c, n, out in ((rings[0], F[0][0], mul(F[0][1], -1.0), False),
+                            (rings[-1], F[-1][0], F[-1][1], True)):
+        for i in range(seg_c):
+            j = (i+1) % seg_c
+            m += ([(c,n), (ring[i][0],n), (ring[j][0],n)] if out
+                  else [(c,n), (ring[j][0],n), (ring[i][0],n)])
+    return m
+
+def jaw(ro, ri, h, ew, et):
+    """반분할 클램프 죠 — 반고리 + 볼트 이어 둘. 재료는 국소 +Y 쪽."""
+    m = ring_seg(ro, ri, h, 0.0, math.pi, 20)
+    for sx in (-1, 1):
+        m += xlate(box(ew, et, h*0.84), (sx*(ro + ew/2 - 0.002), et/2, h/2))
+    return m
+
+def bolt(rs, ls, rh, lh):
+    """소켓 볼트. 자루 z=0..ls, 머리 그 위."""
+    return cyl(rs, ls, 14) + xlate(cyl(rh, lh, 12), (0, 0, ls))
+
+def frame(ex, ey, ez):
+    """열우선 3x3. 열 = 국소 x·y·z 축의 월드 상."""
+    return [ex[0],ex[1],ex[2], ey[0],ey[1],ey[2], ez[0],ez[1],ez[2]]
+
 # ── 부품·인스턴스 등록 ───────────────────────────────────────────
 GROUPS = [
     ("F", "강관 프레임"),
@@ -127,7 +237,8 @@ GROUPS = [
     ("P", "에어 밸런서 · 공압"),
     ("Z", "Z 마스트계"),
     ("A", "7축 관절 암"),
-    ("E", "말단 · 토치"),
+    ("E", "말단 · 토치 홀더"),
+    ("T", "실물 CO2 반자동 토치"),
     ("W", "모재 · 픽스처"),
 ]
 GI = {k: i for i, (k, _) in enumerate(GROUPS)}
@@ -270,7 +381,7 @@ part("A9", "손목 듀얼 소켓 (J5 롤 + J6 피치)", "al7075", "A",
 part("AA", "카트리지 C φ56 — J5 전완 롤", "al7075", "A", cyl(0.028, 0.048, 28))
 part("AB", "카트리지 C φ56 — J6 손목 피치", "al7075", "A", cyl(0.028, 0.048, 28))
 part("AC", "카트리지 D φ56 단축 — J7 토치 롤", "al7075", "A", cyl(0.028, 0.040, 28))
-part("AD", "J7 출력 플랜지 φ75 × t10", "al7075", "A", cyl(0.0375, 0.010, 32))
+part("AD", "J7 출력 플랜지 φ62 × t10", "al7075", "A", cyl(0.0310, 0.010, 32))
 
 # 팔은 XZ 평면에서 굽는다 → 피치축(J2·J4·J6)은 월드 Y, 롤축은 링크축.
 MZ2, MZ3, MZ4 = basis(D2), basis(D3), basis(D4)
@@ -292,21 +403,107 @@ place("AB", add(P_J6, (0, -0.024, 0)), add(E_WR, (0, 0.13, 0)), MY)
 place("AC", add(P_J6, mul(D4, 0.010)), add(E_WR, mul(D4, 0.08)), MZ4)
 place("AD", add(P_J6, mul(D4, 0.050)), add(E_WR, mul(D4, 0.14)), MZ4)
 
-# ══ E · 말단 ═════════════════════════════════════════════════════
-part("E1", "G10 절연 블록 60 × 60 × 30", "g10", "E", box(0.060, 0.060, 0.030))
-part("E2", "토치 클램프 (Z 브래킷)", "al6061", "E", box(0.052, 0.048, 0.026))
-part("E3", "CO2 반자동 토치 배럴", "steel", "E", cyl(0.012, 0.082, 24))
-part("E4", "토치 노즐", "steel", "E", frustum(0.012, 0.0095, 0.045, 24))
-part("E5", "IMU ICM-42688-P 보드", "misc", "E", box(0.026, 0.018, 0.008))
-part("E6", "전완 케이블 클램프", "al6061", "E", box(0.044, 0.040, 0.022))
-E_END = add(E_WR, mul(D4, 0.26))
-place("E1", add(P_J6, mul(D4, 0.070)), add(E_END, mul(D4, 0.06)), MZ4)
-place("E2", add(P_J6, mul(D4, 0.098)), add(E_END, mul(D4, 0.13)), MZ4)
-place("E3", add(P_J6, mul(D4, 0.098)), add(E_END, mul(D4, 0.20)), MZ4)
-place("E4", add(P_J6, mul(D4, 0.180)), add(E_END, mul(D4, 0.30)), MZ4)
-place("E5", add(P_J6, add(mul(D4, 0.128), (0, 0.028, 0))),
-      add(E_END, add(mul(D4, 0.22), (0, 0.10, 0))), MZ4)
-place("E6", add(P_J4, mul(D3, 0.120)), add(E_EL, (0, 0.16, 0.06)), MZ3)
+# ══ E · 말단 · 토치 홀더 ═════════════════════════════════════════
+# 토치는 사는 물건이고 홀더는 만드는 물건이다 — 그래서 군을 갈랐다.
+# 클램프는 노즐 바로 뒤의 곧은 목을 문다. 인코더에서 아크까지의
+# 컴플라이언스가 가장 짧아지는 자리이고, 도면 J 의 "토치 클램프를
+# 짧게 잡는다" 가 이 뜻이다. 스완넥이 45° 로 꺾여 플랜지 위를 되짚어
+# 오므로 G10 블록과 리브는 굽힘 바깥쪽으로 비켜 앉는다.
+NECK_R, NECK_BEND = 0.045, math.radians(45)        # 스완넥 굽힘 반경 · 각
+A_TIP  = A2 + A4 + A6                              # 노즐 축 = D4
+# J7 은 토치 롤이다. 굽힘 평면을 팔의 굽힘 평면(XZ)에서 70° 돌려 놓는다 —
+# 용접사의 손이 팔의 스윙 평면 밖으로 나가고, 손목과 핸들이 겹쳐 보이지
+# 않는다. 관절값 하나를 고른 것이지 형상을 바꾼 것이 아니다.
+J7_ROLL = math.radians(70)
+D_PERP = (math.cos(A_TIP), 0.0, math.sin(A_TIP))   # D4 에 수직 · 팔 평면 안
+RU  = add(mul(D_PERP, math.cos(J7_ROLL)), (0.0, math.sin(J7_ROLL), 0.0))
+WN  = cross(D4, RU)                                # 굽힘 평면의 법선
+cb, sb = math.cos(NECK_BEND), math.sin(NECK_BEND)
+D_BAR  = sub(mul(D4, cb), mul(RU, sb))             # 굽힘 상류 배럴 축
+D_BACK = mul(D_BAR, -1.0)
+D_PB   = add(mul(RU, cb), mul(D4, sb))             # D_BAR 에 수직 · 곡률 중심 쪽
+FT  = frame(RU,           WN,            D4)       # 노즐 축 · 재료 -WN 쪽
+FT2 = frame(mul(RU,-1),   mul(WN,-1),    D4)       # 같은 축 · 180° 롤
+FB  = frame(D_PB,         WN,            D_BAR)    # 배럴 축
+FB2 = frame(mul(D_PB,-1), mul(WN,-1),    D_BAR)
+FR  = frame(D_PB,         mul(WN,-1),    D_BACK)   # 배럴 축 · 뒤 방향
+FC  = frame(mul(D_PB,-1), WN,            D_BACK)   # 케이블 — 전완 쪽으로 감김
+FI  = frame(D4,           mul(WN,-1),    RU)       # IMU 보드 면이 리브에
+
+S_ARC  = 0.130                                     # 굽힘이 노즐 축에 합류하는 곳
+P_ARC1 = add(P_J6, mul(D4, S_ARC))
+P_ARC0 = add(P_ARC1, mul(sub(RU, D_PB), NECK_R))
+def tip(t):  return add(P_J6, mul(D4, t))          # 노즐 축 위의 점
+def bar(u):  return add(P_ARC0, mul(D_BACK, u))    # 배럴 축 위 · 뒤로 u
+def off(p, d):  return add(p, mul(RU, d))          # 굽힘 바깥으로 d
+
+E_END = add(E_WR, mul(D4, 0.26))                   # 홀더 폭발 기준
+E_TOR = add(E_WR, mul(D4, 0.30))                   # 토치 폭발 기준
+
+part("E1", "G10 절연 블록 60 × 46 × 28", "g10", "E", box(0.046, 0.060, 0.028))
+part("E2", "홀더 스탠드오프 리브 t14", "al6061", "E", box(0.014, 0.044, 0.068))
+part("E3", "토치 클램프 죠 Ø19 (반분할)", "al6061", "E",
+     jaw(0.020, 0.0110, 0.024, 0.016, 0.007))
+part("E4", "클램프 라이너 (네오프렌 t1.5)", "rubber", "E",
+     ring_seg(0.0110, 0.0095, 0.022, 0.0, math.pi, 18))
+part("E5", "M5 × 30 소켓 볼트", "steel", "E", bolt(0.0025, 0.030, 0.0045, 0.005))
+part("E6", "IMU ICM-42688-P 보드", "misc", "E", box(0.026, 0.018, 0.008))
+part("E7", "전완 케이블 새들 칼라 (Ø75)", "al6061", "E",
+     ring_seg(0.048, 0.0378, 0.026, 0.30, 2*math.pi - 0.30, 30)
+     + xlate(box(0.020, 0.026, 0.026), (0.058, 0.0, 0.013)))
+
+place("E1", off(tip(0.074), -0.034), add(E_END, mul(RU, -0.10)), FT)
+place("E2", off(tip(0.122), -0.040), add(E_END, mul(RU, -0.19)), FT)
+place("E3", tip(0.131), add(E_END, mul(WN,  0.15)), FT)
+place("E3", tip(0.131), add(E_END, mul(WN, -0.15)), FT2)
+place("E4", tip(0.132), add(E_END, mul(WN,  0.09)), FT)
+place("E4", tip(0.132), add(E_END, mul(WN, -0.09)), FT2)
+FBOLT = basis(mul(WN, -1))
+for d in (-0.028, 0.028):                          # 죠 이어를 관통하는 볼트 둘
+    place("E5", add(off(tip(0.143), d), mul(WN, 0.012)),
+          add(E_END, mul(WN, 0.27)), FBOLT)
+place("E6", off(tip(0.121), -0.051), add(E_END, mul(RU, -0.30)), FI)
+place("E7", add(P_J4, mul(D3, 0.075)), add(E_EL, (0, 0.16, 0.06)), MZ3)
+
+# ══ T · 실물 CO2 반자동 토치 ═════════════════════════════════════
+# 350 A 공랭 · 스완넥 45°. 치수를 우리가 정하지 않는 유일한 덩어리이고,
+# 도면 O 의 중력 장부에서 "고를 여지가 없는" 1.05 kg 이 바로 이것이다.
+# 핸들은 굽힘 상류로 뻗어 전완 옆에 오고, 케이블은 거기서 서비스 루프를
+# 그리며 전완 클램프로 돌아간다 — 위빙 자유도에서 드래그를 빼는 배치.
+part("T1", "토치 핸들 셸 (2 분할)", "abs", "T", half_shell(0.021, 0.190, 26))
+part("T2", "트리거 스위치 레버", "abs", "T",
+     ring_seg(0.0255, 0.0215, 0.042, -0.52, 0.52, 14))
+part("T3", "넥 유니온 너트 (널링)", "brass", "T",
+     cone_shell(0.0145, 0.0100, 0.0145, 0.0100, 0.020, 12))
+part("T4", "스완넥 Ø19 · 굽힘 45° R55", "steel", "T",
+     bent(0.0095, NECK_R, NECK_BEND, 0.111, 0.028))
+part("T5", "넥 절연 슬리브", "rubber", "T", tube(0.0128, 0.0100, 0.050, 28))
+part("T6", "가스 디퓨저", "brass", "T", cyl(0.0080, 0.022, 24))
+part("T7", "콘택트 팁 M6 · Ø1.2", "copper", "T",
+     frustum(0.0040, 0.0031, 0.034, 20))
+part("T8", "노즐 절연체", "misc", "T", tube(0.0094, 0.0085, 0.013, 24))
+part("T9", "가스 노즐 Ø19 원추형 · L46", "steel", "T",
+     cone_shell(0.0115, 0.0100, 0.0095, 0.0080, 0.046, 28))
+part("TA", "케이블 스트레인 릴리프 부트", "rubber", "T",
+     frustum(0.020, 0.013, 0.045, 24))
+part("TB", "파워 케이블 컨딧 (서비스 루프 · 일부)", "rubber", "T",
+     bent(0.011, 0.070, math.radians(150), 0.025, 0.030, 20, 16))
+part("TC", "용접 와이어 Ø1.2 · 스틱아웃 15 (TCP)", "copper", "T",
+     cyl(0.0006, 0.015, 10))
+
+place("T1", bar(0.295), add(add(E_TOR, mul(D_BACK, 0.36)), mul(WN,  0.16)), FB)
+place("T1", bar(0.295), add(add(E_TOR, mul(D_BACK, 0.36)), mul(WN, -0.16)), FB2)
+place("T2", bar(0.168), add(add(E_TOR, mul(D_BACK, 0.36)), mul(D_PB, 0.17)), FB)
+place("T3", bar(0.105), add(E_TOR, mul(D_BACK, 0.26)), FB)
+place("T4", bar(0.111), add(E_TOR, mul(D4, 0.06)), FB)
+place("T5", bar(0.070), add(E_TOR, mul(D_BACK, 0.16)), FB)
+place("T6", tip(0.158), add(E_TOR, mul(D4, 0.20)), FT)
+place("T7", tip(0.176), add(E_TOR, mul(D4, 0.46)), FT)
+place("T8", tip(0.160), add(E_TOR, mul(D4, 0.28)), FT)
+place("T9", tip(0.164), add(E_TOR, mul(D4, 0.36)), FT)
+place("TA", bar(0.295), add(E_TOR, mul(D_BACK, 0.50)), FR)
+place("TB", bar(0.338), add(E_TOR, mul(D_BACK, 0.62)), FC)
+place("TC", tip(0.210), add(E_TOR, mul(D4, 0.56)), FT)
 
 # ══ W · 모재 · 픽스처 ════════════════════════════════════════════
 TAB_T, TAB_Z = 0.030, WORK_TOP - 0.012
@@ -390,6 +587,9 @@ BODY = u"""<div class="app">
       <p>체크를 끄면 그 부품이 사라진다. 분해 슬라이더는 부품을 조립 순서의
          바깥쪽으로 민다 — 기둥이 벌어지고 마스트가 내려가며 팔이 체인을
          따라 풀린다. <b>구동축은 하나도 없다.</b></p>
+      <p>말단은 <b>사는 토치</b>와 <b>그것을 물어 팔에 얹는 홀더</b>로 갈린다.
+         스완넥이 45°로 꺾여 J7 플랜지 위를 되짚어 오므로, 클램프는 노즐
+         바로 뒤의 곧은 목을 물고 G10 블록은 굽힘 바깥으로 비켜 앉는다.</p>
     </div>
     <div class="tree" id="tree"></div>
     <div class="rail-f">
@@ -397,6 +597,7 @@ BODY = u"""<div class="app">
       <button class="btn" id="none">없음</button>
       <button class="btn" id="macro">매크로만</button>
       <button class="btn" id="arm">팔만</button>
+      <button class="btn" id="torch">토치만</button>
     </div>
   </aside>
 

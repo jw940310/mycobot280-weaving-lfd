@@ -2,7 +2,9 @@
 const D = JSON.parse(document.getElementById("asm").textContent);
 // 소분류 색. 차가운 회색 위에 **관절 암만 구리색**이다 — 이 리그에서
 // REV 3→5 사이에 세 번 바뀐 곳이 거기이고, 시선이 먼저 가야 할 곳도 거기다.
-const GC = ["#7C8D90","#68757A","#5C6D78","#8A7060","#9AA8A8","#C6822F","#2A3134","#7C8460"];
+// 말단은 둘로 갈라진다. 검은 쪽은 **우리가 만드는 홀더**, 밝은 회색은
+// **사는 용접기** — 설계자가 치수를 정하는 경계가 그 색 경계다.
+const GC = ["#7C8D90","#68757A","#5C6D78","#8A7060","#9AA8A8","#C6822F","#2A3134","#B4BABD","#7C8460"];
 const hex = h => [parseInt(h.slice(1,3),16)/255, parseInt(h.slice(3,5),16)/255,
                   parseInt(h.slice(5,7),16)/255];
 
@@ -211,7 +213,8 @@ function only(keys){
   sync(); render();
 }
 document.getElementById("macro").onclick = () => only(["F","B","R","P","Z"]);
-document.getElementById("arm").onclick = () => only(["A","E"]);
+document.getElementById("arm").onclick = () => only(["A","E","T"]);
+document.getElementById("torch").onclick = () => only(["E","T"]);
 
 /* ── 조작 ─────────────────────────────────────────────────── */
 const ex = document.getElementById("ex"), exv = document.getElementById("exv");
